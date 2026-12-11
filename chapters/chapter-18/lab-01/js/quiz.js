@@ -54,7 +54,12 @@ window.Quiz = (function () {
     const sh = $('qSlides');
     if (q.slides) {
       sh.hidden = false;
-      sh.innerHTML = AB.map(a => `<canvas class="qslide" data-ab="${a}"></canvas>`).join('');
+      sh.classList.remove('big');
+      sh.innerHTML = `<div class="qslide-row">${AB.map(a => `<canvas class="qslide" data-ab="${a}" aria-label="${NAME[a]} slide"></canvas>`).join('')}</div>
+        <button type="button" class="qzoom" aria-pressed="false">🔍 Enlarge slides</button>`;
+      const z = sh.querySelector('.qzoom');
+      const toggle = () => { const big = sh.classList.toggle('big'); z.setAttribute('aria-pressed', big); z.textContent = big ? '🔍 Smaller slides' : '🔍 Enlarge slides'; requestAnimationFrame(drawSlides); };
+      z.onclick = toggle; sh.querySelector('.qslide-row').onclick = toggle;
       requestAnimationFrame(drawSlides);
     } else { sh.hidden = true; sh.innerHTML = ''; }
     const inp = q.type === 'sata' ? 'checkbox' : 'radio';

@@ -29,6 +29,8 @@ window.SlideRender = (function () {
 
   function model(ab, positive, seed) {
     const r = rng(seed + ab.charCodeAt(0) * 97 + ab.length * 13);
+    // Anti-D (IgG-type reagent) gives finer, less complete clumping than anti-A/anti-B (IgM)
+    const fine = ab === 'Rh' ? 0.72 : 1, bindP = ab === 'Rh' ? 0.72 : 0.84;
     const ph = [r() * 6.28, r() * 6.28, r() * 6.28];
     const strands = [];
     const asp = 0.37 * 136 / (0.27 * 300);
@@ -37,8 +39,8 @@ window.SlideRender = (function () {
         const u = gx + (r() - .5) * 0.22, v = gy + (r() - .5) * 0.12;
         if (u * u + v * v > 0.80 || r() < 0.18) continue;
         const blob = r() < 0.3;
-        strands.push({ u, v, ang: r() * Math.PI, len: blob ? 0.10 + r() * 0.08 : 0.16 + r() * 0.22,
-          w: blob ? 0.045 + r() * 0.03 : 0.018 + r() * 0.022, curv: 0.15 + r() * 0.25, wav: 1 + r() * 1.6,
+        strands.push({ u, v, ang: r() * Math.PI, len: (blob ? 0.10 + r() * 0.08 : 0.16 + r() * 0.22) * fine,
+          w: (blob ? 0.045 + r() * 0.03 : 0.018 + r() * 0.022) * fine, curv: 0.15 + r() * 0.25, wav: 1 + r() * 1.6,
           lag: r() * 6.28, dir: r() < .5 ? -1 : 1 });
       }
     }
@@ -47,7 +49,7 @@ window.SlideRender = (function () {
       const a = r() * 6.2832, rad = Math.sqrt(r()) * 0.93;
       const iu = Math.cos(a) * rad, iv = Math.sin(a) * rad;
       let tu = iu, tv = iv, sIdx = -1;
-      if (r() < 0.84 && strands.length) {
+      if (r() < bindP && strands.length) {
         sIdx = Math.floor(r() * strands.length);
         const s = strands[sIdx], t = r() - 0.5;
         const ca = Math.cos(s.ang), sa = Math.sin(s.ang);
@@ -99,7 +101,7 @@ window.SlideRender = (function () {
     const gl = ctx.createRadialGradient(g.cx - g.rx * .35, g.cy - g.ry * .45, 2, g.cx, g.cy, g.ry * 1.1);
     gl.addColorStop(0, 'rgba(255,255,255,.28)'); gl.addColorStop(.5, 'rgba(255,255,255,.05)'); gl.addColorStop(1, 'rgba(0,0,0,.18)');
     ctx.fillStyle = gl; ctx.fillRect(0, 0, g.W, g.H);
-    if (k >= 1) {
+    if (k >= 1 && sl.positive && p > 0) {
       const W = g.W;
       for (const c of sl.cells) {
         const lp = sl.positive ? smooth((p - c.d) / (1 - c.d)) : 0;
@@ -114,7 +116,8 @@ window.SlideRender = (function () {
           x += Math.sin(t * 0.003 + lag) * tilt * 1.0 * lp;
         }
         const rad = W * (0.0075 + 0.0062 * lp * (bound ? 1 : 0.3)) * c.sz;
-        const a = sl.positive ? lerp(0.20, bound ? 0.92 : 0.55, lp) : 0.20;
+        const a = lerp(0, bound ? 0.92 : 0.18, lp);
+        if (a < 0.01) continue;
         ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832);
         ctx.fillStyle = `rgba(${Math.round(lerp(120, 96, lp))},0,${Math.round(lerp(26, 20, lp))},${a})`;
         ctx.fill();

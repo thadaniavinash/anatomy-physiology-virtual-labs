@@ -18,6 +18,7 @@ window.Sim = (function () {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   let toastTimer;
+  function hideToast() { clearTimeout(toastTimer); const t = $('toast'); t.className = t.className.replace(' show', ''); }
   function toast(msg, kind = 'hint') {
     const t = $('toast'); t.textContent = msg; t.className = 'toast show ' + kind;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast ' + kind, 4000);
@@ -42,7 +43,7 @@ window.Sim = (function () {
       <path d="M16,74 L64,74 L64,128 Q64,134 58,134 L22,134 Q16,134 16,128 Z" fill="${liq}" ${ab === 'Rh' ? 'stroke="#c9cdd2"' : ''} opacity=".92"/>
       <rect x="12" y="80" width="56" height="40" rx="3" fill="#fff" stroke="#9aa6b2"/>
       <text x="40" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#1d2733">${NAME[ab]}</text>
-      <text x="40" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1d2733">Antibody</text>
+      <text x="40" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1d2733">${ab === 'Rh' ? '(anti-D)' : 'Antibody'}</text>
       <path d="M20,60 L20,128" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/>
     </svg>`;
   }
@@ -65,6 +66,7 @@ window.Sim = (function () {
     $('submit').onclick = submit;
     $('answer').onkeydown = e => { if (e.key === 'Enter') submit(); };
     $('newBtn').onclick = newSample;
+    $('newBtn2').onclick = newSample;
     $('mClose').onclick = closeMag;
     $('modal').onclick = e => { if (e.target.id === 'modal') closeMag(); };
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMag(); });
@@ -158,6 +160,10 @@ window.Sim = (function () {
     openMag(ab);
   }
 
+  function skipWait() {
+    if (!S.waiting) return;
+    S.elapsed = WAIT_SECONDS; finishWait();
+  }
   function startWait() {
     if (S.step !== 3 || S.waiting) return;
     S.waiting = true; S.last = performance.now(); refresh();
@@ -175,6 +181,12 @@ window.Sim = (function () {
     setTimeout(() => { $('answerPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); $('answer').focus({ preventScroll: true }); }, 200);
   }
 
+  /* Anti-A and anti-B (IgM) clump red cells within seconds; anti-D reacts more slowly,
+     so its slide only shows clumps later in the waiting time. f = fraction of the wait. */
+  function aggAt(ab, f) {
+    return ab === 'Rh' ? R.clamp((f - 0.25) / 0.7) : R.clamp((f - 0.02) / 0.3);
+  }
+
   /* ---------- loop ---------- */
   function loop(t) {
     let tilt = 0;
@@ -187,8 +199,8 @@ window.Sim = (function () {
       if (S.elapsed >= WAIT_SECONDS) finishWait();
     }
     if (S.visible) {
-      const agg = Math.min(1, S.elapsed / WAIT_SECONDS * 1.05 + 0.05);
-      AB.forEach(ab => { if (SL[ab]) R.draw($('sl-' + ab), SL[ab], t, tilt, S.step >= 3 ? agg : 0); });
+      const f = S.elapsed / WAIT_SECONDS;
+      AB.forEach(ab => { if (SL[ab]) R.draw($('sl-' + ab), SL[ab], t, tilt, S.step >= 3 ? aggAt(ab, f) : 0); });
       if (S.magAB) drawLens(t);
     }
     requestAnimationFrame(loop);
@@ -219,7 +231,7 @@ window.Sim = (function () {
       `<b>Step 1 · Add blood.</b> Click each slide to transfer a drop of blood from your fingertip onto it. (${n(S.blood)}/3)`,
       `<b>Step 2 · Add antibodies.</b> Click each antibody bottle to place one drop beside the blood on the slide below it. (${n(S.reagent)}/3)`,
       `<b>Step 3 · Mix &amp; stir.</b> Click each slide to stir the blood and antibody together with a clean mixing stick. (${n(S.mixed)}/3)`,
-      S.waiting ? '<b>Step 4 · Wait.</b> The slides are gently rocked while the antibodies react with the red cells. Watch what happens…'
+      S.waiting ? '<b>Step 4 · Wait.</b> The slides are gently rocked while the antibodies react with the red cells. Anti-A and anti-B react within seconds; anti-D (Rh) reacts more slowly, so always wait the full time before reading.'
                 : '<b>Step 4 · Wait.</b> Start the timer and watch the slides as the reaction develops.',
       S.submitted ? '<b>Done.</b> Review your feedback below, then try a new sample.'
                   : '<b>Step 5 · Identify.</b> Use 🔍 Magnify for a closer look, then enter the blood type below.'
@@ -232,7 +244,8 @@ window.Sim = (function () {
       A.innerHTML = `<button class="btn" id="waitBtn">⏱ Start the timer</button>`;
       $('waitBtn').onclick = startWait;
     } else if (S.waiting) {
-      A.innerHTML = `<div class="timer"><svg class="ring" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#3f4c59" stroke-width="3"/><circle id="ringArc" cx="11" cy="11" r="9" fill="none" stroke="#9be7c4" stroke-width="3" stroke-dasharray="0 56.5" transform="rotate(-90 11 11)"/></svg><span id="timerTxt">0:20</span><small>sped up from about 2 minutes</small></div>`;
+      A.innerHTML = `<div class="timer"><svg class="ring" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#3f4c59" stroke-width="3"/><circle id="ringArc" cx="11" cy="11" r="9" fill="none" stroke="#9be7c4" stroke-width="3" stroke-dasharray="0 56.5" transform="rotate(-90 11 11)"/></svg><span id="timerTxt">0:20</span><small>sped up from about 2 minutes</small></div><button class="btn ghost small" id="skipBtn" title="Jump to the end of the waiting time">Skip wait ⏭</button>`;
+      $('skipBtn').onclick = skipWait;
       updateTimer();
     } else A.innerHTML = '';
   }
@@ -254,6 +267,7 @@ window.Sim = (function () {
     if (!raw.trim()) { toast('Type the blood type before submitting.'); $('answer').focus(); return; }
     const right = normalise(raw) === S.bt;
     S.submitted = true; S.total++; if (right) S.right++;
+    hideToast();
     $('sAtt').textContent = S.total; $('sOk').textContent = S.right;
     $('answer').disabled = true; $('submit').disabled = true;
 
@@ -267,8 +281,9 @@ window.Sim = (function () {
     $('fbRes').textContent = right ? `✓ Correct! The blood type is ${nice(S.bt)}.` : `✗ Not quite. You entered "${raw.trim()}". The blood type is ${nice(S.bt)}.`;
     $('fbTable').innerHTML = `<table class="tbl"><thead><tr><th>Slide</th><th>Result</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table>`;
     $('fbExp').textContent = EXPLAIN[S.bt];
-    $('fbCompat').innerHTML = `<b>What this means for transfusion:</b> a ${nice(S.bt)} client can receive red cells from <b>${recv}</b> and can donate red cells to <b>${give}</b>. <a href="#transfusion" data-tab-link="transfusion">Learn more in Blood Transfusion →</a>`;
+    $('fbCompat').innerHTML = `<b>What this means for transfusion:</b> ${BT.article(S.bt)} ${nice(S.bt)} client can receive red cells from <b>${recv}</b> and can donate red cells to <b>${give}</b>. <a href="#transfusion" data-tab-link="transfusion">Learn more in Blood Transfusion →</a>`;
     $('fb').className = 'fb show ' + (right ? 'ok' : 'bad');
+    FollowUp.start(S.bt);
     refresh();
     setTimeout(() => $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
   }
@@ -352,6 +367,7 @@ window.Sim = (function () {
     fingerDrop(true);
     $('tray').style.transform = '';
     $('answerPanel').classList.remove('show'); $('fb').className = 'fb';
+    FollowUp.reset();
     $('answer').value = ''; $('answer').disabled = false; $('submit').disabled = false;
     refresh();
     const top = $('tab-simulation').getBoundingClientRect().top + window.scrollY - 10;

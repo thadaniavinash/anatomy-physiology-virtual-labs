@@ -93,8 +93,8 @@
     });
     [[420, 90], [520, 80], [610, 110], [455, 170], [570, 175]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="30" fill="url(#rbcG2)" stroke="#8a0d22"/>`; });
     [[470, 128, 20], [560, 130, -30], [640, 170, 60], [395, 145, 110], [515, 205, -70]].forEach(([x, y, r]) => { s += Y(x, y, COLA, 1.15, r); });
-    s += `<text x="169" y="236" text-anchor="middle" font-size="12" fill="#4a5866">Each Y-shaped antibody binds two cells, linking them into clumps</text>
-          <text x="511" y="236" text-anchor="middle" font-size="12" fill="#4a5866">Antibodies float free; cells stay evenly spread</text>`;
+    s += `<text x="169" y="224" text-anchor="middle" font-size="12" fill="#4a5866"><tspan x="169">Each Y-shaped antibody binds two cells,</tspan><tspan x="169" dy="15">linking them into clumps</tspan></text>
+          <text x="511" y="224" text-anchor="middle" font-size="12" fill="#4a5866"><tspan x="511">Antibodies float free;</tspan><tspan x="511" dy="15">cells stay evenly spread</tspan></text>`;
     return s + '</svg>';
   }
 
