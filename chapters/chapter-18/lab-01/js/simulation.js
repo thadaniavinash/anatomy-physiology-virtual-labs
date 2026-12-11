@@ -1,11 +1,11 @@
 /* =====================================================================
-   Simulation tab: add antibodies → add blood → mix & stir → wait → identify
+   Simulation tab: add blood → add antibodies → mix & stir → wait → identify
    ===================================================================== */
 window.Sim = (function () {
   const { AB, NAME, COLOR, LINE, REACT, FREQ, TYPES, EXPLAIN, nice } = BT;
   const R = SlideRender;
   const WAIT_SECONDS = 20;
-  const STEP_NAMES = ['Add antibodies', 'Add blood', 'Mix & stir', 'Wait', 'Identify'];
+  const STEP_NAMES = ['Add blood', 'Add antibodies', 'Mix & stir', 'Wait', 'Identify'];
 
   const S = {
     odds: 'real', bt: null, step: 0, busy: false,
@@ -115,7 +115,8 @@ window.Sim = (function () {
   }
 
   async function addReagent(ab) {
-    if (S.step !== 0) { toast(`${NAME[ab]} has already been added to its slide.`); return; }
+    if (S.step === 0) { toast('First add a drop of blood to each slide: click the slides.'); return; }
+    if (S.step !== 1) { toast(`${NAME[ab]} has already been added to its slide.`); return; }
     if (S.reagent[ab]) { toast(`One drop of ${NAME[ab]} is enough.`); return; }
     const b = $('bot-' + ab), sl = SL[ab], c = $('sl-' + ab), g = R.geo(c);
     b.classList.add('invert');
@@ -124,7 +125,7 @@ window.Sim = (function () {
     S.reagent[ab] = true; grow(sl, 'reagentA');
     b.classList.remove('invert');
     await sleep(350);
-    if (AB.every(a => S.reagent[a])) { S.step = 1; fingerDrop(true); toast('Antibodies added. Now add a drop of blood to each slide.', 'ok'); }
+    if (AB.every(a => S.reagent[a])) { S.step = 2; toast('Antibodies added beside each blood drop. Now mix and stir each slide.', 'ok'); }
   }
 
   async function addBlood(ab) {
@@ -134,7 +135,7 @@ window.Sim = (function () {
     fingerDrop(false);
     await flyDrop('#b0102a', from, canvasPt(c, g.cx, g.H * 0.55), 520, 50);
     S.blood[ab] = true; grow(SL[ab], 'bloodA');
-    if (AB.every(a => S.blood[a])) { S.step = 2; toast('Blood added beside each antibody drop. Now mix and stir each slide.', 'ok'); }
+    if (AB.every(a => S.blood[a])) { S.step = 1; toast('Blood added to each slide. Now add one drop of each antibody beside the blood.', 'ok'); }
     else { await sleep(250); fingerDrop(true); }
   }
 
@@ -150,8 +151,8 @@ window.Sim = (function () {
   }
 
   async function slideClick(ab) {
-    if (S.step === 0) { toast(S.reagent[ab] ? 'Add the other antibodies too.' : `Click the ${NAME[ab]} bottle above this slide to add one drop.`); return; }
-    if (S.step === 1) return addBlood(ab);
+    if (S.step === 0) return addBlood(ab);
+    if (S.step === 1) { toast(S.reagent[ab] ? 'Add the other antibodies too.' : `Click the ${NAME[ab]} bottle above this slide to add one drop.`); return; }
     if (S.step === 2) return mix(ab);
     if (S.step === 3) { toast(S.waiting ? 'Keep watching. The timer is running.' : 'Start the timer below the slides.'); return; }
     openMag(ab);
@@ -207,16 +208,16 @@ window.Sim = (function () {
     });
     AB.forEach(ab => {
       const b = $('bot-' + ab);
-      b.classList.toggle('ready', S.step === 0 && !S.reagent[ab] && !S.busy);
-      b.classList.toggle('dim', S.step !== 0 || !!S.reagent[ab]);
-      const ready = !S.busy && ((S.step === 1 && !S.blood[ab]) || (S.step === 2 && !S.mixed[ab]));
+      b.classList.toggle('ready', S.step === 1 && !S.reagent[ab] && !S.busy);
+      b.classList.toggle('dim', S.step !== 1 || !!S.reagent[ab]);
+      const ready = !S.busy && ((S.step === 0 && !S.blood[ab]) || (S.step === 2 && !S.mixed[ab]));
       $('sl-' + ab).classList.toggle('ready', ready);
       $('mag-' + ab).classList.toggle('show', S.step >= 4);
     });
     const n = o => AB.filter(a => o[a]).length;
     const msg = [
-      `<b>Step 1 · Add antibodies.</b> Click each antibody bottle to place one drop on the slide below it. (${n(S.reagent)}/3)`,
-      `<b>Step 2 · Add blood.</b> Click each slide to transfer a drop of blood from your fingertip, beside the antibody drop. (${n(S.blood)}/3)`,
+      `<b>Step 1 · Add blood.</b> Click each slide to transfer a drop of blood from your fingertip onto it. (${n(S.blood)}/3)`,
+      `<b>Step 2 · Add antibodies.</b> Click each antibody bottle to place one drop beside the blood on the slide below it. (${n(S.reagent)}/3)`,
       `<b>Step 3 · Mix &amp; stir.</b> Click each slide to stir the blood and antibody together with a clean mixing stick. (${n(S.mixed)}/3)`,
       S.waiting ? '<b>Step 4 · Wait.</b> The slides are gently rocked while the antibodies react with the red cells. Watch what happens…'
                 : '<b>Step 4 · Wait.</b> Start the timer and watch the slides as the reaction develops.',
@@ -224,7 +225,7 @@ window.Sim = (function () {
                   : '<b>Step 5 · Identify.</b> Use 🔍 Magnify for a closer look, then enter the blood type below.'
     ];
     $('instr').innerHTML = msg[S.step];
-    $('handCap').textContent = S.step === 1 ? 'Your fingertip: blood drop ready' : 'Your fingertip';
+    $('handCap').textContent = S.step === 0 ? 'Your fingertip: blood drop ready' : 'Your fingertip';
 
     const A = $('actions');
     if (S.step === 3 && !S.waiting) {
@@ -348,7 +349,7 @@ window.Sim = (function () {
     S.bt = pickType();
     Object.assign(S, { step: 0, busy: false, reagent: {}, blood: {}, mixed: {}, waiting: false, elapsed: 0, submitted: false });
     AB.forEach(ab => { SL[ab] = R.model(ab, !!REACT[S.bt][ab], S.seed); const l = $('rl-' + ab); l.textContent = ''; l.className = 'rlabel'; });
-    fingerDrop(false);
+    fingerDrop(true);
     $('tray').style.transform = '';
     $('answerPanel').classList.remove('show'); $('fb').className = 'fb';
     $('answer').value = ''; $('answer').disabled = false; $('submit').disabled = false;
