@@ -299,3 +299,22 @@ body.pl-page { padding: 0; font-size: 15px; }
 #unitCheck { margin-top: 12px; }
 #newBtn2 { margin-top: 14px; }
 @media (max-width: 700px) { .rev { grid-template-columns: 1fr; } .rev-tubes { max-width: none; } }
+
+/* compatibility tables (plasma tab) */
+.ctbl th[scope="row"] { font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink); background: #f6f8fa; font-weight: 800; white-space: nowrap; }
+.ctbl thead th { vertical-align: bottom; }
+.ctbl td.ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.ctbl.sum thead th { background: var(--brand); color: #fff; text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.ctbl.sum td { white-space: nowrap; }
+.tcap { margin: 14px 0 6px; }
+/* phones: each row of a compatibility table becomes a small card */
+@media (max-width: 700px) {
+  .ctbl, .ctbl tbody, .ctbl tr, .ctbl th, .ctbl td { display: block; width: 100%; }
+  .ctbl thead { display: none; }
+  .ctbl tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .ctbl th[scope="row"] { border-bottom: 1px solid var(--line); }
+  .ctbl td { display: flex; gap: 10px; border-bottom: 1px solid var(--line); white-space: normal !important; }
+  .ctbl tr td:last-child { border-bottom: 0; }
+  .ctbl td::before { content: attr(data-label); flex: 0 0 44%; color: var(--ink-3); font-size: .8rem; font-weight: 600; }
+  .tblwrap.narrow { max-width: none; }
+}

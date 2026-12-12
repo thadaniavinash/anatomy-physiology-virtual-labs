@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/platform.css">
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body class="pl-page">
 <header class="pl-topbar">
@@ -198,6 +198,9 @@
     </ul>
   </div>
 
+  <h3>Compatibility summary</h3>
+  <div data-summary></div>
+
   <h3>Adverse transfusion reactions</h3>
   <div class="tblwrap">
   <table class="tbl rx">
@@ -238,42 +241,48 @@
 
   <h3>Plasma products in Canada</h3>
   <ul>
-    <li><b>Frozen plasma (FP)</b> and <b>apheresis fresh frozen plasma (AFP)</b>: contain all the clotting factors.</li>
-    <li><b>Solvent/detergent-treated plasma (Octaplasma)</b>: pooled plasma treated to inactivate many viruses.</li>
-    <li><b>Cryoprecipitate</b>: a concentrated source of fibrinogen (also factor VIII, von Willebrand factor and factor XIII).</li>
+    <li><b>Frozen plasma (FP)</b>, separated from a whole blood donation, and <b>apheresis frozen plasma (AFP)</b>, collected by apheresis: contain all the clotting factors (FP has slightly lower levels of factors V and VIII).</li>
+    <li><b>Solvent/detergent-treated plasma (Octaplasma)</b>: plasma pooled from many donors and treated to destroy enveloped viruses. This lowers, but does not remove, the risk of infection. It has the same indications as frozen plasma.</li>
+    <li><b>Cryoprecipitate</b>: made from frozen plasma; a concentrated source of <b>fibrinogen</b> that also contains other clotting factors (e.g., factor XIII). Used mainly for bleeding with a low fibrinogen (below 1.0 g/L, or higher thresholds in massive or obstetric hemorrhage), though fibrinogen concentrate is increasingly used instead. Usual dose: 1 unit per 10 kg. Once thawed it is kept at room temperature and must be given within 4 hours.</li>
     <li>Plasma protein products such as albumin, IVIG and prothrombin complex concentrate (PCC) are manufactured from plasma and are handled differently.</li>
   </ul>
 
   <div class="pair">
     <div class="mini good"><b>When plasma is indicated</b>
       <ul>
-        <li>Bleeding, or an invasive procedure, when several clotting factors are deficient (e.g., liver disease, DIC)</li>
-        <li>Massive hemorrhage with clotting abnormalities</li>
-        <li>Therapeutic plasma exchange (e.g., TTP)</li>
+        <li>Bleeding, or an invasive procedure, when several clotting factors need replacing (e.g., severe liver disease, DIC)</li>
+        <li>Massive hemorrhage with clinically significant clotting abnormalities</li>
+        <li>A client on warfarin who is bleeding or needs an urgent procedure, only when PCC is contraindicated or unavailable</li>
+        <li>Plasma exchange for TTP, or other plasma exchange where the replacement fluid must contain clotting factors</li>
       </ul></div>
     <div class="mini bad"><b>When plasma is not indicated</b>
       <ul>
-        <li>Volume replacement</li>
-        <li>A mildly raised INR (below 1.8) before a procedure in a client who is not bleeding</li>
-        <li>Warfarin reversal: use PCC with vitamin K instead</li>
-        <li>When a specific factor concentrate is available</li>
+        <li>Volume replacement: use crystalloids (0.9% sodium chloride or Ringer’s lactate) for hypovolemia without a clotting factor deficiency</li>
+        <li>An INR below 1.8 in a client who is not bleeding (prevention is generally not effective)</li>
+        <li>Routine warfarin reversal: vitamin K, or PCC plus vitamin K for bleeding or an urgent procedure</li>
+        <li>Reversal of direct oral anticoagulants (DOACs)</li>
+        <li>When a specific factor concentrate or other specific treatment is available</li>
       </ul></div>
   </div>
 
   <h3>Plasma compatibility: the rule is reversed</h3>
   <p>With red cells, we ask: <i>which antigens are on the donor cells?</i> With plasma, we ask: <i>which antibodies are in the donor plasma?</i> Donor plasma must not contain antibodies against the recipient’s own red cell antigens.</p>
-  <div id="gridPlasma" class="tblwrap narrow"></div>
+  <p class="small muted">What each plasma group contains: group O plasma has anti-A and anti-B; group A has anti-B; group B has anti-A; group AB has neither.</p>
+  <div id="tblPlasma" class="tblwrap"></div>
   <div class="pair">
     <div class="mini"><b>AB : universal plasma donor</b><br>AB plasma has neither anti-A nor anti-B, so any client can receive it.</div>
     <div class="mini"><b>O : universal plasma recipient</b><br>Group O red cells have no A or B antigens, so a group O client can receive plasma of any ABO group.</div>
   </div>
-  <div class="callout"><b>Rh is not a factor</b> in plasma transfusion, and plasma is not crossmatched. Only ABO compatibility is needed, so the client’s ABO/Rh group must be known.</div>
+  <div class="callout"><b>Rh is not a factor</b> in plasma transfusion, and plasma is not crossmatched. Plasma must be ABO compatible, not necessarily the same group, so the client’s ABO group must be known. In massive hemorrhage before the group is known, group AB plasma is mainly used in Canada (some trauma centres use group A plasma with low anti-B levels).</div>
+
+  <h3 id="compat-summary">Summary: compatibility of red cells, plasma and platelets</h3>
+  <div data-summary></div>
 
   <h3>Nursing considerations</h3>
   <ul class="checks">
-    <li><b>Plan ahead:</b> plasma is stored frozen. Thawing takes at least 20 minutes (30 minutes for solvent/detergent plasma). Thawed plasma cannot be refrozen and is kept refrigerated in the blood bank for up to 5 days.</li>
-    <li><b>Dose:</b> usually 10–15 mL/kg, as ordered, which often means several units. Watch the total fluid volume.</li>
-    <li><b>Same safety checks as red cells:</b> consent, two-person bedside identification, blood administration set with filter, 0.9% sodium chloride only, stay with the client for the first 15 minutes, and complete within 4 hours.</li>
+    <li><b>Plan ahead:</b> plasma is stored frozen. Thawing takes about 12–30 minutes for frozen plasma and 30–60 minutes for Octaplasma. Thawed plasma cannot be refrozen; the blood bank keeps it refrigerated for up to 5 days.</li>
+    <li><b>Dose:</b> usually 10–15 mL/kg (about 3–4 units for an adult), as ordered. Watch the total fluid volume. One unit usually runs over 30 minutes to 2 hours.</li>
+    <li><b>Same safety checks as red cells:</b> consent, bedside identification check, blood administration set with a 170–260 µm filter, primed with plasma or 0.9% sodium chloride, a slow start where possible, stay with the client (or closely observe them) for the first 5–15 minutes, and complete within 4 hours of issue.</li>
     <li><b>Monitor closely for:</b> TACO (large volumes), TRALI (plasma-rich products carry the highest risk) and allergic reactions, including anaphylaxis.</li>
     <li><b>Evaluate the effect:</b> bleeding and repeat coagulation tests (INR, aPTT, fibrinogen) as ordered.</li>
   </ul>
@@ -325,12 +334,12 @@
   </div>
 </div>
 
-<script src="js/data.js?v=5"></script>
+<script src="js/data.js?v=6"></script>
 <script src="js/slide-render.js?v=3"></script>
 <script src="js/hand.js?v=3"></script>
 <script src="js/followup.js?v=4"></script>
 <script src="js/simulation.js?v=3"></script>
 <script src="js/quiz.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

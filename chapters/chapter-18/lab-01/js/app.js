@@ -113,11 +113,36 @@
     return s + '</tbody></table>';
   }
 
-  function plasmaGrid() {
-    const G = ['O', 'A', 'B', 'AB'];
-    let s = `<table class="grid"><thead><tr><th class="corner">Recipient ↓ &nbsp; Plasma donor →</th>${G.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>`;
-    G.forEach(r => { s += `<tr><th>${r}</th>` + G.map(d => plasmaCompatible(r, d) ? '<td class="y" aria-label="compatible">✓</td>' : '<td class="n" aria-label="not compatible"></td>').join('') + '</tr>'; });
-    return s + '</tbody></table>';
+
+  /* Plasma compatibility, one row per client group (replaces the old tick grid) */
+  function plasmaTable() {
+    const rows = [
+      ['A', 'A', 'Anti-A', 'A, AB', 'O and B plasma contain anti-A.'],
+      ['B', 'B', 'Anti-B', 'B, AB', 'O and A plasma contain anti-B.'],
+      ['AB', 'A and B', 'Anti-A and anti-B', 'AB only', 'O, A and B plasma each contain anti-A, anti-B or both.'],
+      ['O', 'None', 'Nothing (no A or B antigen to attack)', 'O, A, B, AB', 'Any ABO group can be given.']
+    ];
+    return `<table class="tbl ctbl"><thead><tr><th>Client’s ABO group</th><th>Antigens on the client’s red cells</th><th>Donor plasma must not contain</th><th>Compatible plasma groups</th><th>Why the other groups are excluded</th></tr></thead><tbody>` +
+      rows.map(([g, ag, avoid, ok, why]) => `<tr><th scope="row">Group ${g}</th><td data-label="Antigens on red cells">${ag}</td><td data-label="Donor plasma must not contain">${avoid}</td><td class="ok" data-label="Compatible plasma">${ok}</td><td data-label="Why">${why}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  /* Summary of ABO and Rh compatibility, after CBS Clinical Guide to Transfusion, ch. 9, Tables 1 and 2 */
+  const SUMH = ['Antigens on red cells', 'Antibodies in plasma', 'Red cells from', 'Plasma from', 'Platelets from'];
+  function summaryTables() {
+    const abo = [
+      ['A', 'A', 'Anti-B', 'A, O', 'A, AB', 'A, AB, B, O'],
+      ['B', 'B', 'Anti-A', 'B, O', 'B, AB', 'B, AB, A, O'],
+      ['AB', 'A, B', 'None', 'AB, O, A, B', 'AB', 'AB, A, B, O'],
+      ['O', 'None', 'Anti-A, anti-B', 'O', 'A, B, AB, O', 'O, AB, A, B']
+    ];
+    return `<p class="tcap"><b>ABO compatibility</b></p>
+      <div class="tblwrap"><table class="tbl ctbl sum"><thead><tr><th>Client’s blood group</th><th>Antigens on the client’s red cells</th><th>Antibodies in the client’s plasma</th><th>Compatible red cells from groups</th><th>Compatible plasma from groups</th><th>May receive platelets from groups</th></tr></thead><tbody>` +
+      abo.map(([g, ...c]) => `<tr><th scope="row">Group ${g}</th>${c.map((x, i) => `<td data-label="${SUMH[i]}">${x}</td>`).join('')}</tr>`).join('') + `</tbody></table></div>
+      <p class="tcap"><b>Rh compatibility of red cells</b></p>
+      <div class="tblwrap narrow"><table class="tbl ctbl"><thead><tr><th>Client’s Rh type</th><th>May receive red cells that are</th></tr></thead><tbody>
+        <tr><th scope="row">Rh positive</th><td data-label="Red cells">Rh positive or Rh negative</td></tr>
+        <tr><th scope="row">Rh negative</th><td data-label="Red cells">Rh negative*</td></tr></tbody></table></div>
+      <p class="small muted">*In an emergency, the facility’s policy decides when Rh-positive red cells may be given to an Rh-negative client. Rh does not matter for plasma. Adapted from Canadian Blood Services, <i>Clinical Guide to Transfusion</i>, chapter 9, tables 1 and 2.</p>`;
   }
 
   function init() {
@@ -125,7 +150,8 @@
     $('figAgg').innerHTML = agglutFigure();
     $('tblABO').innerHTML = aboTable();
     $('gridRBC').innerHTML = rbcGrid();
-    $('gridPlasma').innerHTML = plasmaGrid();
+    $('tblPlasma').innerHTML = plasmaTable();
+    document.querySelectorAll('[data-summary]').forEach(el => { el.innerHTML = summaryTables(); });
     const pos = TYPES.filter(t => t.endsWith('+')).reduce((a, t) => a + FREQ[t], 0);
     $('rhPos').textContent = Math.round(pos) + '%';
     Sim.init();
