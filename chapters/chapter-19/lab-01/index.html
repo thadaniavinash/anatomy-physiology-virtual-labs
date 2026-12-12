@@ -3,138 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapter 19, Lab 1 · ECG Rhythm Monitor</title>
+<title>ECG Lab</title>
+<meta name="description" content="ECG basics, rhythm strips, a bedside monitor simulator and a rhythm identification quiz for nursing students.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/platform.css">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  /* ECG Rhythm Monitor on the A&P Virtual Labs platform (assets/css/platform.css).
-     The rhythm list and controls use the platform look; the monitor itself
-     (header strip, vitals and trace) stays dark because it imitates the equipment. */
-  :root{
-    --bezel:#11151a;--bezel-2:#1b2129;--panel:#0e1217;--line:#2a323d;
-    --txt:#cfd8e3;--txt-dim:#8a97a8;--green:#15e87a;--green-dim:#0c8f4c;
-    --amber:#ffb02e;--red:#ff4d57;--cyan:#36d3ff;
-    --paper-bg:#fff3f3;--paper-minor:rgba(229,86,86,.30);--paper-major:rgba(214,48,48,.55);--paper-trace:#161616;
-    --mon-bg:#04130b;--mon-minor:rgba(28,200,120,.10);--mon-major:rgba(28,200,120,.20);--mon-trace:#19f06a;
-  }
-  .device{width:100%;}
-  .body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;}
-
-  /* ── rhythm list (platform rail style) ── */
-  .nav{
-    position:sticky;top:16px;
-    background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);
-    box-shadow:var(--shadow-sm);padding:16px;display:flex;flex-direction:column;gap:4px;
-    max-height:calc(100vh - 32px);overflow-y:auto;
-  }
-  .nav .hd{margin:0 4px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle);}
-  #rlist{display:flex;flex-direction:column;gap:2px;}
-  .rbtn{
-    text-align:left;cursor:pointer;border:0;background:transparent;color:var(--text-muted);
-    border-radius:var(--radius-md);padding:7px 10px;min-height:44px;width:100%;
-    display:flex;flex-direction:column;justify-content:center;gap:1px;font-family:var(--font-body);
-  }
-  .rbtn:hover{background:var(--surface-sunken);color:var(--text);}
-  .rbtn .ab{font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--text-secondary);}
-  .rbtn .fn{font-size:12px;color:var(--text-subtle);}
-  .rbtn.active{background:var(--surface-selected);box-shadow:inset 3px 0 0 var(--brand);}
-  .rbtn.active .ab{color:var(--brand);}
-  .rbtn.active .fn{color:var(--text-muted);}
-
-  .nsr-hr-ctrl{padding:10px 4px 4px;border-top:1px solid var(--border-subtle);margin-top:6px;}
-  .nsr-hr-ctrl .lbl,.dual-nsr-hr .lbl{
-    font-size:12px;color:var(--text-muted);font-weight:600;
-    display:flex;justify-content:flex-start;gap:2px;align-items:baseline;margin-bottom:5px;
-  }
-  .nsr-hr-ctrl .lbl b,.dual-nsr-hr .lbl b{color:var(--brand);font-size:14px;}
-  .nsr-hr-ctrl input[type=range],.dual-nsr-hr input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer;}
-
-  .nav-section-hd{font-size:11px;font-weight:700;color:var(--text-subtle);text-transform:uppercase;letter-spacing:.08em;padding:6px 4px 5px;display:flex;align-items:center;gap:7px;}
-  .nav-section-hd .dot-a{width:8px;height:8px;border-radius:50%;background:var(--green-dim);flex:none;}
-  .nav-section-hd .dot-b{width:8px;height:8px;border-radius:50%;background:#0891b2;flex:none;}
-  .dual-sel{
-    width:100%;min-height:44px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-    color:var(--text);font:500 14px var(--font-body);padding:8px 30px 8px 10px;cursor:pointer;-webkit-appearance:none;appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 10px center;
-  }
-  .dual-nsr-hr{padding:6px 4px 2px;}
-  .nav-divider{height:1px;background:var(--border-subtle);margin:8px 0;}
-  .nav .foot{margin-top:10px;padding:12px 4px 0;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-subtle);line-height:1.5;}
-
-  /* ── monitor ── */
-  .screenwrap{
-    display:flex;flex-direction:column;min-width:0;overflow:hidden;
-    background:var(--bezel);border:1px solid #000;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
-    font-family:'Barlow Semi Condensed',var(--font-body);color:var(--txt);
-  }
-  .topbar{display:flex;align-items:center;gap:14px;padding:9px 16px;background:linear-gradient(180deg,#141a21,#0d1117);border-bottom:1px solid #000;}
-  .brand{display:flex;align-items:center;gap:9px;letter-spacing:.5px}
-  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-  .brand b{font-weight:700;font-size:15px}
-  .brand span{color:var(--txt-dim);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
-  .topbar .spacer{flex:1}
-  .pt{font-size:12.5px;color:var(--txt-dim);text-transform:uppercase;letter-spacing:1px}
-  .pt b{color:var(--txt);font-weight:600;letter-spacing:.5px}
-  .clock{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);min-width:64px;text-align:right}
-
-  .strips-container{flex:1;display:flex;flex-direction:column;min-height:0;}
-  .strip-wrap{display:flex;flex-direction:column;flex:1;min-height:0;}
-  .strip-divider{height:3px;background:linear-gradient(90deg,#000,#1d2733,#000);flex:none;}
-
-  .vitals{display:flex;align-items:stretch;flex:none;background:#0a0e13;border-bottom:1px solid #000;}
-  .lead-tag{display:flex;align-items:center;gap:10px;padding:10px 16px;flex:1;min-width:0;}
-  .lead-tag .lead{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:18px;color:var(--green);border:1px solid var(--green-dim);border-radius:6px;padding:2px 9px;letter-spacing:1px;}
-  .strip-b .lead-tag .lead{color:var(--cyan);border-color:rgba(54,211,255,.35);}
-  .lead-tag .rname{font-size:15px;letter-spacing:.5px;}
-  .lead-tag .rname small{display:block;color:var(--txt-dim);font-size:11px;letter-spacing:1px;text-transform:uppercase;}
-  .alarm{align-self:center;margin-left:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#0a0e13;background:transparent;padding:3px 8px;border-radius:5px;font-weight:700;opacity:0;transition:opacity .2s;}
-  .alarm.show{opacity:1;background:var(--red);animation:flash 1s steps(1) infinite;}
-  @keyframes flash{50%{background:#7a1d23;color:#ff9aa0}}
-
-  .hr-box{flex:none;min-width:160px;padding:6px 18px 8px;text-align:right;border-left:1px solid #000;background:#080c10;display:flex;flex-direction:column;justify-content:center;}
-  .hr-box .lbl{font-size:11px;color:var(--green);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:6px;justify-content:flex-end;}
-  .strip-b .hr-box .lbl{color:var(--cyan);}
-  .heart{width:11px;height:11px;color:inherit;transition:transform .08s;display:inline-block;}
-  .heart.beat{transform:scale(1.6);}
-  .hr-box .val{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:58px;line-height:.95;color:var(--green);text-shadow:0 0 16px rgba(21,232,122,.35);}
-  .strip-b .hr-box .val{color:var(--cyan);text-shadow:0 0 16px rgba(54,211,255,.35);}
-  body.dual .hr-box .val{font-size:44px;}
-  .hr-box .unit{font-size:11px;color:var(--txt-dim);letter-spacing:2px;}
-
-  .screen{position:relative;background:var(--paper-bg);height:380px;}
-  body.dual .screen{height:215px;}
-  canvas{display:block;width:100%;height:100%;}
-  .screen .badge{position:absolute;left:12px;bottom:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(20,20,20,.55);letter-spacing:1px;pointer-events:none;}
-  body.mon .screen{background:var(--mon-bg);}
-  body.mon .screen .badge{color:rgba(120,255,180,.5);}
-
-  /* ── control bar (platform buttons) ── */
-  .ctrl{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border-top:1px solid #000;flex:none;font-family:var(--font-body);}
-  .seg{display:flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);}
-  .seg button{font:600 13px var(--font-body);color:var(--text-muted);background:transparent;border:none;padding:0 13px;min-height:36px;cursor:pointer;}
-  .seg button+button{border-left:1px solid var(--border);}
-  .seg button.on{background:var(--brand);color:#fff;}
-  .seg button:hover:not(.on){background:var(--surface-sunken);color:var(--text);}
-  .ctrl .tag{font-size:11px;font-weight:700;color:var(--text-subtle);text-transform:uppercase;letter-spacing:.08em;}
-  .ctrl .spacer{flex:1;}
-  .ctrl .note{font-size:12px;color:var(--text-subtle);}
-
-  @media(max-width:1000px){
-    .body{grid-template-columns:minmax(0,1fr);}
-    .nav{position:static;max-height:none;}
-    #rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
-    .hr-box .val{font-size:44px;}
-  }
-  @media(max-width:640px){
-    .topbar .pt{display:none;}
-    .hr-box{min-width:110px;padding:6px 12px;}
-    .screen{height:260px;}
-  }
-</style>
+<link rel="stylesheet" href="css/styles.css?v=1">
 </head>
 <body class="pl-page">
 <header class="pl-topbar">
@@ -144,17 +20,282 @@
   </a>
   <div class="pl-topbar-actions"><a class="pl-btn pl-btn--sm" href="../../../labs/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="pl-btn-label">All labs</span></a></div>
 </header>
-<main class="pl-lab">
+<div class="pl-lab">
 <div class="pl-labhead">
   <div class="pl-labhead-id">
     <span class="pl-labhead-num" aria-hidden="true">19</span>
     <div>
       <p class="pl-crumb"><a href="../../../labs/index.html">Virtual labs</a>  ›  Chapter 19 · The cardiovascular system: the heart</p>
-      <h1 class="pl-lab-title">ECG Rhythm Monitor</h1>
-      <p class="pl-lab-sub">Select a rhythm to watch it sweep across a bedside monitor. Change the sinus rate, switch between ECG paper and a monitor display, or compare two rhythms side by side.</p>
+      <h1 class="pl-lab-title">ECG Lab</h1>
+      <p class="pl-lab-sub">The conduction system and ECG basics, the rhythms every new nurse should recognize, a bedside monitor simulator and a rhythm identification quiz.</p>
     </div>
   </div>
 </div>
+<div class="pl-lab-body">
+  <nav class="pl-rail" role="tablist" aria-label="Lab sections" aria-orientation="vertical">
+    <p class="pl-rail-label" aria-hidden="true">In this lab</p>
+    <button class="pl-rail-item" role="tab" data-tab="theory" aria-controls="tab-theory"><span class="pl-rail-num">1</span>ECG basics</button>
+    <button class="pl-rail-item" role="tab" data-tab="rhythms" aria-controls="tab-rhythms"><span class="pl-rail-num">2</span>Rhythm strips</button>
+    <button class="pl-rail-item" role="tab" data-tab="simulator" aria-controls="tab-simulator"><span class="pl-rail-num">3</span>ECG simulator</button>
+    <button class="pl-rail-item" role="tab" data-tab="quiz" aria-controls="tab-quiz"><span class="pl-rail-num">4</span>Quiz</button>
+    <button class="pl-rail-item" role="tab" data-tab="abbreviations" aria-controls="tab-abbreviations"><span class="pl-rail-num">5</span>Abbreviations</button>
+  </nav>
+  <div class="pl-lab-main">
+<main>
+
+<!-- ================================================================ 1 ECG BASICS -->
+<section id="tab-theory" class="tab prose" role="tabpanel" hidden>
+<h2>ECG basics</h2>
+
+<p class="lead">An electrocardiogram (ECG) is a recording of the electrical activity of the heart, picked up by electrodes on the skin. It shows the electrical signal that tells the heart muscle to contract; it does <b>not</b> show the contraction itself or how well the heart pumps blood. Nurses use continuous cardiac monitoring to spot changes in heart rate and rhythm early, to see how a client responds to treatment or medication, and to recognize life-threatening rhythms quickly enough to act.</p>
+
+<div class="keybox">
+<h3 id="key-terms">Key terms</h3>
+<dl>
+<dt>Depolarization</dt>
+<dd>The electrical change that spreads through heart muscle cells and triggers them to contract. On the ECG it appears as the P wave (atria) and the QRS complex (ventricles).</dd>
+<dt>Repolarization</dt>
+<dd>The recovery of the cells' electrical charge so they can be stimulated again. On the ECG, ventricular repolarization appears as the T wave.</dd>
+<dt>Automaticity</dt>
+<dd>The ability of certain heart cells to start an electrical impulse on their own, without an outside signal.</dd>
+<dt>Conduction</dt>
+<dd>The passing of the electrical impulse from cell to cell along the heart's conduction system.</dd>
+<dt>Pacemaker</dt>
+<dd>Any part of the heart that sets the heart rate. The normal pacemaker is the sinoatrial (SA) node. (An artificial pacemaker is a device that does the same job.)</dd>
+<dt>Lead</dt>
+<dd>A view of the heart's electrical activity recorded between two electrodes (or between one electrode and a reference point).</dd>
+<dt>Artifact</dt>
+<dd>Any signal on the tracing that does not come from the heart, such as muscle tremor, client movement, a loose electrode or electrical interference.</dd>
+</dl>
+</div>
+
+<h3 id="conduction-system">The conduction system of the heart</h3>
+<p>Specialized cells in the heart generate and carry the electrical impulse so that the chambers contract in an organized order. The impulse normally follows this path:</p>
+<ol>
+<li><b>Sinoatrial (SA) node</b>: located in the upper wall of the right atrium. It has the fastest natural rate, so it is the normal pacemaker, firing about 60–100 times per minute at rest.</li>
+<li><b>Atria</b>: the impulse spreads through the atrial muscle (along the internodal pathways) and both atria depolarize and contract.</li>
+<li><b>Atrioventricular (AV) node</b>: located near the junction of the atria and ventricles. It slows the impulse by about 0.1 s, which gives the atria time to finish emptying their blood into the ventricles before the ventricles contract.</li>
+<li><b>Bundle of His</b>: carries the impulse from the AV node into the septum between the ventricles.</li>
+<li><b>Right and left bundle branches</b>: carry the impulse down each side of the septum toward the ventricles.</li>
+<li><b>Purkinje fibres</b>: spread through the ventricular walls and depolarize the ventricular muscle quickly, so the ventricles contract almost together.</li>
+</ol>
+
+<figure class="fig">
+<svg viewBox="0 0 640 430" role="img" aria-labelledby="fig1-title">
+<title id="fig1-title">Simplified heart showing the path of the electrical impulse from the SA node to the AV node, bundle of His, bundle branches and Purkinje fibres</title>
+<defs>
+<marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0b4f7c"/></marker>
+</defs>
+<path d="M210 110 Q210 55 265 55 L375 55 Q430 55 430 110 L430 240 Q430 330 320 410 Q210 330 210 240 Z" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+<line x1="210" y1="180" x2="430" y2="180" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.7"/>
+<line x1="320" y1="55" x2="320" y2="400" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.7"/>
+<!-- conduction path -->
+<path d="M258 80 L392 80" fill="none" stroke="#0b4f7c" stroke-width="3" marker-end="url(#f1-arr)"/>
+<path d="M250 102 Q272 145 302 170" fill="none" stroke="#0b4f7c" stroke-width="3" marker-end="url(#f1-arr)"/>
+<line x1="310" y1="186" x2="320" y2="236" stroke="#0b4f7c" stroke-width="3.5"/>
+<path d="M320 238 L287 324" fill="none" stroke="#0b4f7c" stroke-width="3" marker-end="url(#f1-arr)"/>
+<path d="M320 238 L353 324" fill="none" stroke="#0b4f7c" stroke-width="3" marker-end="url(#f1-arr)"/>
+<g stroke="#0b4f7c" stroke-width="2" fill="none">
+<path d="M287 328 L268 350 M287 328 L287 360 M287 328 L304 350"/>
+<path d="M353 328 L336 350 M353 328 L353 360 M353 328 L372 350"/>
+</g>
+<!-- nodes -->
+<circle cx="245" cy="92" r="10" fill="#b45309" stroke="#fff" stroke-width="2"/>
+<circle cx="310" cy="178" r="9" fill="#b45309" stroke="#fff" stroke-width="2"/>
+<!-- leaders -->
+<g stroke="#6b7280" stroke-width="1.5">
+<line x1="235" y1="92" x2="200" y2="92"/>
+<line x1="301" y1="178" x2="200" y2="178"/>
+<line x1="302" y1="285" x2="200" y2="285"/>
+<line x1="316" y1="215" x2="440" y2="215"/>
+<line x1="338" y1="285" x2="440" y2="285"/>
+<line x1="372" y1="350" x2="440" y2="350"/>
+</g>
+<g fill="#1f2937" font-size="16" font-weight="600">
+<text x="195" y="98" text-anchor="end">SA node</text>
+<text x="195" y="184" text-anchor="end">AV node</text>
+<text x="195" y="291" text-anchor="end">Right bundle branch</text>
+<text x="445" y="221">Bundle of His</text>
+<text x="445" y="291">Left bundle branch</text>
+<text x="445" y="356">Purkinje fibres</text>
+</g>
+</svg>
+<figcaption>Figure 1. The conduction system, simplified. The heart is drawn as you would face a client, so the client's right side is on the left of the picture. Arrows show the direction of the impulse: SA node, atria, AV node, bundle of His, bundle branches, Purkinje fibres.</figcaption>
+</figure>
+
+<p><b>Backup pacemakers.</b> Cells lower in the system can also fire on their own (automaticity), but at slower rates. They normally stay quiet because the faster SA node reaches them first. If a higher pacemaker fails or its impulse is blocked, the next one takes over as an <i>escape</i> rhythm.</p>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Pacemaker site</th><th>Intrinsic rate (beats/min)</th><th>If the site above it fails</th></tr></thead>
+<tbody>
+<tr><td>SA node</td><td>60–100</td><td>Normal pacemaker</td></tr>
+<tr><td>AV junction (AV node and the tissue around it)</td><td>40–60</td><td>Takes over as the pacemaker; the rate is slower</td></tr>
+<tr><td>Ventricles (Purkinje fibres)</td><td>20–40</td><td>Last resort; very slow, often poorly tolerated, and the QRS is wide</td></tr>
+</tbody></table></div>
+
+<h3 id="ecg-waves">From electrical activity to the ECG waves</h3>
+<p>The ECG draws the heart's electrical activity as a line over time. When the impulse travels <i>toward</i> a positive electrode, the line goes up; when it travels <i>away</i>, the line goes down; when nothing is happening, the line is flat (the baseline, also called the isoelectric line). Each part of the heart cycle makes a typical wave:</p>
+<ul>
+<li><b>P wave</b>: atrial depolarization (the atria are about to contract).</li>
+<li><b>PR interval</b>: from the start of the P wave to the start of the QRS complex. It includes the pause at the AV node.</li>
+<li><b>QRS complex</b>: ventricular depolarization (the ventricles are about to contract). It is tall because the ventricles have much more muscle than the atria. Atrial repolarization also happens during this time, but it is too small to see and is hidden in the QRS. The first downward wave is the Q wave, the first upward wave is the R wave, and the downward wave after the R wave is the S wave.</li>
+<li><b>ST segment</b>: the short flat stretch between the end of the QRS and the start of the T wave, while the ventricles are fully depolarized. Normally it lies on the baseline. ST <b>elevation</b> or <b>depression</b> can signal myocardial ischemia (too little blood flow to the heart muscle) or injury, so it should always be reported and followed up.</li>
+<li><b>T wave</b>: ventricular repolarization (the ventricles recover).</li>
+<li><b>QT interval</b>: from the start of the QRS to the end of the T wave; the total time for ventricular depolarization and repolarization.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 640 470" role="img" aria-labelledby="fig2-title">
+<title id="fig2-title">One normal heartbeat on ECG paper with the P wave, Q, R and S waves, T wave, baseline, PR interval, QRS duration, ST segment and QT interval labelled</title>
+<defs>
+<pattern id="f2-small" width="20" height="20" patternUnits="userSpaceOnUse" x="20" y="20"><path d="M20 0 H0 V20" fill="none" stroke="#e55656" stroke-width="0.6" opacity="0.5"/></pattern>
+<pattern id="f2-large" width="100" height="100" patternUnits="userSpaceOnUse" x="20" y="20"><path d="M100 0 H0 V100" fill="none" stroke="#e55656" stroke-width="1.4" opacity="0.8"/></pattern>
+</defs>
+<rect x="20" y="20" width="600" height="300" fill="#fff3f3"/>
+<rect x="20" y="20" width="600" height="300" fill="url(#f2-small)"/>
+<rect x="20" y="20" width="600" height="300" fill="url(#f2-large)"/>
+<rect x="20" y="20" width="600" height="300" fill="none" stroke="#e55656" stroke-width="1.4"/>
+<path d="M20 220 L80 220 Q100 140 120 220 L160 220 L168 232 L180 60 L192 280 L200 220 L260 220 Q310 130 360 220 L620 220" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#1f2937" font-size="16" font-weight="700">
+<text x="100" y="168" text-anchor="middle">P</text>
+<text x="180" y="48" text-anchor="middle">R</text>
+<text x="148" y="250" text-anchor="middle">Q</text>
+<text x="214" y="288">S</text>
+<text x="230" y="206" text-anchor="middle" font-weight="600">ST</text>
+<text x="310" y="162" text-anchor="middle">T</text>
+</g>
+<text x="400" y="208" fill="#1f2937" font-size="16">Baseline (flat line)</text>
+<!-- brackets -->
+<g stroke="#0b4f7c" stroke-width="2.5" fill="none">
+<path d="M80 336 V354 M160 336 V354 M80 345 H160"/>
+<path d="M160 371 V389 M200 371 V389 M160 380 H200"/>
+<path d="M200 406 V424 M260 406 V424 M200 415 H260"/>
+<path d="M160 441 V459 M360 441 V459 M160 450 H360"/>
+</g>
+<g fill="#1f2937" font-size="16" font-weight="600">
+<text x="170" y="350">PR interval</text>
+<text x="210" y="385">QRS duration</text>
+<text x="270" y="420">ST segment</text>
+<text x="370" y="455">QT interval</text>
+</g>
+</svg>
+<figcaption>Figure 2. One normal heartbeat (PQRST) on ECG paper. The P wave is atrial depolarization, the QRS complex is ventricular depolarization, and the T wave is ventricular repolarization. The PR interval runs from the start of the P wave to the start of the QRS; the QT interval runs from the start of the QRS to the end of the T wave.</figcaption>
+</figure>
+
+<p><b>Electrical comes before mechanical.</b> Each wave on the ECG appears <i>just before</i> the muscle contracts. The P wave comes before atrial contraction, and the QRS complex comes before ventricular contraction, so a normal-looking ECG does not prove that the heart is pumping. To see how these electrical events line up with pressures, valves and heart sounds, use the <a href="../lab-02/index.html">Cardiac Cycle Simulator</a> (Chapter 19, Lab 2).</p>
+
+<h3 id="normal-values">Normal values</h3>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Measurement</th><th>Normal adult value</th><th>On ECG paper</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Heart rate</td><td>60–100 beats/min</td><td>Depends on how far apart the QRS complexes are</td><td>Below 60 is bradycardia; above 100 is tachycardia</td></tr>
+<tr><td>PR interval</td><td>0.12–0.20 s</td><td>3–5 small boxes</td><td>A long PR interval means the impulse is delayed at the AV node</td></tr>
+<tr><td>QRS duration</td><td>0.06–0.10 s (less than 0.12 s)</td><td>Under 3 small boxes</td><td>A wide QRS suggests the impulse is spreading slowly through the ventricles (for example, a ventricular origin or a bundle branch block)</td></tr>
+<tr><td>QT interval</td><td>About 0.36–0.44 s</td><td>About 9–11 small boxes</td><td>The QT interval changes with heart rate, so the corrected QT (QTc) is used. A long QT raises the risk of a dangerous rhythm called torsades de pointes</td></tr>
+</tbody></table></div>
+
+<h3 id="ecg-paper">Reading ECG paper</h3>
+<p>ECG paper is a grid, and the standard paper speed is 25 mm per second. Because the speed is fixed, distance along the strip tells you time.</p>
+<ul>
+<li>One <b>small box</b> = 1 mm = <b>0.04 s</b>.</li>
+<li>One <b>large box</b> = 5 small boxes = 5 mm = <b>0.20 s</b>.</li>
+<li>5 large boxes = 1 second; 30 large boxes = 6 seconds.</li>
+<li>Up and down (height) shows voltage: 10 mm = 1 millivolt (mV), so one small box = 0.1 mV and one large box = 0.5 mV.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 640 390" role="img" aria-labelledby="fig3-title">
+<title id="fig3-title">A piece of ECG paper with one large box and one small box marked: a large box is 0.20 seconds wide and 0.5 millivolts high, a small box is 0.04 seconds wide and 0.1 millivolts high</title>
+<defs>
+<pattern id="f3-small" width="22" height="22" patternUnits="userSpaceOnUse" x="100" y="70"><path d="M22 0 H0 V22" fill="none" stroke="#e55656" stroke-width="0.8" opacity="0.55"/></pattern>
+<pattern id="f3-large" width="110" height="110" patternUnits="userSpaceOnUse" x="100" y="70"><path d="M110 0 H0 V110" fill="none" stroke="#e55656" stroke-width="2" opacity="0.85"/></pattern>
+</defs>
+<rect x="100" y="70" width="440" height="220" fill="#fff3f3"/>
+<rect x="100" y="70" width="440" height="220" fill="url(#f3-small)"/>
+<rect x="100" y="70" width="440" height="220" fill="url(#f3-large)"/>
+<rect x="100" y="70" width="440" height="220" fill="none" stroke="#e55656" stroke-width="2"/>
+<rect x="320" y="70" width="110" height="110" fill="none" stroke="#0b4f7c" stroke-width="4"/>
+<rect x="122" y="268" width="22" height="22" fill="#fff" stroke="#b45309" stroke-width="3"/>
+<g stroke="#0b4f7c" stroke-width="2.5" fill="none">
+<path d="M320 44 V62 M430 44 V62 M320 53 H430"/>
+<path d="M548 70 H566 M548 180 H566 M557 70 V180" transform="translate(-5 0)"/>
+</g>
+<g stroke="#b45309" stroke-width="2.5" fill="none">
+<path d="M122 300 V318 M144 300 V318 M122 309 H144"/>
+<path d="M82 268 H100 M82 290 H100 M91 268 V290" transform="translate(-6 0)"/>
+</g>
+<g fill="#1f2937" font-size="16" font-weight="600">
+<text x="375" y="34" text-anchor="middle">Large box: 0.20 s</text>
+<text x="566" y="130">0.5 mV</text>
+<text x="133" y="340" text-anchor="middle">Small box: 0.04 s</text>
+<text x="78" y="284" text-anchor="end">0.1 mV</text>
+<text x="320" y="376" text-anchor="middle" font-weight="400">Speed 25 mm/s: 1 small box = 1 mm</text>
+</g>
+</svg>
+<figcaption>Figure 3. A piece of ECG paper. The large box (blue) is 5 small boxes wide and high: 0.20 s across and 0.5 mV up. The small box (amber) is 0.04 s across and 0.1 mV up.</figcaption>
+</figure>
+
+<h3 id="heart-rate">Calculating heart rate</h3>
+<p>Three methods are commonly used. Choose the one that fits the rhythm.</p>
+<ol>
+<li><b>Six-second method</b> (works for regular <i>and</i> irregular rhythms). Count the QRS complexes in a 6-second strip and multiply by 10. Most monitor strips have marks every 3 seconds along the top or bottom, so 6 seconds is two segments. <i>Example:</i> 7 QRS complexes in 6 seconds × 10 = <b>70 beats/min</b>.</li>
+<li><b>300 method</b> (regular rhythms only). Count the large boxes between two neighbouring R waves and divide 300 by that number. <i>Example:</i> 4 large boxes between R waves: 300 ÷ 4 = <b>75 beats/min</b>.</li>
+<li><b>1500 method</b> (regular rhythms only; the most precise). Count the small boxes between two neighbouring R waves and divide 1500 by that number. <i>Example:</i> 18 small boxes between R waves: 1500 ÷ 18 = 83.3, so about <b>83 beats/min</b>.</li>
+</ol>
+<p>These numbers work because there are 300 large boxes (or 1500 small boxes) in one minute at 25 mm/s. When the rhythm is irregular, the 300 and 1500 methods can give very different answers from beat to beat, so use the six-second method. If the atrial and ventricular rates differ (for example, in some heart blocks), calculate both: count P waves for the atrial rate and QRS complexes for the ventricular rate.</p>
+
+<h3 id="leads">Leads and electrode placement</h3>
+<p>A <b>lead</b> is a view of the heart's electrical activity between electrodes. A <b>12-lead ECG</b> gives 12 different views of the heart and is needed to identify the location of a myocardial infarction (heart attack) and many other problems. A bedside monitor usually shows only one or two leads. The most common choice is <b>lead II</b>: the positive electrode is on the left leg (and the negative on the right arm), so the impulse travelling down and to the left moves toward the positive electrode. P waves and QRS complexes are therefore upright and easy to see.</p>
+<p>For a 5-electrode monitoring set, the colour code used in North America (American Heart Association, AHA) is:</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Colour</th><th>Position</th></tr></thead>
+<tbody>
+<tr><td>White</td><td>Right arm: below the right clavicle (collarbone)</td></tr>
+<tr><td>Black</td><td>Left arm: below the left clavicle</td></tr>
+<tr><td>Red</td><td>Left leg: lower left abdomen or lower left rib cage</td></tr>
+<tr><td>Green</td><td>Right leg: lower right abdomen or lower right rib cage (the reference or ground electrode)</td></tr>
+<tr><td>Brown</td><td>Chest: V1 position, 4th intercostal space at the right edge of the sternum</td></tr>
+</tbody></table></div>
+<p><b>Memory aid:</b> “White on right, smoke (black) over fire (red); clouds (white) over grass (green).” The “smoke over fire” pair is on the client's left side, and “clouds over grass” is on the right side.</p>
+<p>Colour codes differ between manufacturers and regions. The international (IEC) code, for example, uses red, yellow, green and black for the limb electrodes. Always check the colour guide on your device and the unit's policy before you place electrodes.</p>
+<p><b>Reducing artifact:</b></p>
+<ul>
+<li>Clean and dry the skin; clip (do not shave) hair if needed.</li>
+<li>Avoid placing electrodes over bone, large muscles or skin folds.</li>
+<li>Replace electrodes according to policy, and check that gel is moist and the lead wires are not pulled or tangled.</li>
+<li>Check the <b>client</b> before the monitor. Treat the client, not the monitor.</li>
+</ul>
+
+<h3 id="systematic-approach">A systematic approach to a rhythm strip</h3>
+<p>Use the same five steps every time so that you do not miss anything. These are the steps used throughout this lab.</p>
+<ol>
+<li><b>Rate.</b> Calculate the atrial rate (P waves) and the ventricular rate (QRS complexes).</li>
+<li><b>Rhythm (regularity).</b> Are the R–R intervals equal? Are the P–P intervals equal?</li>
+<li><b>P waves.</b> Are they present? Upright? Is there one before every QRS? Do they all look the same?</li>
+<li><b>PR interval.</b> Measure it. Is it within 0.12–0.20 s, and is it the same from beat to beat?</li>
+<li><b>QRS complex.</b> Is it narrow (less than 0.12 s) or wide?</li>
+</ol>
+<p>Then <b>interpret</b> the rhythm, and <b>assess the client</b>: level of consciousness, pulse, blood pressure, and symptoms such as chest pain, shortness of breath, dizziness or fainting. The rhythm on the screen must always be matched with the client in the bed.</p>
+
+<div class="callout"><b>Nursing tip:</b> Always assess the client first. A loose electrode or movement can look like a lethal rhythm, and a normal-looking rhythm does not guarantee a pulse (pulseless electrical activity, PEA). Check the client's responsiveness, breathing and pulse before you act on what the monitor shows.</div>
+</section>
+
+<!-- ================================================================ 2 RHYTHM STRIPS -->
+<section id="tab-rhythms" class="tab" role="tabpanel" hidden>
+  <div class="prose">
+    <h2>Rhythm strips</h2>
+    <p class="lead">Each strip below is 6 seconds of lead II at 25 mm/s (the marks along the top are 3 seconds apart). Use the five steps from ECG basics on every strip: rate, regularity, P waves, PR interval and QRS width.</p>
+    <nav class="rjump" aria-label="Rhythm groups" id="rjump"></nav>
+  </div>
+  <div id="rhythmGroups"></div>
+</section>
+
+<!-- ================================================================ 3 SIMULATOR -->
+<section id="tab-simulator" class="tab" role="tabpanel" hidden>
+  <div class="prose simhead">
+    <h2>ECG simulator</h2>
+    <p class="muted">Select a rhythm to watch it sweep across a bedside monitor. Change the sinus rate, switch between ECG paper and a monitor display, or compare two rhythms side by side.</p>
+  </div>
 <div class="device">
   <div class="body">
     <!-- ══ LEFT NAV ══ -->
@@ -283,456 +424,57 @@
     </div><!-- /screenwrap -->
   </div><!-- /body -->
 </div><!-- /device -->
+</section>
+
+<!-- ================================================================ 4 QUIZ -->
+<section id="tab-quiz" class="tab" role="tabpanel" hidden>
+  <div class="prose"><h2>Check your understanding</h2>
+  <p class="muted">Ten questions in NCLEX style, mostly rhythm identification: read the strip with the five steps, then choose. Each attempt draws a new set.</p></div>
+  <div class="quiz">
+    <div class="qbar"><div id="qBar"></div></div>
+    <div class="qcard" id="quizCard">
+      <div class="qmeta"><span id="qProg"></span><span class="chip" id="qTopic"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="qstrip" id="qStrip" hidden><canvas aria-label="Rhythm strip"></canvas><p class="small muted">Lead II, 6 seconds, 25 mm/s. The marks along the top are 3 seconds apart.</p></div>
+      <p class="qhint" id="qHint"></p>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn" id="qCheck">Check answer</button><button class="btn" id="qNext" hidden>Next question →</button></div>
+    </div>
+    <div class="qcard" id="quizEnd" hidden>
+      <p class="qprog">Your score</p>
+      <p class="qscore" id="qScore"></p>
+      <p id="qMsg"></p>
+      <div class="tchips" id="qTopics"></div>
+      <h3>Review</h3>
+      <ol class="review" id="qReview"></ol>
+      <button class="btn" id="qRestart">↺ Take a new quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 5 ABBREVIATIONS -->
+<section id="tab-abbreviations" class="tab prose" role="tabpanel" hidden>
+  <h2>Abbreviations</h2>
+  <p class="lead">All abbreviations and unit symbols used in this lab. Each tab also lists the ones it uses at the bottom of the page.</p>
+  <div id="abbrAll" class="tblwrap"></div>
+</section>
+
 </main>
+  </div>
+</div>
+</div>
 <footer class="pl-footer">
   <p>Lab design, ideas and content by the course instructor. Simulations programmed by Claude Code, with some assistance from ChatGPT Codex.</p>
-  <p>No learner data are stored, saved or sent.</p>
+  <p>No learner data are stored, saved or sent. Rhythm strips are synthesized for teaching and are not real client data; for educational use only, not for clinical diagnosis.</p>
 </footer>
 
-<script>
-"use strict";
-/* ============================================================
-   ECG RHYTHM MONITOR — synthesized waveform engine
-   ============================================================ */
-
-function gauss(t,c,sd){const d=t-c;return Math.exp(-(d*d)/(2*sd*sd));}
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-
-function pWave(t,tc,retrograde){
-  return retrograde ? -0.10*gauss(t,tc,0.013) : 0.15*gauss(t,tc,0.025);
-}
-
-function complexAt(t,e){
-  const tc=e.t;
-  switch(e.kind){
-    case 'normal':{
-      let v=0;
-      v+=-0.10*gauss(t,tc-0.026,0.009);
-      v+= 1.00*gauss(t,tc,0.0085);
-      v+=-0.23*gauss(t,tc+0.026,0.011);
-      v+= 0.30*gauss(t,tc+0.20,0.045);
-      return v;
-    }
-    case 'pvc':{
-      let v=0;
-      v+= 1.28*gauss(t,tc,0.030);
-      v+=-0.50*gauss(t,tc+0.060,0.034);
-      v+=-0.55*gauss(t,tc+0.165,0.060);
-      return v;
-    }
-    case 'vt':{
-      let v=0;
-      v+= 1.00*gauss(t,tc,0.034);
-      v+=-0.78*gauss(t,tc+0.065,0.044);
-      return v;
-    }
-    case 'escape':{
-      let v=0;
-      v+= 0.92*gauss(t,tc,0.024);
-      v+=-0.34*gauss(t,tc+0.055,0.032);
-      v+=-0.36*gauss(t,tc+0.210,0.060);
-      return v;
-    }
-  }
-  return 0;
-}
-
-/* ---- rhythm definitions ---- */
-const PR=0.16;
-const RHYTHMS={
-  nsr:{ ab:'NSR', name:'Normal Sinus Rhythm',
-    init(s){s.tv=0;},
-    extend(s,u){const RR=60/(s.nsr_hr||75);while(s.tv<u){s.tv+=RR;s.A.push({t:s.tv-PR});s.V.push({t:s.tv,kind:'normal'});}} },
-
-  stach:{ ab:'STACH', name:'Sinus Tachycardia',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.40;s.A.push({t:s.tv-PR});s.V.push({t:s.tv,kind:'normal'});}} },
-
-  sbrad:{ ab:'SBRAD', name:'Sinus Bradycardia',
-    init(s){s.tv=0;},
-    extend(s,u){const RR=60/55;while(s.tv<u){s.tv+=RR;s.A.push({t:s.tv-PR});s.V.push({t:s.tv,kind:'normal'});}} },
-
-  afib:{ ab:'AFIB', name:'Atrial Fibrillation',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.36+s.rng()*0.50;s.V.push({t:s.tv,kind:'normal'});}},
-    baseline(t){return 0.055*Math.sin(2*Math.PI*7*t)+0.04*Math.sin(2*Math.PI*11.3*t+1.1)+0.025*Math.sin(2*Math.PI*5.1*t+2.4);} },
-
-  aflut:{ ab:'AFLUT', name:'Atrial Flutter',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.80;s.V.push({t:s.tv,kind:'normal'});}},
-    baseline(t){
-      const ph=((t*5.0)%1+1)%1;
-      return ph<0.75 ? 0.28*(0.5-ph/0.75) : 0.28*(-0.5+(ph-0.75)/0.25);
-    } },
-
-  svt:{ ab:'SVT', name:'Supraventricular Tachycardia',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.34;s.V.push({t:s.tv,kind:'normal'});s.A.push({t:s.tv+0.08,retrograde:true});}} },
-
-  vtach:{ ab:'VTACH', name:'Ventricular Tachycardia',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.325;s.V.push({t:s.tv,kind:'vt'});}} },
-
-  vfib:{ ab:'VFIB', name:'Ventricular Fibrillation', noRate:true, alarm:true,
-    init(){},extend(){},
-    baseline(t){
-      const amp=0.42+0.20*Math.sin(2*Math.PI*0.6*t+0.5);
-      const v=Math.sin(2*Math.PI*4.4*t)+0.75*Math.sin(2*Math.PI*7.1*t+1.2)+0.55*Math.sin(2*Math.PI*10.3*t+2.7);
-      return amp*v/2.3+0.04*Math.sin(2*Math.PI*23*t+t);
-    } },
-
-  asystole:{ ab:'ASYS', name:'Asystole', noRate:true, alarm:true,
-    init(){},extend(){},
-    baseline(t){return 0.018*Math.sin(2*Math.PI*0.28*t)+0.008*Math.sin(2*Math.PI*1.7*t+1);} },
-
-  avb1:{ ab:'1° AVB', name:'First-Degree AV Block',
-    init(s){s.tv=0;},
-    extend(s,u){while(s.tv<u){s.tv+=0.84;s.A.push({t:s.tv-0.30});s.V.push({t:s.tv,kind:'normal'});}} },
-
-  avb2m1:{ ab:'Mobitz I', name:'2° AV Block · Mobitz I (Wenckebach)',
-    init(s){s.tp=0;s.c=0;},
-    extend(s,u){while(s.tp<u){s.tp+=0.84;s.A.push({t:s.tp});if(s.c<3){s.V.push({t:s.tp+0.18+s.c*0.08,kind:'normal'});}s.c=(s.c+1)%4;}} },
-
-  avb2m2:{ ab:'Mobitz II', name:'2° AV Block · Mobitz II',
-    init(s){s.tp=0;s.c=0;},
-    extend(s,u){while(s.tp<u){s.tp+=0.76;s.A.push({t:s.tp});if(s.c<2){s.V.push({t:s.tp+0.20,kind:'normal'});}s.c=(s.c+1)%3;}} },
-
-  avb3:{ ab:'3° AVB', name:'Third-Degree (Complete) AV Block',
-    init(s){s.ta=0;s.tve=0;},
-    extend(s,u){while(s.ta<u){s.ta+=0.70;s.A.push({t:s.ta});}while(s.tve<u){s.tve+=1.55;s.V.push({t:s.tve,kind:'escape'});}} },
-
-  pvc:{ ab:'PVC', name:'Premature Ventricular Contractions',
-    init(s){s.tv=0;s.i=0;},
-    extend(s,u){while(s.tv<u){s.i++;const exp=s.tv+0.80;if(s.i%5===0){s.V.push({t:exp-0.30,kind:'pvc'});s.tv=exp;}else{s.A.push({t:exp-PR});s.V.push({t:exp,kind:'normal'});s.tv=exp;}}} }
-};
-const ORDER=['nsr','stach','sbrad','afib','aflut','svt','vtach','vfib','asystole','avb1','avb2m1','avb2m2','avb3','pvc'];
-
-/* ============================================================
-   GLOBAL SETTINGS
-   ============================================================ */
-let DPR=Math.min(window.devicePixelRatio||1,2);
-let mmps=25, pxPerSec=0;
-let running=true, theme='paper', dualMode=false;
-let pxAccGlobal=0;
-
-function getCSS(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
-function colors(){
-  return theme==='mon'
-    ? {bg:getCSS('--mon-bg'),minor:getCSS('--mon-minor'),major:getCSS('--mon-major'),trace:getCSS('--mon-trace')}
-    : {bg:getCSS('--paper-bg'),minor:getCSS('--paper-minor'),major:getCSS('--paper-major'),trace:getCSS('--paper-trace')};
-}
-function traceColor(stIdx){
-  if(stIdx===1&&dualMode&&theme==='mon') return getCSS('--cyan');
-  return colors().trace;
-}
-
-/* ============================================================
-   PER-STRIP STATE
-   ============================================================ */
-function makeStrip(idx){
-  const st={
-    idx, key:'nsr', def:RHYTHMS.nsr, s:null, nsr_hr:75,
-    cv:document.getElementById('cv'+idx),
-    screenEl:document.getElementById('screen'+idx),
-    hrEl:document.getElementById('hr'+idx),
-    rnameEl:document.getElementById('rname'+idx),
-    rabbrEl:document.getElementById('rabbr'+idx),
-    alarmEl:document.getElementById('alarm'+idx),
-    heartEl:document.getElementById('heart'+idx),
-    badgeEl:document.getElementById('badge'+idx),
-    grid:document.createElement('canvas'),
-    W:0,H:0,PXMM:0,baseY:0,
-    cursorX:0,prevY:0,cursorT:0,prevT:0,wrapFlag:true,rPeaks:[],
-  };
-  st.ctx=st.cv.getContext('2d');
-  st.gctx=st.grid.getContext('2d');
-  return st;
-}
-const strips=[makeStrip(0),makeStrip(1)];
-
-/* ---- grid ---- */
-function buildGrid(st){
-  const c=colors();
-  const {W,H,PXMM,baseY,gctx}=st;
-  gctx.fillStyle=c.bg;gctx.fillRect(0,0,W,H);
-  gctx.lineWidth=1;gctx.strokeStyle=c.minor;gctx.beginPath();
-  for(let x=0;x<=W;x+=PXMM){gctx.moveTo(x+.5,0);gctx.lineTo(x+.5,H);}
-  for(let y=baseY%PXMM;y<=H;y+=PXMM){gctx.moveTo(0,y+.5);gctx.lineTo(W,y+.5);}
-  gctx.stroke();
-  const m=PXMM*5;
-  gctx.lineWidth=1.4;gctx.strokeStyle=c.major;gctx.beginPath();
-  for(let x=0;x<=W;x+=m){gctx.moveTo(x+.5,0);gctx.lineTo(x+.5,H);}
-  for(let y=baseY%m;y<=H;y+=m){gctx.moveTo(0,y+.5);gctx.lineTo(W,y+.5);}
-  gctx.stroke();
-}
-
-/* track last sizes to suppress redundant ResizeObserver fires */
-const lastSizes=[[0,0],[0,0]];
-
-function resizeStrip(st){
-  DPR=Math.min(window.devicePixelRatio||1,2);
-  const sc=st.screenEl;
-  let w=sc.clientWidth,h=sc.clientHeight;
-  if(!w||w<2)w=900;
-  if(!h||h<2)h=dualMode?220:360;
-  lastSizes[st.idx]=[w,h];
-  st.W=Math.round(w*DPR); st.H=Math.round(h*DPR);
-  st.cv.width=st.W; st.cv.height=st.H;
-  st.cv.style.width=w+'px'; st.cv.style.height=h+'px';
-  st.grid.width=st.W; st.grid.height=st.H;
-  st.PXMM=5*DPR;
-  st.baseY=Math.round(st.H*0.52);
-  pxPerSec=mmps*st.PXMM;
-  buildGrid(st);
-  st.ctx.drawImage(st.grid,0,0);
-  st.cursorX=0; st.wrapFlag=true;
-}
-
-/* ---- ECG voltage computation ---- */
-function ecgAt(st,t){
-  let v=st.def.baseline?st.def.baseline(t):0;
-  for(let i=0;i<st.s.A.length;i++){const a=st.s.A[i];if(t>a.t-.20&&t<a.t+.20)v+=pWave(t,a.t,a.retrograde);}
-  for(let i=0;i<st.s.V.length;i++){const e=st.s.V[i];if(t>e.t-.10&&t<e.t+.45)v+=complexAt(t,e);}
-  return v;
-}
-
-/* ---- rhythm selection ---- */
-function selectRhythm(key,stIdx){
-  const st=strips[stIdx];
-  st.key=key; st.def=RHYTHMS[key];
-  st.s={A:[],V:[],rng:mulberry32(0xC0FFEE+key.length*7+ORDER.indexOf(key)*131),nsr_hr:st.nsr_hr};
-  if(st.def.init)st.def.init(st.s);
-  st.cursorT=0; st.prevT=0; st.rPeaks=[];
-  st.def.extend(st.s,2.0);
-  // vitals bar
-  st.rnameEl.firstChild.nodeValue=st.def.name;
-  st.rabbrEl.textContent=st.def.ab;
-  st.alarmEl.classList.toggle('show',!!st.def.alarm);
-  st.hrEl.textContent='--';
-  // single-mode nav buttons
-  if(stIdx===0&&!dualMode){
-    document.querySelectorAll('.rbtn').forEach(b=>b.classList.toggle('active',b.dataset.k===key));
-    document.getElementById('nsrHrCtrl').style.display=key==='nsr'?'block':'none';
-  }
-  // clear canvas
-  if(st.W>2){st.ctx.drawImage(st.grid,0,0);}
-  st.cursorX=0; st.wrapFlag=true;
-}
-
-/* ---- sound ---- */
-let audio=null,soundOn=false;
-function beep(){
-  if(!soundOn)return;
-  if(!audio){try{audio=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return;}}
-  if(audio.state==='suspended')audio.resume();
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type='sine';o.frequency.value=920;
-  g.gain.setValueAtTime(.0001,audio.currentTime);
-  g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.01);
-  g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09);
-  o.connect(g).connect(audio.destination);
-  o.start();o.stop(audio.currentTime+.1);
-}
-function pulse(st){st.heartEl.classList.add('beat');setTimeout(()=>st.heartEl.classList.remove('beat'),90);}
-
-function updateHR(st){
-  if(st.def.noRate){st.hrEl.textContent='--';return;}
-  if(st.rPeaks.length<2){st.hrEl.textContent='--';return;}
-  const n=Math.min(st.rPeaks.length-1,6);
-  let sum=0;for(let i=st.rPeaks.length-n;i<st.rPeaks.length;i++)sum+=st.rPeaks[i]-st.rPeaks[i-1];
-  st.hrEl.textContent=String(Math.round(60/(sum/n)));
-}
-
-/* ---- draw one pixel column ---- */
-const GAP=10;
-function drawColumn(st){
-  if(!st.W)return;
-  const px=st.cursorX;
-  st.cursorX++;
-  let wrapped=false;
-  if(st.cursorX>=st.W){st.cursorX=0;wrapped=true;}
-  st.prevT=st.cursorT;
-  st.cursorT+=1/pxPerSec;
-  st.def.extend(st.s,st.cursorT+1.0);
-  // trim old events
-  st.s.A=st.s.A.filter(e=>e.t>st.cursorT-.6);
-  st.s.V=st.s.V.filter(e=>e.t>st.cursorT-.6);
-  // R-peak detection
-  for(let i=0;i<st.s.V.length;i++){
-    const e=st.s.V[i];
-    if(e.t>st.prevT&&e.t<=st.cursorT){
-      st.rPeaks.push(e.t);if(st.rPeaks.length>12)st.rPeaks.shift();
-      updateHR(st);pulse(st);beep();
-    }
-  }
-  const mv=ecgAt(st,st.cursorT);
-  const y=st.baseY-mv*st.PXMM*10;
-  // blank gap ahead
-  const gx=st.cursorX;
-  if(gx+GAP<=st.W){st.ctx.drawImage(st.grid,gx,0,GAP,st.H,gx,0,GAP,st.H);}
-  else{
-    st.ctx.drawImage(st.grid,gx,0,st.W-gx,st.H,gx,0,st.W-gx,st.H);
-    st.ctx.drawImage(st.grid,0,0,GAP-(st.W-gx),st.H,0,0,GAP-(st.W-gx),st.H);
-  }
-  // draw trace
-  if(!st.wrapFlag&&!wrapped){
-    st.ctx.beginPath();st.ctx.moveTo(px,st.prevY);st.ctx.lineTo(st.cursorX,y);st.ctx.stroke();
-  }
-  st.prevY=y; st.wrapFlag=wrapped;
-}
-
-/* ---- animation loop ---- */
-let lastFrame=0;
-function frame(now){
-  if(!lastFrame)lastFrame=now;
-  let dt=(now-lastFrame)/1000;lastFrame=now;
-  if(dt>.1)dt=.1;
-  if(running&&pxPerSec>0){
-    pxAccGlobal+=pxPerSec*dt;
-    let steps=Math.floor(pxAccGlobal);
-    pxAccGlobal-=steps;
-    if(steps>(strips[0].W||900))steps=(strips[0].W||900);
-    const active=dualMode?strips:[strips[0]];
-    active.forEach(st=>{
-      if(!st.W)return;
-      st.ctx.strokeStyle=traceColor(st.idx);
-      st.ctx.lineWidth=1.7*DPR;
-      st.ctx.lineJoin='round';st.ctx.lineCap='round';
-      for(let i=0;i<steps;i++)drawColumn(st);
-    });
-  }
-  requestAnimationFrame(frame);
-}
-
-/* ---- clock ---- */
-setInterval(()=>document.getElementById('clock').textContent=new Date().toTimeString().slice(0,8),1000);
-document.getElementById('clock').textContent=new Date().toTimeString().slice(0,8);
-
-/* ---- build single-mode rhythm buttons ---- */
-const rlist=document.getElementById('rlist');
-ORDER.forEach(k=>{
-  const r=RHYTHMS[k];
-  const b=document.createElement('button');
-  b.className='rbtn';b.dataset.k=k;
-  b.innerHTML=`<span class="ab">${r.ab}</span><span class="fn">${r.name.split(' · ')[0]}</span>`;
-  b.onclick=()=>selectRhythm(k,0);
-  rlist.appendChild(b);
-});
-
-/* ---- build dual-mode dropdowns ---- */
-['selectA','selectB'].forEach((id,i)=>{
-  const sel=document.getElementById(id);
-  ORDER.forEach(k=>{
-    const o=document.createElement('option');
-    o.value=k;
-    o.textContent=`${RHYTHMS[k].ab} — ${RHYTHMS[k].name.split(' · ')[0]}`;
-    sel.appendChild(o);
-  });
-  sel.value=i===0?'nsr':'afib';
-});
-
-document.getElementById('selectA').onchange=function(){
-  const k=this.value;
-  selectRhythm(k,0);
-  document.getElementById('nsrHrCtrlA').style.display=k==='nsr'?'block':'none';
-};
-document.getElementById('selectB').onchange=function(){
-  const k=this.value;
-  selectRhythm(k,1);
-  document.getElementById('nsrHrCtrlB').style.display=k==='nsr'?'block':'none';
-};
-
-/* ---- NSR HR sliders ---- */
-function wireSlider(sliderId,valId,stIdx){
-  const sl=document.getElementById(sliderId);
-  const vl=document.getElementById(valId);
-  sl.oninput=function(){
-    const hr=+this.value; vl.textContent=hr;
-    const st=strips[stIdx]; st.nsr_hr=hr;
-    if(st.s){
-      st.s.nsr_hr=hr;
-      // flush future events so new rate takes effect promptly
-      st.s.A=st.s.A.filter(e=>e.t<=st.cursorT+.1);
-      st.s.V=st.s.V.filter(e=>e.t<=st.cursorT+.1);
-    }
-  };
-}
-wireSlider('nsrHrSlider','nsrHrVal',0);
-wireSlider('nsrHrSliderA','nsrHrValA',0);
-wireSlider('nsrHrSliderB','nsrHrValB',1);
-
-/* ---- view toggle ---- */
-function setDualMode(dual){
-  dualMode=dual;
-  document.body.classList.toggle('dual',dual);
-  document.getElementById('stripWrap1').style.display=dual?'flex':'none';
-  document.getElementById('stripDivider').style.display=dual?'block':'none';
-  document.getElementById('singleNav').style.display=dual?'none':'block';
-  document.getElementById('dualNav').style.display=dual?'block':'none';
-  pxAccGlobal=0;
-  if(dual){
-    // sync dropdown A to current strip 0 key
-    document.getElementById('selectA').value=strips[0].key;
-    document.getElementById('nsrHrCtrlA').style.display=strips[0].key==='nsr'?'block':'none';
-    // init strip B
-    resizeStrip(strips[1]);
-    selectRhythm(document.getElementById('selectB').value,1);
-  } else {
-    // restore single-mode nav state
-    document.querySelectorAll('.rbtn').forEach(b=>b.classList.toggle('active',b.dataset.k===strips[0].key));
-    document.getElementById('nsrHrCtrl').style.display=strips[0].key==='nsr'?'block':'none';
-  }
-  // refit strip 0 (height changes between single/dual)
-  resizeStrip(strips[0]);
-  selectRhythm(strips[0].key,0);
-}
-
-/* ---- control bar segments ---- */
-function seg(id,fn){
-  document.getElementById(id).querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
-    document.getElementById(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-    btn.classList.add('on');fn(btn);
-  });
-}
-seg('viewSeg',b=>setDualMode(b.dataset.view==='2'));
-seg('themeSeg',b=>{
-  theme=b.dataset.th;
-  document.body.classList.toggle('mon',theme==='mon');
-  const active=dualMode?strips:[strips[0]];
-  active.forEach(st=>{buildGrid(st);st.ctx.drawImage(st.grid,0,0);st.cursorX=0;st.wrapFlag=true;});
-});
-seg('speedSeg',b=>{
-  mmps=+b.dataset.sp;
-  if(strips[0].PXMM)pxPerSec=mmps*strips[0].PXMM;
-  const lbl=`${mmps} mm/s   10 mm/mV`;
-  strips.forEach(st=>st.badgeEl.textContent=lbl);
-});
-seg('soundSeg',b=>{
-  soundOn=b.dataset.snd==='on';
-  if(soundOn&&!audio){try{audio=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
-});
-seg('runSeg',b=>{running=b.dataset.run==='play';lastFrame=0;});
-
-/* ---- ResizeObserver ---- */
-const ro=new ResizeObserver(entries=>{
-  entries.forEach(entry=>{
-    const idx=+entry.target.id.replace('screen','');
-    if(idx===1&&!dualMode)return;
-    const st=strips[idx];
-    const w=entry.contentRect.width,h=entry.contentRect.height;
-    if(Math.abs(w-lastSizes[idx][0])>1||Math.abs(h-lastSizes[idx][1])>1){
-      resizeStrip(st);
-      selectRhythm(st.key,idx);
-    }
-  });
-});
-ro.observe(document.getElementById('screen0'));
-ro.observe(document.getElementById('screen1'));
-
-/* ---- boot ---- */
-resizeStrip(strips[0]);
-selectRhythm('nsr',0);
-requestAnimationFrame(frame);
-</script>
+<script src="js/ecg-engine.js?v=1"></script>
+<script src="js/rhythm-info.js?v=1"></script>
+<script src="js/quiz-bank.js?v=1"></script>
+<script src="js/glossary.js?v=1"></script>
+<script src="js/monitor.js?v=1"></script>
+<script src="js/quiz.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
 </body>
 </html>
