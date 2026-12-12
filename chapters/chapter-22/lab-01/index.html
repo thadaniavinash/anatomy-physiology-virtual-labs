@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirometry Lab</title>
+<meta name="description" content="Lung volumes and capacities, spirometry in obstructive and restrictive disease, a spirometry simulator with GLI Global 2022 predicted values and a quiz for nursing students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/platform.css">
+<link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body class="pl-page">
+<header class="pl-topbar">
+  <a class="pl-brand" href="../../../labs/index.html" aria-label="A&amp;P Virtual Labs: all labs">
+    <span class="pl-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+    <span class="pl-brand-text"><span class="pl-brand-name">A&amp;P Virtual Labs</span><span class="pl-brand-sub">Anatomy &amp; physiology simulations</span></span>
+  </a>
+  <div class="pl-topbar-actions"><a class="pl-btn pl-btn--sm" href="../../../labs/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="pl-btn-label">All labs</span></a></div>
+</header>
+<div class="pl-lab">
+<div class="pl-labhead">
+  <div class="pl-labhead-id">
+    <span class="pl-labhead-num" aria-hidden="true">22</span>
+    <div>
+      <p class="pl-crumb"><a href="../../../labs/index.html">Virtual labs</a>  ›  Chapter 22 · The respiratory system</p>
+      <h1 class="pl-lab-title">Spirometry Lab</h1>
+      <p class="pl-lab-sub">Lung volumes and capacities, how spirometry separates obstructive from restrictive disease, a spirometry simulator with predicted values, and a quiz.</p>
+    </div>
+  </div>
+</div>
+<div class="pl-lab-body">
+  <nav class="pl-rail" role="tablist" aria-label="Lab sections" aria-orientation="vertical">
+    <p class="pl-rail-label" aria-hidden="true">In this lab</p>
+    <button class="pl-rail-item" role="tab" data-tab="theory" aria-controls="tab-theory"><span class="pl-rail-num">1</span>Spirometry basics</button>
+    <button class="pl-rail-item" role="tab" data-tab="simulator" aria-controls="tab-simulator"><span class="pl-rail-num">2</span>Spirometry simulator</button>
+    <button class="pl-rail-item" role="tab" data-tab="quiz" aria-controls="tab-quiz"><span class="pl-rail-num">3</span>Quiz</button>
+    <button class="pl-rail-item" role="tab" data-tab="abbreviations" aria-controls="tab-abbreviations"><span class="pl-rail-num">4</span>Abbreviations</button>
+  </nav>
+  <div class="pl-lab-main">
+<main>
+
+<!-- ================================================================ 1 THEORY -->
+<section id="tab-theory" class="tab prose" role="tabpanel" hidden>
+<h2>Spirometry and lung function</h2>
+<p class="lead">Spirometry is a simple breathing test that measures how much air a client can breathe out and how fast. It shows whether the airways are narrowed (an obstructive pattern) or the lungs cannot fully expand (a possible restrictive pattern), and it is the main test used to diagnose and follow chronic obstructive pulmonary disease (COPD) and asthma. This tab links the test to the lung volumes and mechanics in OpenStax Anatomy &amp; Physiology 2e, Chapter 22.</p>
+
+<h3 id="what">What spirometry measures</h3>
+<p>A spirometer records the volume of air exhaled and the time it takes. The client takes the deepest breath possible, seals their lips around a mouthpiece, then blows out as hard and as fast as possible until the lungs are empty. This is called a forced exhalation, and the result depends on the client's effort and understanding, so good coaching matters.</p>
+<p>Results are compared with <b>predicted values</b>, which are the average values for healthy people of the same age, height and sex at birth. This lab uses the Global Lung Function Initiative (GLI) Global 2022 race-neutral reference equations, which the American Thoracic Society (ATS) endorsed in 2023. The <b>lower limit of normal (LLN)</b> is the 5th percentile of healthy people (a z-score of −1.645): about 95% of healthy people score above it.</p>
+<div class="callout"><b>What spirometry cannot do.</b> A spirometer measures only air that moves in and out of the mouth. It cannot measure the air that stays in the lungs after a full exhalation (the residual volume), so it cannot measure functional residual capacity or total lung capacity. Those need body plethysmography or a gas dilution test.</div>
+
+<h3 id="volumes">Lung volumes and capacities</h3>
+<p>The air in the lungs is divided into four volumes that do not overlap. A <b>capacity</b> is the sum of two or more volumes.</p>
+<div class="fig">
+<svg viewBox="0 0 640 360" role="img" aria-label="Spirogram of a healthy adult male. A line shows quiet tidal breathing, then a maximal breath in up to total lung capacity at 6 litres, a maximal breath out down to residual volume at 1.2 litres, and quiet breathing again. Brackets mark tidal volume, inspiratory reserve volume, expiratory reserve volume and residual volume, and the capacities inspiratory capacity, functional residual capacity, vital capacity and total lung capacity." style="width:100%;height:auto;font-family:inherit;font-size:13px">
+<text x="405" y="16" fill="#334155" font-size="12" font-weight="bold">Volumes</text>
+<text x="465" y="16" fill="#334155" font-size="12" font-weight="bold">Capacities</text>
+<rect x="55" y="30" width="340" height="300" fill="#f8fafc" stroke="none"/>
+<rect x="55" y="185" width="340" height="25" fill="#dbeafe" stroke="none"/>
+<rect x="55" y="270" width="340" height="60" fill="#e5e7eb" stroke="none"/>
+<line x1="55" y1="30" x2="55" y2="330" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="55" y1="330" x2="395" y2="330" stroke="#1f2937" stroke-width="1.5"/>
+<g stroke="#1f2937" stroke-width="1"><line x1="50" y1="30" x2="55" y2="30"/><line x1="50" y1="80" x2="55" y2="80"/><line x1="50" y1="130" x2="55" y2="130"/><line x1="50" y1="180" x2="55" y2="180"/><line x1="50" y1="230" x2="55" y2="230"/><line x1="50" y1="280" x2="55" y2="280"/><line x1="50" y1="330" x2="55" y2="330"/></g>
+<g fill="#334155" text-anchor="end"><text x="46" y="34">6</text><text x="46" y="84">5</text><text x="46" y="134">4</text><text x="46" y="184">3</text><text x="46" y="234">2</text><text x="46" y="284">1</text><text x="46" y="334">0</text></g>
+<text transform="rotate(-90 12 180)" x="12" y="180" fill="#334155" text-anchor="middle">Volume (L)</text>
+<text x="225" y="352" fill="#334155" text-anchor="middle">Time</text>
+<g stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"><line x1="55" y1="30" x2="400" y2="30"/><line x1="55" y1="185" x2="400" y2="185"/><line x1="55" y1="210" x2="400" y2="210"/><line x1="55" y1="270" x2="400" y2="270"/></g>
+<path d="M55 210 Q70 160 85 210 Q100 160 115 210 Q130 160 145 210 C155 210 168 30 185 30 L200 30 C215 30 225 270 255 270 L270 270 C280 270 282 210 292 210 Q307 160 322 210 Q337 160 352 210 Q367 160 382 210" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="236" y="100" fill="#334155" text-anchor="end">Maximal breath in</text>
+<text x="245" y="150" fill="#334155">Maximal breath out</text>
+<text x="58" y="172" fill="#334155" font-size="12">Quiet breathing</text>
+<g stroke="#1f2937" stroke-width="1.5" fill="none">
+<path d="M411 185 H405 V210 H411"/><path d="M411 30 H405 V185 H411"/><path d="M411 210 H405 V270 H411"/><path d="M411 270 H405 V330 H411"/>
+<path d="M471 30 H465 V210 H471"/><path d="M471 210 H465 V330 H471"/>
+<path d="M531 30 H525 V270 H531"/><path d="M591 30 H585 V330 H591"/></g>
+<g fill="#1f2937"><text x="415" y="202">TV</text><text x="415" y="112">IRV</text><text x="415" y="244">ERV</text><text x="415" y="304">RV</text>
+<text x="475" y="124">IC</text><text x="475" y="274">FRC</text><text x="535" y="154">VC</text><text x="595" y="184">TLC</text></g>
+</svg>
+<p class="small muted">Spirogram of a healthy adult male (OpenStax Figure 22.17 values). A real spirometer cannot record the grey area below the lowest point of the trace: the residual volume is shown for teaching. Tidal volume (TV) is the blue band. IRV = inspiratory reserve volume, ERV = expiratory reserve volume, RV = residual volume, IC = inspiratory capacity, FRC = functional residual capacity, VC = vital capacity, TLC = total lung capacity.</p>
+</div>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th scope="col">Measure</th><th scope="col">What it is</th><th scope="col">Male (mL)</th><th scope="col">Female (mL)</th><th scope="col">Spirometry?</th></tr></thead>
+<tbody>
+<tr><td>Tidal volume (TV)</td><td>Air moved in or out in one quiet breath</td><td>500</td><td>500</td><td>Yes</td></tr>
+<tr><td>Expiratory reserve volume (ERV)</td><td>Extra air that can be forced out after a quiet exhalation</td><td>1200</td><td>700</td><td>Yes</td></tr>
+<tr><td>Inspiratory reserve volume (IRV)</td><td>Extra air that can be drawn in after a quiet inhalation</td><td>3100</td><td>1900</td><td>Yes</td></tr>
+<tr><td>Residual volume (RV)</td><td>Air left in the lungs after a maximal exhalation</td><td>1200</td><td>1100</td><td>No</td></tr>
+<tr><td>Vital capacity (VC) = IRV + TV + ERV</td><td>Most air that can be moved in one breath</td><td>4800</td><td>3100</td><td>Yes</td></tr>
+<tr><td>Inspiratory capacity (IC) = TV + IRV</td><td>Most air that can be drawn in from the resting level</td><td>3600</td><td>2400</td><td>Yes</td></tr>
+<tr><td>Functional residual capacity (FRC) = ERV + RV</td><td>Air left in the lungs at the end of a quiet exhalation</td><td>2400</td><td>1800</td><td>No</td></tr>
+<tr><td>Total lung capacity (TLC) = IRV + TV + ERV + RV</td><td>All the air the lungs can hold</td><td>6000</td><td>4200</td><td>No</td></tr>
+</tbody></table></div>
+<p class="small muted">Typical values for a healthy young adult (OpenStax Figure 22.17). Real values vary with height, age and sex at birth: taller people have larger lungs, and lung volumes fall with age.</p>
+<div class="pair">
+<div class="mini"><b>Why is there a residual volume?</b><ul><li>The chest wall recoils outward while the lungs recoil inward, so the lungs cannot be emptied completely.</li><li>Small airways close before the last air leaves.</li><li>The air that remains keeps alveoli open and allows gas exchange between breaths.</li></ul></div>
+<div class="mini"><b>Dead space and minute ventilation</b><ul><li>About 150 mL of each breath stays in the conducting airways (anatomical dead space) and takes no part in gas exchange.</li><li>Minute ventilation = TV × respiratory rate, for example 500 mL × 12 breaths/min = 6 L/min.</li></ul></div>
+</div>
+
+<h3 id="indices">Forced spirometry measures</h3>
+<div class="keybox"><h3>Key measures</h3><dl>
+<dt>Forced vital capacity (FVC)</dt><dd>The total volume breathed out in a forced exhalation after a full breath in.</dd>
+<dt>Forced expiratory volume in 1 second (FEV₁)</dt><dd>The volume breathed out during the first second of the forced exhalation. It reflects how easily air flows out.</dd>
+<dt>FEV₁/FVC ratio</dt><dd>The fraction of the FVC exhaled in the first second. A healthy young adult exhales about 75–85% (0.75–0.85), and the ratio falls slowly with age.</dd>
+<dt>Peak expiratory flow (PEF)</dt><dd>The fastest flow reached during the forced exhalation, in litres per second (or per minute).</dd>
+</dl></div>
+<p>A spirometer produces two graphs. The <b>volume–time curve</b> plots volume exhaled against time: FEV₁ is read at 1 second and FVC where the curve levels off. The <b>flow–volume loop</b> plots flow against volume: expiration is drawn above the axis, rising steeply to the peak flow and then falling as the lungs empty, and inspiration is drawn below the axis. The shape of the loop is a quick visual clue to the pattern.</p>
+<div class="fig">
+<svg viewBox="0 0 640 250" role="img" aria-label="Three flow–volume loops drawn on the same volume scale, with the normal loop shown dashed for comparison. Normal: a tall early peak and a nearly straight fall from total lung capacity to residual volume. Obstructive: the loop is shifted toward higher lung volumes (air trapping), the peak is lower and the expiratory limb is scooped. Restrictive: a narrow loop of near-normal shape at low lung volumes." style="width:100%;height:auto;font-family:inherit;font-size:13px">
+<text x="125" y="16" text-anchor="middle" font-weight="700" fill="#1f2937">Normal</text>
+<line x1="40" y1="34" x2="40" y2="190" stroke="#1f2937" stroke-width="1.5"/><line x1="40" y1="130" x2="215" y2="130" stroke="#1f2937" stroke-width="1.5"/>
+<text x="32" y="82" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 32 82)">Flow out</text><text x="32" y="172" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 32 172)">Flow in</text>
+<path d="M82.5,130.0 L84.2,115.0 L85.9,100.0 L87.6,85.0 L89.3,70.0 L91.0,55.0 L92.7,40.0 L94.4,41.8 L96.1,43.7 L97.8,45.5 L99.5,47.3 L101.2,49.1 L102.9,50.9 L104.6,52.7 L106.3,54.6 L108.0,56.4 L109.7,58.2 L111.4,59.9 L113.1,61.7 L114.8,63.5 L116.5,65.3 L118.2,67.1 L119.9,68.9 L121.6,70.6 L123.3,72.4 L125.0,74.1 L126.7,75.9 L128.4,77.6 L130.1,79.4 L131.8,81.1 L133.5,82.9 L135.2,84.6 L136.9,86.3 L138.6,88.0 L140.3,89.7 L142.0,91.4 L143.7,93.1 L145.4,94.8 L147.1,96.5 L148.8,98.2 L150.5,99.8 L152.2,101.5 L153.9,103.1 L155.6,104.8 L157.3,106.4 L159.0,108.0 L160.7,109.6 L162.4,111.2 L164.1,112.8 L165.8,114.4 L167.5,115.9 L169.2,117.5 L170.9,119.0 L172.6,120.5 L174.3,122.0 L176.0,123.4 L177.7,124.9 L179.4,126.3 L181.1,127.6 L182.8,128.9 L184.5,130.0 L182.8,133.5 L181.1,137.0 L179.4,140.3 L177.7,143.4 L176.0,146.5 L174.3,149.4 L172.6,152.3 L170.9,155.0 L169.2,157.5 L167.5,160.0 L165.8,162.3 L164.1,164.6 L162.4,166.7 L160.7,168.6 L159.0,170.5 L157.3,172.2 L155.6,173.9 L153.9,175.4 L152.2,176.7 L150.5,178.0 L148.8,179.1 L147.1,180.2 L145.4,181.1 L143.7,181.8 L142.0,182.5 L140.3,183.0 L138.6,183.5 L136.9,183.8 L135.2,183.9 L133.5,184.0 L131.8,183.9 L130.1,183.8 L128.4,183.5 L126.7,183.0 L125.0,182.5 L123.3,181.8 L121.6,181.1 L119.9,180.2 L118.2,179.1 L116.5,178.0 L114.8,176.7 L113.1,175.4 L111.4,173.9 L109.7,172.2 L108.0,170.5 L106.3,168.6 L104.6,166.7 L102.9,164.6 L101.2,162.3 L99.5,160.0 L97.8,157.5 L96.1,155.0 L94.4,152.3 L92.7,149.4 L91.0,146.5 L89.3,143.4 L87.6,140.3 L85.9,137.0 L84.2,133.5 L82.5,130.0 Z" fill="#dbeafe" fill-opacity=".85" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="82.5" y1="190" x2="82.5" y2="196" stroke="#1f2937"/><text x="82.5" y="210" text-anchor="middle" font-size="11" fill="#334155">TLC</text>
+<line x1="184.5" y1="190" x2="184.5" y2="196" stroke="#1f2937"/><text x="184.5" y="210" text-anchor="middle" font-size="11" fill="#334155">RV</text>
+<line x1="40" y1="196" x2="215" y2="196" stroke="#1f2937" stroke-width="1"/>
+<text x="127" y="232" text-anchor="middle" font-size="12" fill="#334155">Volume (L), larger to the left</text>
+<text x="335" y="16" text-anchor="middle" font-weight="700" fill="#1f2937">Obstructive</text>
+<line x1="250" y1="34" x2="250" y2="190" stroke="#1f2937" stroke-width="1.5"/><line x1="250" y1="130" x2="425" y2="130" stroke="#1f2937" stroke-width="1.5"/>
+<text x="242" y="82" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 242 82)">Flow out</text><text x="242" y="172" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 242 172)">Flow in</text>
+<path d="M292.5,130.0 L294.2,115.0 L295.9,100.0 L297.6,85.0 L299.3,70.0 L301.0,55.0 L302.7,40.0 L304.4,41.8 L306.1,43.7 L307.8,45.5 L309.5,47.3 L311.2,49.1 L312.9,50.9 L314.6,52.7 L316.3,54.6 L318.0,56.4 L319.7,58.2 L321.4,59.9 L323.1,61.7 L324.8,63.5 L326.5,65.3 L328.2,67.1 L329.9,68.9 L331.6,70.6 L333.3,72.4 L335.0,74.1 L336.7,75.9 L338.4,77.6 L340.1,79.4 L341.8,81.1 L343.5,82.9 L345.2,84.6 L346.9,86.3 L348.6,88.0 L350.3,89.7 L352.0,91.4 L353.7,93.1 L355.4,94.8 L357.1,96.5 L358.8,98.2 L360.5,99.8 L362.2,101.5 L363.9,103.1 L365.6,104.8 L367.3,106.4 L369.0,108.0 L370.7,109.6 L372.4,111.2 L374.1,112.8 L375.8,114.4 L377.5,115.9 L379.2,117.5 L380.9,119.0 L382.6,120.5 L384.3,122.0 L386.0,123.4 L387.7,124.9 L389.4,126.3 L391.1,127.6 L392.8,128.9 L394.5,130.0 L392.8,133.5 L391.1,137.0 L389.4,140.3 L387.7,143.4 L386.0,146.5 L384.3,149.4 L382.6,152.3 L380.9,155.0 L379.2,157.5 L377.5,160.0 L375.8,162.3 L374.1,164.6 L372.4,166.7 L370.7,168.6 L369.0,170.5 L367.3,172.2 L365.6,173.9 L363.9,175.4 L362.2,176.7 L360.5,178.0 L358.8,179.1 L357.1,180.2 L355.4,181.1 L353.7,181.8 L352.0,182.5 L350.3,183.0 L348.6,183.5 L346.9,183.8 L345.2,183.9 L343.5,184.0 L341.8,183.9 L340.1,183.8 L338.4,183.5 L336.7,183.0 L335.0,182.5 L333.3,181.8 L331.6,181.1 L329.9,180.2 L328.2,179.1 L326.5,178.0 L324.8,176.7 L323.1,175.4 L321.4,173.9 L319.7,172.2 L318.0,170.5 L316.3,168.6 L314.6,166.7 L312.9,164.6 L311.2,162.3 L309.5,160.0 L307.8,157.5 L306.1,155.0 L304.4,152.3 L302.7,149.4 L301.0,146.5 L299.3,143.4 L297.6,140.3 L295.9,137.0 L294.2,133.5 L292.5,130.0 Z" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M271.2,130.0 L272.6,122.5 L273.9,115.0 L275.3,107.5 L276.6,100.0 L278.0,92.5 L279.3,85.0 L280.7,87.1 L282.0,89.2 L283.4,91.2 L284.7,93.2 L286.1,95.0 L287.4,96.9 L288.7,98.6 L290.1,100.3 L291.4,102.0 L292.8,103.6 L294.1,105.1 L295.5,106.6 L296.8,108.0 L298.2,109.4 L299.5,110.7 L300.9,112.0 L302.2,113.2 L303.6,114.3 L304.9,115.4 L306.2,116.5 L307.6,117.5 L308.9,118.5 L310.3,119.4 L311.6,120.2 L313.0,121.1 L314.3,121.8 L315.7,122.6 L317.0,123.3 L318.4,123.9 L319.7,124.5 L321.0,125.1 L322.4,125.6 L323.7,126.1 L325.1,126.6 L326.4,127.0 L327.8,127.4 L329.1,127.8 L330.5,128.1 L331.8,128.4 L333.2,128.7 L334.5,128.9 L335.9,129.1 L337.2,129.3 L338.5,129.4 L339.9,129.6 L341.2,129.7 L342.6,129.8 L343.9,129.9 L345.3,129.9 L346.6,129.9 L348.0,130.0 L349.3,130.0 L350.7,130.0 L352.0,130.0 L350.7,132.9 L349.3,135.8 L348.0,138.6 L346.6,141.2 L345.3,143.8 L343.9,146.2 L342.6,148.6 L341.2,150.8 L339.9,152.9 L338.5,155.0 L337.2,156.9 L335.9,158.8 L334.5,160.6 L333.2,162.2 L331.8,163.8 L330.5,165.2 L329.1,166.6 L327.8,167.8 L326.4,168.9 L325.1,170.0 L323.7,170.9 L322.4,171.8 L321.0,172.6 L319.7,173.2 L318.4,173.8 L317.0,174.2 L315.7,174.6 L314.3,174.8 L313.0,174.9 L311.6,175.0 L310.3,174.9 L308.9,174.8 L307.6,174.6 L306.2,174.2 L304.9,173.8 L303.6,173.2 L302.2,172.6 L300.9,171.8 L299.5,170.9 L298.2,170.0 L296.8,168.9 L295.5,167.8 L294.1,166.6 L292.8,165.2 L291.4,163.8 L290.1,162.2 L288.7,160.6 L287.4,158.8 L286.1,156.9 L284.7,155.0 L283.4,152.9 L282.0,150.8 L280.7,148.6 L279.3,146.2 L278.0,143.8 L276.6,141.2 L275.3,138.6 L273.9,135.8 L272.6,133.0 L271.2,130.0 Z" fill="#fde68a" fill-opacity=".85" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="271.2" y1="190" x2="271.2" y2="196" stroke="#1f2937"/><text x="271.2" y="210" text-anchor="middle" font-size="11" fill="#334155">TLC</text>
+<line x1="352.0" y1="190" x2="352.0" y2="196" stroke="#1f2937"/><text x="352.0" y="210" text-anchor="middle" font-size="11" fill="#334155">RV</text>
+<line x1="250" y1="196" x2="425" y2="196" stroke="#1f2937" stroke-width="1"/>
+<text x="337" y="232" text-anchor="middle" font-size="12" fill="#334155">Volume (L), larger to the left</text>
+<text x="545" y="16" text-anchor="middle" font-weight="700" fill="#1f2937">Restrictive</text>
+<line x1="460" y1="34" x2="460" y2="190" stroke="#1f2937" stroke-width="1.5"/><line x1="460" y1="130" x2="635" y2="130" stroke="#1f2937" stroke-width="1.5"/>
+<text x="452" y="82" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 452 82)">Flow out</text><text x="452" y="172" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 452 172)">Flow in</text>
+<path d="M502.5,130.0 L504.2,115.0 L505.9,100.0 L507.6,85.0 L509.3,70.0 L511.0,55.0 L512.7,40.0 L514.4,41.8 L516.1,43.7 L517.8,45.5 L519.5,47.3 L521.2,49.1 L522.9,50.9 L524.6,52.7 L526.3,54.6 L528.0,56.4 L529.7,58.2 L531.4,59.9 L533.1,61.7 L534.8,63.5 L536.5,65.3 L538.2,67.1 L539.9,68.9 L541.6,70.6 L543.3,72.4 L545.0,74.1 L546.7,75.9 L548.4,77.6 L550.1,79.4 L551.8,81.1 L553.5,82.9 L555.2,84.6 L556.9,86.3 L558.6,88.0 L560.3,89.7 L562.0,91.4 L563.7,93.1 L565.4,94.8 L567.1,96.5 L568.8,98.2 L570.5,99.8 L572.2,101.5 L573.9,103.1 L575.6,104.8 L577.3,106.4 L579.0,108.0 L580.7,109.6 L582.4,111.2 L584.1,112.8 L585.8,114.4 L587.5,115.9 L589.2,117.5 L590.9,119.0 L592.6,120.5 L594.3,122.0 L596.0,123.4 L597.7,124.9 L599.4,126.3 L601.1,127.6 L602.8,128.9 L604.5,130.0 L602.8,133.5 L601.1,137.0 L599.4,140.3 L597.7,143.4 L596.0,146.5 L594.3,149.4 L592.6,152.3 L590.9,155.0 L589.2,157.5 L587.5,160.0 L585.8,162.3 L584.1,164.6 L582.4,166.7 L580.7,168.6 L579.0,170.5 L577.3,172.2 L575.6,173.9 L573.9,175.4 L572.2,176.7 L570.5,178.0 L568.8,179.1 L567.1,180.2 L565.4,181.1 L563.7,181.8 L562.0,182.5 L560.3,183.0 L558.6,183.5 L556.9,183.8 L555.2,183.9 L553.5,184.0 L551.8,183.9 L550.1,183.8 L548.4,183.5 L546.7,183.0 L545.0,182.5 L543.3,181.8 L541.6,181.1 L539.9,180.2 L538.2,179.1 L536.5,178.0 L534.8,176.7 L533.1,175.4 L531.4,173.9 L529.7,172.2 L528.0,170.5 L526.3,168.6 L524.6,166.7 L522.9,164.6 L521.2,162.3 L519.5,160.0 L517.8,157.5 L516.1,155.0 L514.4,152.3 L512.7,149.4 L511.0,146.5 L509.3,143.4 L507.6,140.3 L505.9,137.0 L504.2,133.5 L502.5,130.0 Z" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M540.8,130.0 L541.8,118.0 L542.9,106.0 L544.0,94.0 L545.1,82.0 L546.2,70.0 L547.3,58.0 L548.4,59.2 L549.5,60.4 L550.6,61.6 L551.7,62.8 L552.8,64.0 L553.9,65.2 L555.0,66.5 L556.1,67.7 L557.2,68.9 L558.3,70.1 L559.4,71.3 L560.5,72.6 L561.6,73.8 L562.7,75.0 L563.8,76.3 L564.9,77.5 L566.0,78.8 L567.1,80.0 L568.2,81.3 L569.3,82.5 L570.4,83.8 L571.5,85.0 L572.6,86.3 L573.7,87.6 L574.8,88.9 L575.9,90.1 L577.0,91.4 L578.1,92.7 L579.2,94.0 L580.3,95.3 L581.4,96.6 L582.5,97.9 L583.6,99.2 L584.7,100.5 L585.8,101.9 L586.9,103.2 L588.0,104.6 L589.1,105.9 L590.2,107.3 L591.3,108.6 L592.4,110.0 L593.5,111.4 L594.5,112.8 L595.6,114.2 L596.7,115.6 L597.8,117.1 L598.9,118.6 L600.0,120.0 L601.1,121.5 L602.2,123.1 L603.3,124.7 L604.4,126.3 L605.5,128.0 L606.6,130.0 L605.5,132.9 L604.4,135.8 L603.3,138.6 L602.2,141.2 L601.1,143.8 L600.0,146.2 L598.9,148.6 L597.8,150.8 L596.7,152.9 L595.6,155.0 L594.5,156.9 L593.5,158.8 L592.4,160.6 L591.3,162.2 L590.2,163.8 L589.1,165.2 L588.0,166.6 L586.9,167.8 L585.8,168.9 L584.7,170.0 L583.6,170.9 L582.5,171.8 L581.4,172.6 L580.3,173.2 L579.2,173.8 L578.1,174.2 L577.0,174.6 L575.9,174.8 L574.8,174.9 L573.7,175.0 L572.6,174.9 L571.5,174.8 L570.4,174.6 L569.3,174.2 L568.2,173.8 L567.1,173.2 L566.0,172.6 L564.9,171.8 L563.8,170.9 L562.7,170.0 L561.6,168.9 L560.5,167.8 L559.4,166.6 L558.3,165.2 L557.2,163.8 L556.1,162.2 L555.0,160.6 L553.9,158.8 L552.8,156.9 L551.7,155.0 L550.6,152.9 L549.5,150.8 L548.4,148.6 L547.3,146.2 L546.2,143.8 L545.1,141.2 L544.0,138.6 L542.9,135.8 L541.8,133.0 L540.8,130.0 Z" fill="#fce7f3" fill-opacity=".85" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="540.8" y1="190" x2="540.8" y2="196" stroke="#1f2937"/><text x="540.8" y="210" text-anchor="middle" font-size="11" fill="#334155">TLC</text>
+<line x1="606.6" y1="190" x2="606.6" y2="196" stroke="#1f2937"/><text x="606.6" y="210" text-anchor="middle" font-size="11" fill="#334155">RV</text>
+<line x1="460" y1="196" x2="635" y2="196" stroke="#1f2937" stroke-width="1"/>
+<text x="547" y="232" text-anchor="middle" font-size="12" fill="#334155">Volume (L), larger to the left</text>
+<text x="98.7" y="44.0" font-size="12" fill="#1f2937">PEF</text>
+</svg>
+<p class="small muted">Flow–volume loops on the same volume scale (larger volumes to the left; the dashed outline is the normal loop). Expiration is above the line and inspiration below. Normal: a sharp early peak expiratory flow (PEF) and a nearly straight fall from total lung capacity (TLC) to residual volume (RV). Obstructive: a lower peak and a scooped (concave) expiratory limb, because flow drops quickly as the narrowed airways collapse; the loop sits at higher volumes because air is trapped (RV and TLC increased) and it is narrower (FVC reduced). Restrictive: a near-normal shape, but the loop is narrow and sits at low volumes because the lungs hold less air (TLC reduced).</p>
+</div>
+<h3 id="percent">Reading the numbers</h3>
+<ul>
+<li><b>% predicted</b> compares the client's value with the average for a healthy person of the same age, height and sex at birth (for example, an FEV₁ of 70% predicted).</li>
+<li><b>LLN</b> is the lowest value still considered normal for that person. A result below the LLN (z-score below −1.645) is abnormal.</li>
+<li>A <b>z-score</b> says how many standard deviations a result lies from the predicted mean. It is useful because it treats a 20-year-old and an 80-year-old fairly, whereas a fixed cut-off such as 80% predicted can misclassify older or younger clients.</li>
+</ul>
+
+<h3 id="patterns">Obstructive and restrictive patterns</h3>
+<p>Think of the lung as a balloon attached to a straw. <b>Compliance</b> describes how easily the balloon stretches, <b>elastic recoil</b> is how well it springs back, and <b>airway resistance</b> is how hard it is to move air through the straw. Resistance rises steeply as the radius of an airway falls, so a small amount of narrowing slows airflow a great deal.</p>
+<div class="pair">
+<div class="mini"><b>Obstructive: air cannot get out fast enough</b><ul><li>Airways are narrowed (bronchospasm, mucus, swelling) or collapse early because elastic recoil is lost (emphysema).</li><li>FEV₁ falls more than FVC, so the ratio is low.</li><li>Air is trapped, so RV and often TLC rise (hyperinflation).</li></ul></div>
+<div class="mini"><b>Restrictive: lungs cannot fill fully</b><ul><li>Stiff lungs (low compliance), a stiff or deformed chest wall, weak respiratory muscles, or something taking up space in the chest.</li><li>FVC and FEV₁ fall together, so the ratio is normal or high.</li><li>TLC is reduced.</li></ul></div>
+</div>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th scope="col">Feature</th><th scope="col">Obstructive</th><th scope="col">Restrictive</th></tr></thead>
+<tbody>
+<tr><td>FEV₁</td><td>Reduced (often markedly)</td><td>Reduced</td></tr>
+<tr><td>FVC</td><td>Normal or mildly reduced</td><td>Reduced</td></tr>
+<tr><td>FEV₁/FVC</td><td>Low: below the LLN, or below 0.70 when used for COPD</td><td>Normal or high</td></tr>
+<tr><td>TLC</td><td>Normal or increased</td><td>Reduced (needs lung volume testing to confirm)</td></tr>
+<tr><td>RV</td><td>Increased (air trapping)</td><td>Normal or reduced</td></tr>
+<tr><td>Flow–volume loop</td><td>Lower peak, scooped expiratory limb</td><td>Narrow loop of normal shape</td></tr>
+<tr><td>Examples</td><td>Asthma, COPD (emphysema, chronic bronchitis), bronchiectasis, cystic fibrosis</td><td>Pulmonary fibrosis, kyphoscoliosis, obesity, pleural effusion, neuromuscular disease (amyotrophic lateral sclerosis, myasthenia gravis, Guillain-Barré syndrome)</td></tr>
+</tbody></table></div>
+<p class="small muted">Spirometry can only suggest restriction, because a low FVC can also occur when air is trapped behind obstructed airways. Confirming restriction requires a measured TLC. A <b>mixed</b> pattern (low ratio and a low FVC with reduced TLC) can also occur, for example in a client with both COPD and pulmonary fibrosis.</p>
+
+<h3 id="diagnosis">Spirometry in diagnosis and follow-up</h3>
+<p>Spirometry is repeated after a <b>bronchodilator</b> (a medicine that opens the airways, such as salbutamol) to see how much the airways can open. Results before the medicine are called pre-bronchodilator, and results after it are called post-bronchodilator.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th scope="col">Feature</th><th scope="col">COPD</th><th scope="col">Asthma</th></tr></thead>
+<tbody>
+<tr><td>Typical onset</td><td>Middle age or later, after long exposure (usually smoking)</td><td>Often childhood or young adulthood, but any age</td></tr>
+<tr><td>Airflow obstruction</td><td>Persistent, not fully reversible</td><td>Variable, usually reversible</td></tr>
+<tr><td>Typical spirometry</td><td>Post-bronchodilator FEV₁/FVC below 0.70 (GOLD) or below the LLN</td><td>Low ratio during symptoms; may be normal between episodes</td></tr>
+<tr><td>Bronchodilator response</td><td>Small or none</td><td>Often significant</td></tr>
+<tr><td>Common triggers</td><td>Smoke, air pollution, occupational dusts and fumes, respiratory infections</td><td>Allergens, exercise, cold air, infections, irritants</td></tr>
+</tbody></table></div>
+<div class="pair">
+<div class="mini"><b>COPD</b><ul><li>The Global Initiative for Chronic Obstructive Lung Disease (GOLD) requires a post-bronchodilator FEV₁/FVC below 0.70, together with symptoms and exposure to risk factors such as smoking. The Canadian Thoracic Society (CTS) 2023 guideline accepts a ratio below the LLN or below 0.70.</li><li>GOLD grades severity by post-bronchodilator FEV₁ % predicted: GOLD 1 (mild) 80% or more; GOLD 2 (moderate) 50–79%; GOLD 3 (severe) 30–49%; GOLD 4 (very severe) below 30%.</li></ul></div>
+<div class="mini"><b>Asthma</b><ul><li>A significant bronchodilator response is an increase in FEV₁ of at least 12% and at least 200 mL from baseline (the criterion used by the CTS and the Global Initiative for Asthma, GINA). The 2022 European Respiratory Society (ERS)/ATS interpretation standard instead uses an increase of more than 10% of the predicted value for FEV₁ or FVC.</li><li>Spirometry can be normal between episodes, so a normal test does not rule out asthma. Other tests include peak flow variability and a methacholine challenge.</li></ul></div>
+</div>
+<p>Spirometry is also used to monitor disease progression and response to treatment, to assess lung function before surgery, to screen workers exposed to dusts or fumes, and to follow neuromuscular disease, where a falling FVC warns that breathing muscles are weakening.</p>
+
+<h3 id="nursing">The nurse's role</h3>
+<div class="pair">
+<div class="mini"><b>Before the test</b><ul><li>Measure height without shoes; record age and sex at birth.</li><li>Ask about recent bronchodilator use. For a reversibility test, short-acting bronchodilators are usually withheld for about 4–6 hours, as ordered.</li><li>Ask the client to avoid smoking for 1 hour, a heavy meal for 2 hours and vigorous exercise for 1 hour beforehand, and to wear loose clothing.</li><li>Check for relative contraindications: myocardial infarction within the past week, recent eye, chest or abdominal surgery, pneumothorax, hemoptysis of unknown cause, uncontrolled hypertension.</li></ul></div>
+<div class="mini"><b>During the test</b><ul><li>Seat the client upright with feet flat on the floor and apply a nose clip.</li><li>Coach clearly: "Breathe in fully, seal your lips, blast out as hard and as fast as you can, keep blowing."</li><li>Continue the blow for at least 6 seconds, or until the volume stops changing (a plateau).</li><li>Record at least 3 acceptable blows; the two largest FEV₁ values and the two largest FVC values should each be within 150 mL (repeatability).</li><li>Watch for dizziness, fainting and coughing; stop the test if needed.</li></ul></div>
+</div>
+<p><b>Infection control:</b> use a single-use filter mouthpiece and perform hand hygiene. At home, clients with asthma may use a <b>peak flow meter</b>, comparing each reading with their personal best: green is 80–100% (well controlled), yellow is 50–80% (caution, follow the action plan) and red is below 50% (medical alert).</p>
+
+<div class="callout"><b>In the simulator.</b> Run a normal, an obstructive and a restrictive client. For each one, compare the FEV₁, the FVC and the FEV₁/FVC ratio with the predicted values and the LLN, and look at the shape of the flow–volume loop. Which measure separates the two disease patterns most clearly?</div>
+</section>
+
+<!-- ================================================================ 2 SIMULATOR -->
+<section id="tab-simulator" class="tab" role="tabpanel" hidden>
+  <div class="prose simhead">
+    <h2>Spirometry simulator</h2>
+    <p class="muted">Set up a client, choose a lung condition and run a forced manoeuvre. Predicted values and lower limits of normal come from the GLI Global 2022 equations. Then give a bronchodilator and repeat the test to see whether the obstruction is reversible.</p>
+  </div>
+
+  <div class="spiro">
+    <!-- client and settings -->
+    <div class="sp-panel">
+      <figure class="sp-img">
+        <img src="assets/client-spirometry.jpg" alt="An older adult client seated at a table, wearing a nose clip and blowing into a handheld spirometer connected to a desktop unit" width="900" height="720">
+        <figcaption>Image generated by AI</figcaption>
+      </figure>
+      <div class="sp-form">
+        <h3 class="sp-h">The client</h3>
+        <div class="sp-row">
+          <label for="ageSlider">Age <output id="ageVal">45 years</output></label>
+          <input type="range" min="3" max="95" value="45" id="ageSlider">
+        </div>
+        <div class="sp-row">
+          <label for="htSlider">Height <output id="htVal">170 cm</output></label>
+          <input type="range" min="100" max="210" value="170" id="htSlider">
+        </div>
+        <fieldset class="sp-row">
+          <legend>Sex at birth</legend>
+          <div class="seg">
+            <label><input type="radio" name="sex" value="female" checked><span>Female</span></label>
+            <label><input type="radio" name="sex" value="male"><span>Male</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="sp-row">
+          <legend>Smoking</legend>
+          <div class="seg">
+            <label><input type="radio" name="smoke" value="no" checked><span>Non-smoker</span></label>
+            <label><input type="radio" name="smoke" value="yes"><span>Smokes</span></label>
+          </div>
+        </fieldset>
+        <div class="sp-row">
+          <label for="condSelect">Lung condition</label>
+          <select id="condSelect">
+            <option value="normal">Healthy lungs</option>
+            <option value="asthma">Asthma, during symptoms</option>
+            <option value="copd1">COPD, mild</option>
+            <option value="copd2">COPD, moderate</option>
+            <option value="copd3">COPD, severe</option>
+            <option value="restrictive">Pulmonary fibrosis (restrictive)</option>
+          </select>
+          <p class="sp-hint" id="condHint"></p>
+        </div>
+        <button class="btn sp-run" id="runBtn">▶ Run spirometry</button>
+        <button class="btn ghost sp-run" id="bdBtn" disabled>Give a bronchodilator and repeat</button>
+        <p class="sp-note small muted">The age range (3 to 95 years) is the range of the GLI equations. Choose a height that fits the age.</p>
+      </div>
+    </div>
+
+    <!-- graphs and results -->
+    <div class="sp-main">
+      <div class="sp-card">
+        <div class="seg graphs" role="group" aria-label="Graph">
+          <button class="on" data-graph="0" aria-pressed="true">Spirogram</button>
+          <button data-graph="1" aria-pressed="false">Volume–time curve</button>
+          <button data-graph="2" aria-pressed="false">Flow–volume loop</button>
+        </div>
+        <h3 class="sp-chart-title" id="chartTitle"></h3>
+        <p class="small muted" id="chartSub"></p>
+        <div class="sp-canvas"><canvas id="mainChart" aria-label="Spirometry graph" role="img"></canvas></div>
+        <div class="sp-legend" id="lvLegend"></div>
+      </div>
+
+      <div class="sp-card">
+        <div class="sp-cards-head">
+          <h3 class="sp-h">Results</h3>
+          <p class="sp-key"><span class="k ok">At or above the LLN</span><span class="k bad">Below the LLN</span><span class="k neutral">Estimate, no LLN</span></p>
+        </div>
+        <div class="sp-results" id="results"></div>
+        <div class="sp-interp" id="interp" aria-live="polite"></div>
+        <div class="sp-bd" id="bdBox" hidden></div>
+      </div>
+
+      <div class="sp-card">
+        <div class="sp-cards-head">
+          <h3 class="sp-h">Compare clients</h3>
+          <div><button class="btn small" id="recBtn" disabled>Record these results</button> <button class="btn ghost small" id="clrBtn">Clear</button></div>
+        </div>
+        <div class="tblwrap">
+          <table class="tbl sp-rec">
+            <thead><tr><th scope="col">#</th><th scope="col">Client</th><th scope="col">Condition</th><th scope="col">Test</th><th scope="col">FEV₁ (L)</th><th scope="col">FVC (L)</th><th scope="col">FEV₁/FVC</th><th scope="col">PEF (L/s)</th><th scope="col">Pattern</th></tr></thead>
+            <tbody id="recBody"><tr><td colspan="9" class="muted">Nothing recorded yet. Run a test, then select “Record these results”.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose sp-about">
+        <h3>How the simulator works</h3>
+        <ul>
+          <li><b>Predicted values</b> (FEV₁, FVC, FEV₁/FVC), their lower limits of normal and the z-scores use the Global Lung Function Initiative (GLI) Global 2022 race-neutral equations (Bowerman and colleagues, 2023), the reference equations endorsed by the American Thoracic Society.</li>
+          <li><b>The client’s measured values</b> are made up for teaching: each lung condition lowers FVC and the FEV₁/FVC ratio by a set amount, and smoking lowers them a little more. They are not real client data.</li>
+          <li><b>PEF, residual volume and total lung capacity</b> are rough estimates for the graphs: the GLI has no equation for them, and spirometry cannot measure residual volume or total lung capacity at all.</li>
+          <li><b>Interpretation</b> follows the 2022 European Respiratory Society/American Thoracic Society standard (values below the LLN are abnormal; severity from the FEV₁ z-score). The fixed FEV₁/FVC cut-off of 0.70 used for COPD is shown as well, so you can see where the two disagree.</li>
+          <li>For educational use only, not for clinical decisions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 3 QUIZ -->
+<section id="tab-quiz" class="tab" role="tabpanel" hidden>
+  <div class="prose"><h2>Check your understanding</h2>
+  <p class="muted">Ten questions in NCLEX style on lung volumes, spirometry measures, obstructive and restrictive disease, and the nurse’s role. Each attempt draws a new set.</p></div>
+  <div class="quiz">
+    <div class="qbar"><div id="qBar"></div></div>
+    <div class="qcard" id="quizCard">
+      <div class="qmeta"><span id="qProg"></span><span class="chip" id="qTopic"></span></div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn" id="qCheck">Check answer</button><button class="btn" id="qNext" hidden>Next question →</button></div>
+    </div>
+    <div class="qcard" id="quizEnd" hidden>
+      <p class="qprog">Your score</p>
+      <p class="qscore" id="qScore"></p>
+      <p id="qMsg"></p>
+      <div class="tchips" id="qTopics"></div>
+      <h3>Review</h3>
+      <ol class="review" id="qReview"></ol>
+      <button class="btn" id="qRestart">↺ Take a new quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 4 ABBREVIATIONS -->
+<section id="tab-abbreviations" class="tab prose" role="tabpanel" hidden>
+  <h2>Abbreviations</h2>
+  <p class="lead">All abbreviations and unit symbols used in this lab. Each tab also lists the ones it uses at the bottom of the page.</p>
+  <div id="abbrAll" class="tblwrap"></div>
+</section>
+
+</main>
+  </div>
+</div>
+</div>
+<footer class="pl-footer">
+  <p>Lab design, ideas and content by the course instructor. Simulations programmed by Claude Code, with some assistance from ChatGPT Codex.</p>
+  <p>No learner data are stored, saved or sent. Spirometry results are simulated for teaching and are not real client data; for educational use only, not for clinical diagnosis. The client image was generated by artificial intelligence.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/gli2022.js?v=1"></script>
+<script src="js/quiz-bank.js?v=1"></script>
+<script src="js/glossary.js?v=1"></script>
+<script src="js/simulator.js?v=1"></script>
+<script src="js/quiz.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

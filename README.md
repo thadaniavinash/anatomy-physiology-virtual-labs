@@ -22,13 +22,17 @@ A growing collection of free, browser-based anatomy and physiology learning acti
   - Blood and plasma transfusion nursing care
   - Self-check quiz
 - Chapter 19, Lab 1: **ECG Lab** (ECG basics, rhythm strips, monitor simulator, quiz)
-  - 14 synthesized rhythms: sinus, atrial, ventricular, AV blocks, PVCs
+  - 21 synthesized rhythms: sinus, atrial, ventricular, AV blocks, PVCs, paced, STEMI, NSTEMI
   - Adjustable sinus rate, 25/50 mm/s sweep, ECG-paper or monitor display
   - Two-strip side-by-side comparison
 - Chapter 19, Lab 2: **Cardiac Cycle Simulator**
   - Seven phases of one heartbeat with valve states and blood flow
   - Live Wiggers diagram (pressures, ventricular volume, ECG, heart sounds)
   - Adjustable speed, phase jumping and heart sounds
+- Chapter 22, Lab 1: **Spirometry Lab** (spirometry basics, simulator, quiz)
+  - Lung volumes and capacities, obstructive vs restrictive patterns, COPD and asthma
+  - Simulated clients with GLI Global 2022 predicted values, LLN and z-scores
+  - Spirogram, volume–time curve and flow–volume loop; bronchodilator response
 
 ## Project structure
 
