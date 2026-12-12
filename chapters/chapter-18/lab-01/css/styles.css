@@ -217,6 +217,14 @@ ol.steps-list li::before { content: counter(s); position: absolute; left: 0; top
 #quizEnd h3 { margin: 18px 0 8px; }
 .review { padding-left: 22px; margin-bottom: 16px; }
 .review li { margin-bottom: 12px; } .review p + p { margin-top: 3px; } .rq { font-weight: 700; }
+.qsets { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.qset { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.qset h3 { font-size: 1.15rem; }
+.qset p { color: var(--ink-2); }
+.qset .btn { align-self: flex-start; margin-top: auto; }
+.qset-num, .qsetname { color: var(--accent); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.qsetname { margin-bottom: 6px; }
+.qbtns .btn + .btn { margin-left: 8px; }
 
 footer.site { margin-top: 26px; color: var(--ink-3); font-size: .82rem; }
 footer.site p + p { margin-top: 6px; }
@@ -318,3 +326,15 @@ body.pl-page { padding: 0; font-size: 15px; }
   .ctbl td::before { content: attr(data-label); flex: 0 0 44%; color: var(--ink-3); font-size: .8rem; font-weight: 600; }
   .tblwrap.narrow { max-width: none; }
 }
+
+/* ---------- abbreviations ---------- */
+.abbr-foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+#tab-simulation .abbr-foot, #tab-quiz .abbr-foot { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; }
+.abbr-foot h3 { font-size: 1rem; margin: 0 0 8px; color: var(--ink); }
+.abbr-foot dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 24px; margin: 0; }
+.abbr-foot dl div { display: flex; gap: 8px; }
+.abbr-foot dt { font-weight: 700; min-width: 4.2em; flex: 0 0 auto; }
+.abbr-foot dd { margin: 0; color: var(--ink-2); }
+.abbr-foot p { margin-top: 8px; }
+.tbl.abbr th[scope=row] { white-space: nowrap; width: 8em; text-align: left; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--ink); background: transparent; font-weight: 700; }
+.tbl.abbr td { font-size: .95rem; }

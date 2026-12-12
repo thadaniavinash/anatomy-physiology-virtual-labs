@@ -1,15 +1,30 @@
 /* =====================================================================
-   Quiz tab: 10 questions = 3 slide-reading (generated) + 3 antigens
-   + 2 transfusion + 2 plasma, drawn at random from the bank in data.js
+   Quiz tab: two sets of 10 NCLEX-style questions, drawn at random.
+   Set 1 (blood types and compatibility): 3 slide-reading + 1 red cell and
+     1 plasma compatibility question (generated) + 5 from the bank.
+   Set 2 (transfusion care and clinical reasoning): 10 from the bank.
+   The bank is BT.QUIZ in data.js (each entry has set: 1 or 2).
    ===================================================================== */
 window.Quiz = (function () {
-  const { AB, NAME, REACT, TYPES, QUIZ, nice } = BT;
-  const PLAN = { slides: 3, antigens: 3, transfusion: 2, plasma: 2 };
-  const TOPIC = { slides: 'Slide reading', antigens: 'Antigens & antibodies', transfusion: 'Blood transfusion', plasma: 'Plasma transfusion' };
+  const { AB, NAME, REACT, TYPES, QUIZ, nice, antigens, rbcCompatible, plasmaCompatible } = BT;
+  const SETS = {
+    1: { name: 'Set 1: Blood types and compatibility',
+         plan: { slides: 3, genRbc: 1, genPlasma: 1, types: 2, rbc: 2, plasmaCompat: 1 } },
+    2: { name: 'Set 2: Transfusion care and clinical reasoning',
+         plan: { antigens: 2, transfusion: 5, plasma: 3 } }
+  };
+  const TOPIC = {
+    slides: 'Slide reading', types: 'Blood types', rbc: 'Red blood cell compatibility',
+    plasmaCompat: 'Plasma compatibility', antigens: 'Antibodies & immunology',
+    transfusion: 'Blood transfusion', plasma: 'Plasma transfusion'
+  };
+  const ORDER = { 1: ['slides', 'types', 'rbc', 'plasmaCompat'], 2: ['antigens', 'transfusion', 'plasma'] };
+  const GROUPS = ['A', 'B', 'AB', 'O'];
   const $ = id => document.getElementById(id);
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
 
-  let Q = [], idx = 0, results = [];
+  let set = 1, Q = [], idx = 0, results = [];
 
   function slideQuestion(type) {
     const rx = REACT[type];
@@ -20,9 +35,35 @@ window.Quiz = (function () {
     const desc = AB.map(a => `${NAME[a]}: ${rx[a] ? 'agglutination' : 'no reaction'}`).join('; ');
     return {
       topic: 'slides', type: 'single', slides: { type, seed: Math.floor(Math.random() * 1e9) },
-      q: 'These three slides were read after mixing and waiting. What is the blood type?',
+      q: 'The nurse reviews a client’s slide typing, read after mixing and waiting the full time. Which blood type do these results indicate?',
       options: opts.map(nice), answer: opts.indexOf(type),
       why: `${desc}. Agglutination means the matching antigen is present, so the blood type is ${nice(type)}.`
+    };
+  }
+
+  const has = t => { const g = antigens(t); return [g.A && 'A', g.B && 'B', g.Rh && 'Rh (D)'].filter(Boolean); };
+  const lacks = t => { const g = antigens(t); return [!g.A && 'A', !g.B && 'B', !g.Rh && 'Rh (D)'].filter(Boolean); };
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+  function rbcQuestion(t) {
+    const ok = TYPES.filter(d => rbcCompatible(t, d));
+    const l = lacks(t);
+    return {
+      topic: 'rbc', type: 'sata', key: 'rbc:' + t,
+      q: `A client with blood type ${nice(t)} needs a red blood cell transfusion. Which donor blood types are compatible? Select all that apply.`,
+      options: TYPES.map(nice), answer: ok.map(d => TYPES.indexOf(d)),
+      why: `Donor red cells must not carry an antigen the client lacks. ${l.length ? `A client with blood type ${nice(t)} lacks the ${list(l)} antigen${l.length > 1 ? 's' : ''}, so donor cells carrying ${l.length > 1 ? 'any of them' : 'it'} are excluded.` : `A client with blood type AB+ has the A, B and Rh (D) antigens, so no donor antigen is foreign: AB+ is the universal red cell recipient.`} Compatible: ${ok.map(nice).join(', ')}.`
+    };
+  }
+
+  function plasmaQuestion(g) {
+    const ok = GROUPS.filter(d => plasmaCompatible(g, d));
+    const h = has(g + '+').filter(x => x !== 'Rh (D)');
+    return {
+      topic: 'plasmaCompat', type: 'sata', key: 'pl:' + g,
+      q: `A client with blood group ${g} is to receive frozen plasma. Which plasma groups are compatible? Select all that apply.`,
+      options: GROUPS.map(d => 'Group ' + d), answer: ok.map(d => GROUPS.indexOf(d)),
+      why: `Donor plasma must not contain an antibody against the client’s ABO antigens. ${h.length ? `Group ${g} red cells carry the ${list(h)} antigen${h.length > 1 ? 's' : ''}, so plasma containing anti-${h.join(' or anti-')} is excluded.` : 'Group O red cells carry no A or B antigens, so plasma of any group is compatible.'} Compatible: ${ok.map(d => 'group ' + d).join(', ')}. Rh does not matter for plasma.`
     };
   }
 
@@ -32,16 +73,33 @@ window.Quiz = (function () {
     return Object.assign({}, q, { options: order.map(i => q.options[i]), answer: ans });
   }
 
-  function newQuiz() {
-    const slideTypes = shuffle(TYPES).slice(0, PLAN.slides);
-    Q = slideTypes.map(slideQuestion);
-    ['antigens', 'transfusion', 'plasma'].forEach(tp => {
-      shuffle(QUIZ.filter(q => q.topic === tp)).slice(0, PLAN[tp]).forEach(q => Q.push(shuffleOptions(q)));
+  function newQuiz(s) {
+    if (s) set = s;
+    const plan = SETS[set].plan;
+    Q = []; const used = new Set();
+    if (set === 1) {
+      shuffle(TYPES).slice(0, plan.slides).forEach(t => Q.push(slideQuestion(t)));
+      const r = rbcQuestion(pick(TYPES)), p = plasmaQuestion(pick(GROUPS));
+      Q.push(r, p); used.add(r.key); used.add(p.key);
+    }
+    ORDER[set].forEach(tp => {
+      if (!plan[tp] || tp === 'slides') return;
+      shuffle(QUIZ.filter(q => q.set === set && q.topic === tp && !used.has(q.key)))
+        .slice(0, plan[tp]).forEach(q => Q.push(shuffleOptions(q)));
     });
-    Q = [Q[0], ...shuffle(Q.slice(1))];
+    Q = set === 1 ? [Q[0], ...shuffle(Q.slice(1))] : shuffle(Q);
     idx = 0; results = [];
-    $('quizEnd').hidden = true; $('quizCard').hidden = false;
+    $('quizSets').hidden = true; $('quizEnd').hidden = true;
+    $('quizCard').hidden = false; $('qBarWrap').hidden = false;
+    $('qSetName').textContent = SETS[set].name;
     render();
+  }
+
+  function chooseSet(noScroll) {
+    $('quizCard').hidden = true; $('quizEnd').hidden = true; $('qBarWrap').hidden = true;
+    $('quizSets').hidden = false;
+    if (noScroll === true) return;
+    window.scrollTo({ top: $('tab-quiz').offsetTop - 10, behavior: 'smooth' });
   }
 
   function render() {
@@ -49,7 +107,7 @@ window.Quiz = (function () {
     $('qProg').textContent = `Question ${idx + 1} of ${Q.length}`;
     $('qBar').style.width = `${(idx / Q.length) * 100}%`;
     $('qTopic').textContent = TOPIC[q.topic];
-    $('qText').textContent = q.q;
+    $('qText').textContent = q.type === 'sata' ? q.q.replace(/\s*Select all that apply\.$/, '') : q.q;
     $('qHint').textContent = q.type === 'sata' ? 'Select all that apply.' : '';
     const sh = $('qSlides');
     if (q.slides) {
@@ -97,6 +155,7 @@ window.Quiz = (function () {
   function finish() {
     $('qBar').style.width = '100%';
     $('quizCard').hidden = true; $('quizEnd').hidden = false;
+    $('qEndSet').textContent = SETS[set].name;
     const score = results.filter(r => r.ok).length;
     $('qScore').textContent = `${score} / ${results.length}`;
     $('qMsg').textContent = score === results.length ? 'Excellent: every question correct.'
@@ -105,9 +164,9 @@ window.Quiz = (function () {
       : 'Keep practising. The theory tabs and the simulation will help.';
     const by = {};
     results.forEach(r => { const t = r.q.topic; by[t] = by[t] || [0, 0]; by[t][1]++; if (r.ok) by[t][0]++; });
-    $('qTopics').innerHTML = Object.keys(PLAN).map(t => by[t] ? `<div class="tchip"><span>${TOPIC[t]}</span><b>${by[t][0]}/${by[t][1]}</b></div>` : '').join('');
+    $('qTopics').innerHTML = ORDER[set].map(t => by[t] ? `<div class="tchip"><span>${TOPIC[t]}</span><b>${by[t][0]}/${by[t][1]}</b></div>` : '').join('');
     $('qReview').innerHTML = results.filter(r => !r.ok).map(r => {
-      const q = r.q, corr = q.type === 'sata' ? q.answer.map(i => q.options[i]).join('; ') : q.options[q.answer];
+      const q = r.q, corr = q.type === 'sata' ? q.answer.slice().sort((a, b) => a - b).map(i => q.options[i]).join('; ') : q.options[q.answer];
       return `<li><p class="rq">${q.q}${q.slides ? ` <span class="muted">(slides: ${AB.map(a => NAME[a] + ' ' + (REACT[q.slides.type][a] ? '+' : '−')).join(', ')})</span>` : ''}</p>
         <p><b>Answer:</b> ${corr}</p><p class="muted">${q.why}</p></li>`;
     }).join('') || '<li>Nothing to review.</li>';
@@ -116,8 +175,10 @@ window.Quiz = (function () {
   function init() {
     $('qCheck').onclick = check;
     $('qNext').onclick = next;
-    $('qRestart').onclick = newQuiz;
-    newQuiz();
+    $('qRestart').onclick = () => newQuiz();
+    $('qChoose').onclick = () => chooseSet();
+    document.querySelectorAll('#quizSets [data-set]').forEach(b => { b.onclick = () => newQuiz(+b.dataset.set); });
+    chooseSet(true);
   }
   function drawSlides() {
     const q = Q[idx]; if (!q || !q.slides) return;

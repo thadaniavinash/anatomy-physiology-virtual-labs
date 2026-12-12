@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/platform.css">
-<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body class="pl-page">
 <header class="pl-topbar">
@@ -38,6 +38,7 @@
     <button class="pl-rail-item" role="tab" data-tab="transfusion" aria-controls="tab-transfusion"><span class="pl-rail-num">3</span>Blood transfusion</button>
     <button class="pl-rail-item" role="tab" data-tab="plasma" aria-controls="tab-plasma"><span class="pl-rail-num">4</span>Plasma transfusion</button>
     <button class="pl-rail-item" role="tab" data-tab="quiz" aria-controls="tab-quiz"><span class="pl-rail-num">5</span>Quiz</button>
+    <button class="pl-rail-item" role="tab" data-tab="abbreviations" aria-controls="tab-abbreviations"><span class="pl-rail-num">6</span>Abbreviations</button>
   </nav>
   <div class="pl-lab-main">
 <main>
@@ -271,7 +272,7 @@
   <div id="tblPlasma" class="tblwrap"></div>
   <div class="pair">
     <div class="mini"><b>AB : universal plasma donor</b><br>AB plasma has neither anti-A nor anti-B, so any client can receive it.</div>
-    <div class="mini"><b>O : universal plasma recipient</b><br>Group O red cells have no A or B antigens, so a group O client can receive plasma of any ABO group.</div>
+    <div class="mini"><b>O : universal plasma recipient</b><br>Group O red cells have no A or B antigens, so a client with group O blood can receive plasma of any ABO group.</div>
   </div>
   <div class="callout"><b>Rh is not a factor</b> in plasma transfusion, and plasma is not crossmatched. Plasma must be ABO compatible, not necessarily the same group, so the client’s ABO group must be known. In massive hemorrhage before the group is known, group AB plasma is mainly used in Canada (some trauma centres use group A plasma with low anti-B levels).</div>
 
@@ -291,10 +292,25 @@
 <!-- ================================================================ QUIZ -->
 <section id="tab-quiz" class="tab" role="tabpanel" hidden>
   <div class="prose"><h2>Check your understanding</h2>
-  <p class="muted">Ten questions covering slide reading, antigens and antibodies, blood transfusion and plasma. Each attempt draws a new set.</p></div>
+  <p class="muted">Two sets of ten questions in NCLEX style. Choose a set; each attempt draws new questions.</p></div>
   <div class="quiz">
-    <div class="qbar"><div id="qBar"></div></div>
-    <div class="qcard" id="quizCard">
+    <div class="qsets" id="quizSets">
+      <div class="qset">
+        <p class="qset-num">Set 1</p>
+        <h3>Blood types and compatibility</h3>
+        <p>Reading typing slides and reverse typing, antigens and antibodies of each blood type, and choosing compatible red blood cells and frozen plasma.</p>
+        <button class="btn" data-set="1">Start set 1</button>
+      </div>
+      <div class="qset">
+        <p class="qset-num">Set 2</p>
+        <h3>Transfusion care and clinical reasoning</h3>
+        <p>How antibodies form and act, the transfusion procedure, recognizing and responding to reactions, and when and how plasma is used.</p>
+        <button class="btn" data-set="2">Start set 2</button>
+      </div>
+    </div>
+    <div class="qbar" id="qBarWrap" hidden><div id="qBar"></div></div>
+    <div class="qcard" id="quizCard" hidden>
+      <p class="qsetname" id="qSetName"></p>
       <div class="qmeta"><span id="qProg"></span><span class="chip" id="qTopic"></span></div>
       <p class="qtext" id="qText"></p>
       <div class="qslides" id="qSlides" hidden></div>
@@ -304,17 +320,23 @@
       <div class="qbtns"><button class="btn" id="qCheck">Check answer</button><button class="btn" id="qNext" hidden>Next question →</button></div>
     </div>
     <div class="qcard" id="quizEnd" hidden>
+      <p class="qsetname" id="qEndSet"></p>
       <p class="qprog">Your score</p>
       <p class="qscore" id="qScore"></p>
       <p id="qMsg"></p>
       <div class="tchips" id="qTopics"></div>
       <h3>Review</h3>
       <ol class="review" id="qReview"></ol>
-      <button class="btn" id="qRestart">↺ Take a new quiz</button>
+      <div class="qbtns"><button class="btn" id="qRestart">↺ New quiz in this set</button><button class="btn ghost" id="qChoose">Choose another set</button></div>
     </div>
   </div>
 </section>
 
+<section id="tab-abbreviations" class="tab prose" role="tabpanel" hidden>
+  <h2>Abbreviations</h2>
+  <p class="lead">All abbreviations and unit symbols used in this lab. Each tab also lists the ones it uses at the bottom of the page.</p>
+  <div id="abbrAll" class="tblwrap"></div>
+</section>
 </main>
 
   </div>
@@ -334,12 +356,12 @@
   </div>
 </div>
 
-<script src="js/data.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
 <script src="js/slide-render.js?v=3"></script>
 <script src="js/hand.js?v=3"></script>
-<script src="js/followup.js?v=4"></script>
-<script src="js/simulation.js?v=3"></script>
-<script src="js/quiz.js?v=3"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/followup.js?v=5"></script>
+<script src="js/simulation.js?v=4"></script>
+<script src="js/quiz.js?v=4"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

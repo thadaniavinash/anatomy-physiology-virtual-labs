@@ -5,7 +5,7 @@
    FollowUp.reset() for a new sample.
    ===================================================================== */
 window.FollowUp = (function () {
-  const { TYPES, antigens, rbcCompatible, plasmaCompatible, nice, article } = BT;
+  const { TYPES, antigens, rbcCompatible, plasmaCompatible, nice } = BT;
   const $ = id => document.getElementById(id);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const clamp = x => Math.max(0, Math.min(1, x));
@@ -155,7 +155,7 @@ window.FollowUp = (function () {
     const fb = $('revFb');
     fb.className = 'rev-fb show ' + (ok ? 'ok' : 'bad');
     fb.innerHTML = `<b>${ok ? '✓ Your prediction was correct.' : '✗ Not quite.'}</b>
-      A group ${g} client has <b>${plasmaAbs()}</b> in their plasma${e.A || e.B ? `, so ${[e.A && 'the A₁ reagent cells', e.B && 'the B reagent cells'].filter(Boolean).join(' and ')} clumped` : ', so neither tube clumped'}.
+      A client with group ${g} blood has <b>${plasmaAbs()}</b> in their plasma${e.A || e.B ? `, so ${[e.A && 'the A₁ reagent cells', e.B && 'the B reagent cells'].filter(Boolean).join(' and ')} clumped` : ', so neither tube clumped'}.
       This matches the slide result (group ${g}), so the ABO group is confirmed. If the forward and reverse results disagree, the group is not reported until the discrepancy is investigated.
       <div class="rev-next"><button class="btn" id="toUnits">Next: choose blood products →</button></div>`;
     $('toUnits').onclick = () => { $('toUnits').disabled = true; showUnits(); };
@@ -183,7 +183,7 @@ window.FollowUp = (function () {
   function showUnits() {
     const g = bt.replace(/[+-]/, '');
     $('unitBody').innerHTML = `
-      <p class="muted">The client is <b>${nice(bt)}</b> and is bleeding after surgery. The prescriber orders red blood cells and frozen plasma.</p>
+      <p class="muted">A client with blood type <b>${nice(bt)}</b> is bleeding after surgery. The prescriber orders red blood cells and frozen plasma.</p>
       <h4>1 · Red blood cells</h4>
       <p class="q2">Which red cell units could this client safely receive? Select all that apply.</p>
       ${shelf('shelfRBC', 'rbc', TYPES)}
@@ -230,8 +230,8 @@ window.FollowUp = (function () {
     fb.className = 'rev-fb show ' + (allOk ? 'ok' : 'bad');
     fb.innerHTML = `<b>${allOk ? '✓ All correct.' : '✗ Not quite. Each unit now shows why it is or is not compatible.'}</b>
       <ul>
-        <li><b>Red cells</b> must not carry an antigen the client lacks. ${nice(bt)} can receive: ${TYPES.filter(d => rbcCompatible(bt, d)).map(nice).join(', ')}.${neg ? ' Rh-negative clients receive Rh-negative red cells, especially females who could become pregnant, so that they do not form anti-D.' : ''}</li>
-        <li><b>Plasma</b> must not contain antibodies against the client’s red cells. Group ${abo} can receive plasma from: ${GROUPS.filter(d => plasmaCompatible(abo, d)).join(', ')}. Rh does not matter for plasma.</li>
+        <li><b>Red cells</b> must not carry an antigen the client lacks. A client with blood type ${nice(bt)} can receive: ${TYPES.filter(d => rbcCompatible(bt, d)).map(nice).join(', ')}.${neg ? ' Rh-negative clients receive Rh-negative red cells, especially females who could become pregnant, so that they do not form anti-D.' : ''}</li>
+        <li><b>Plasma</b> must not contain antibodies against the client’s red cells. A client with group ${abo} blood can receive plasma from: ${GROUPS.filter(d => plasmaCompatible(abo, d)).join(', ')}. Rh does not matter for plasma.</li>
         <li>The blood bank usually issues ABO-identical units when available; compatible alternatives are used when stock is limited. The nurse still completes the two-person bedside check for every unit.</li>
       </ul>`;
   }

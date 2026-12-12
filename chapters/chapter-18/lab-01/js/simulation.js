@@ -281,7 +281,7 @@ window.Sim = (function () {
     $('fbRes').textContent = right ? `✓ Correct! The blood type is ${nice(S.bt)}.` : `✗ Not quite. You entered "${raw.trim()}". The blood type is ${nice(S.bt)}.`;
     $('fbTable').innerHTML = `<table class="tbl"><thead><tr><th>Slide</th><th>Result</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table>`;
     $('fbExp').textContent = EXPLAIN[S.bt];
-    $('fbCompat').innerHTML = `<b>What this means for transfusion:</b> ${BT.article(S.bt)} ${nice(S.bt)} client can receive red cells from <b>${recv}</b> and can donate red cells to <b>${give}</b>. <a href="#transfusion" data-tab-link="transfusion">Learn more in Blood Transfusion →</a>`;
+    $('fbCompat').innerHTML = `<b>What this means for transfusion:</b> a client with blood type ${nice(S.bt)} can receive red cells from <b>${recv}</b> and can donate red cells to <b>${give}</b>. <a href="#transfusion" data-tab-link="transfusion">Learn more in Blood Transfusion →</a>`;
     $('fb').className = 'fb show ' + (right ? 'ok' : 'bad');
     FollowUp.start(S.bt);
     refresh();

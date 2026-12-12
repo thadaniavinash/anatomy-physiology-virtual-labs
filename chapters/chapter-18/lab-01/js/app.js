@@ -2,9 +2,9 @@
    App shell: tab navigation, theory figures and tables
    ===================================================================== */
 (function () {
-  const { TYPES, FREQ, nice, rbcCompatible, plasmaCompatible } = BT;
+  const { TYPES, FREQ, nice, rbcCompatible, plasmaCompatible, GLOSSARY, abbrIn, EXPLAIN, QUIZ } = BT;
   const $ = id => document.getElementById(id);
-  const TABS = ['antigens', 'simulation', 'transfusion', 'plasma', 'quiz'];
+  const TABS = ['antigens', 'simulation', 'transfusion', 'plasma', 'quiz', 'abbreviations'];
 
   /* ---------- tabs ---------- */
   function showTab(name, push) {
@@ -20,6 +20,36 @@
     const t = $('toast'); if (t) t.classList.remove('show');
     if (push) history.replaceState(null, '', '#' + name);
     window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- abbreviations ---------- */
+  const byName = (a, b) => (a.sort || a.abbr).localeCompare(b.sort || b.abbr, 'en', { sensitivity: 'base' });
+  const SORTED = GLOSSARY.slice().sort(byName);
+  // text shown later by the scripts (feedback, Part 2/3, quiz) that is not in the page at load
+  const EXTRA = {
+    simulation: Object.values(EXPLAIN).join(' ') + ' ABO Rh RBC',
+    quiz: QUIZ.map(q => [q.q, ...q.options, q.why].join(' ')).join(' ') + ' Rh (D) ABO'
+  };
+  // the visible text of an element, with a space between text nodes (table cells otherwise run together)
+  function textOf(el) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), parts = [];
+    while (w.nextNode()) parts.push(w.currentNode.nodeValue);
+    return parts.join(' ');
+  }
+  function initAbbreviations() {
+    $('abbrAll').innerHTML = `<table class="tbl abbr"><thead><tr><th scope="col">Abbreviation</th><th scope="col">Meaning</th></tr></thead><tbody>${
+      SORTED.map(g => `<tr><th scope="row">${g.abbr}</th><td>${g.def}</td></tr>`).join('')}</tbody></table>`;
+    TABS.filter(t => t !== 'abbreviations').forEach(t => {
+      const sec = $('tab-' + t);
+      const used = abbrIn(textOf(sec) + ' ' + (EXTRA[t] || '')).sort(byName);
+      if (!used.length) return;
+      const box = document.createElement('aside');
+      box.className = 'abbr-foot';
+      box.setAttribute('aria-label', 'Abbreviations on this page');
+      box.innerHTML = `<h3>Abbreviations on this page</h3><dl>${used.map(g => `<div><dt>${g.abbr}</dt><dd>${g.def}</dd></div>`).join('')}</dl>
+        <p class="small"><a href="#abbreviations" data-tab-link="abbreviations">All abbreviations →</a></p>`;
+      sec.appendChild(box);
+    });
   }
 
   function initTabs() {
@@ -156,6 +186,7 @@
     $('rhPos').textContent = Math.round(pos) + '%';
     Sim.init();
     Quiz.init();
+    initAbbreviations();
     initTabs();
     showTab(location.hash.slice(1) || 'antigens', false);
   }
