@@ -6,7 +6,7 @@ An interactive blood typing simulation for first-year BScN nursing students. It 
 2. **Simulation**: slide typing with your own (pretend) blood: add blood → add antibodies → mix & stir → wait → identify; then Part 2 confirms the ABO group with reverse typing (tubes) and Part 3 asks which red cell and plasma units the client can receive
 3. **Blood Transfusion**: nursing care before, during and after a transfusion; adverse reactions; what to do if a reaction is suspected
 4. **Plasma Transfusion**: plasma products, indications, reversed ABO compatibility, nursing considerations
-5. **Quiz**: 10 questions per attempt (3 slide-reading + 7 drawn from a bank of 44), with rationales
+5. **Quiz**: 10 questions per attempt (3 slide-reading + 7 drawn from a bank of 45), with rationales
 
 ## Folder structure
 

@@ -113,18 +113,19 @@ window.FollowUp = (function () {
     tubes = { A: tubeModel('A', e.A, seed), B: tubeModel('B', e.B, seed + 77) };
     $('revBody').innerHTML = `
       <p>Labs confirm the ABO group by testing the client’s <b>plasma</b> against red cells of a known group. This is <b>reverse (serum) typing</b>. It checks the forward (slide) result, because the plasma should contain the antibodies to the A or B antigens the cells lack.</p>
+      <p class="rev-explain">The known cells are <b>reagent red cells</b>: a weak suspension of screened donor red cells bought for testing, not a unit of packed red cells. Most group A people are subgroup <b>A₁</b>, whose cells carry many A antigens, so A₁ cells clump strongly even with weak anti-A. That is why the vial is labelled “A₁ cells”.</p>
       <div class="rev">
         <div class="rev-tubes" aria-label="Reverse typing tubes">
           <div class="rev-rack">
             ${['A', 'B'].map(k => `<figure class="rev-tube"><canvas id="tube-${k}" aria-label="Tube with ${k === 'A' ? 'A₁' : 'B'} reagent cells"></canvas>
-              <figcaption><b>${k === 'A' ? 'A₁ cells' : 'B cells'}</b><span id="tubeRes-${k}" class="rev-res"></span></figcaption></figure>`).join('')}
+              <figcaption><b>${k === 'A' ? 'A₁ reagent cells' : 'B reagent cells'}</b><small>known group ${k}</small><span id="tubeRes-${k}" class="rev-res"></span></figcaption></figure>`).join('')}
           </div>
-          <p class="rev-note">Reverse typing is done in test tubes. Rh is not reverse typed, because anti-D is not naturally occurring.</p>
+          <p class="rev-note">Reverse typing is done in test tubes (or gel cards). Rh is not reverse typed, because anti-D is not naturally occurring.</p>
         </div>
         <div class="rev-q">
           <p class="q2">Predict first: in which tubes will the client’s plasma clump the reagent cells?</p>
-          <label class="opt"><input type="checkbox" id="predA"><span>The A₁ cells tube</span></label>
-          <label class="opt"><input type="checkbox" id="predB"><span>The B cells tube</span></label>
+          <label class="opt"><input type="checkbox" id="predA"><span>The A₁ reagent cells tube</span></label>
+          <label class="opt"><input type="checkbox" id="predB"><span>The B reagent cells tube</span></label>
           <p class="qhint">Leave both unticked if you expect no clumping in either tube.</p>
           <button class="btn" id="revRun">Add plasma, spin and read</button>
           <div class="rev-fb" id="revFb" aria-live="polite"></div>
@@ -154,7 +155,7 @@ window.FollowUp = (function () {
     const fb = $('revFb');
     fb.className = 'rev-fb show ' + (ok ? 'ok' : 'bad');
     fb.innerHTML = `<b>${ok ? '✓ Your prediction was correct.' : '✗ Not quite.'}</b>
-      A group ${g} client has <b>${plasmaAbs()}</b> in their plasma${e.A || e.B ? `, so ${[e.A && 'the A₁ cells', e.B && 'the B cells'].filter(Boolean).join(' and ')} clumped` : ', so neither tube clumped'}.
+      A group ${g} client has <b>${plasmaAbs()}</b> in their plasma${e.A || e.B ? `, so ${[e.A && 'the A₁ reagent cells', e.B && 'the B reagent cells'].filter(Boolean).join(' and ')} clumped` : ', so neither tube clumped'}.
       This matches the slide result (group ${g}), so the ABO group is confirmed. If the forward and reverse results disagree, the group is not reported until the discrepancy is investigated.
       <div class="rev-next"><button class="btn" id="toUnits">Next: choose blood products →</button></div>`;
     $('toUnits').onclick = () => { $('toUnits').disabled = true; showUnits(); };
