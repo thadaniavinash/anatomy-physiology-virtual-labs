@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Exchange &amp; ABG Lab</title>
+<meta name="description" content="Oxygen and carbon dioxide exchange from the alveolus to the tissues, a gas exchange simulator with SpO2 and the arterial blood gas, step-by-step ABG interpretation, and a quiz for nursing students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/platform.css">
+<link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body class="pl-page">
+<header class="pl-topbar">
+  <a class="pl-brand" href="../../../labs/index.html" aria-label="A&amp;P Virtual Labs: all labs">
+    <span class="pl-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+    <span class="pl-brand-text"><span class="pl-brand-name">A&amp;P Virtual Labs</span><span class="pl-brand-sub">Anatomy &amp; physiology simulations</span></span>
+  </a>
+  <div class="pl-topbar-actions"><a class="pl-btn pl-btn--sm" href="../../../labs/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="pl-btn-label">All labs</span></a></div>
+</header>
+<div class="pl-lab">
+<div class="pl-labhead">
+  <div class="pl-labhead-id">
+    <span class="pl-labhead-num" aria-hidden="true">22</span>
+    <div>
+      <p class="pl-crumb"><a href="../../../labs/index.html">Virtual labs</a>  ›  Chapter 22 · The respiratory system</p>
+      <h1 class="pl-lab-title">Gas Exchange &amp; ABG Lab</h1>
+      <p class="pl-lab-sub">Follow oxygen and carbon dioxide from the alveolus to the tissues, see how breathing, oxygen therapy and lung disease change the SpO₂ and the arterial blood gas, and practise reading an ABG step by step.</p>
+    </div>
+  </div>
+</div>
+<div class="pl-lab-body">
+  <nav class="pl-rail" role="tablist" aria-label="Lab sections" aria-orientation="vertical">
+    <p class="pl-rail-label" aria-hidden="true">In this lab</p>
+    <button class="pl-rail-item" role="tab" data-tab="basics" aria-controls="tab-basics"><span class="pl-rail-num">1</span>Gas exchange basics</button>
+    <button class="pl-rail-item" role="tab" data-tab="simulator" aria-controls="tab-simulator"><span class="pl-rail-num">2</span>Gas exchange simulator</button>
+    <button class="pl-rail-item" role="tab" data-tab="abg" aria-controls="tab-abg"><span class="pl-rail-num">3</span>Reading an ABG</button>
+    <button class="pl-rail-item" role="tab" data-tab="quiz" aria-controls="tab-quiz"><span class="pl-rail-num">4</span>Quiz</button>
+    <button class="pl-rail-item" role="tab" data-tab="abbreviations" aria-controls="tab-abbreviations"><span class="pl-rail-num">5</span>Abbreviations</button>
+  </nav>
+  <div class="pl-lab-main">
+<main>
+
+<!-- ================================================================ 1 BASICS -->
+<section id="tab-basics" class="tab prose" role="tabpanel" hidden>
+<h2>Gas exchange and the arterial blood gas</h2>
+<p class="lead">Every cell needs a steady supply of oxygen and a way to remove carbon dioxide. Both gases move entirely by diffusion — from where their pressure is high to where it is low — first across the respiratory membrane in the lungs, and again at the tissues. This tab connects that physiology to the numbers a nurse reads on a pulse oximeter and an arterial blood gas (ABG). It follows OpenStax Anatomy &amp; Physiology 2e, Chapter 22.</p>
+
+<div class="outcomes">
+  <h3 id="outcomes">Learning outcomes</h3>
+  <ul>
+    <li>Explain why O₂ and CO₂ move by diffusion down their partial pressure gradients at the lungs and at the tissues.</li>
+    <li>Trace PO₂ and PCO₂ from inspired air to the alveoli, arterial blood, tissues and mixed venous blood.</li>
+    <li>Relate alveolar ventilation to the PaCO₂ and the pH, and explain why hypoventilation also lowers the PaO₂.</li>
+    <li>Use the oxyhaemoglobin dissociation curve to link PaO₂ to SpO₂ and explain why a normal SpO₂ can be falsely reassuring.</li>
+    <li>Interpret an ABG in four steps and link it to nursing assessment and oxygen therapy.</li>
+  </ul>
+</div>
+
+<h3 id="partialpressure">Partial pressure and diffusion</h3>
+<p>Air is a mixture of gases. Each gas exerts its own <b>partial pressure</b> — the share of the total pressure that belongs to it (Dalton's law). At sea level the atmosphere is about 760 mmHg and is 21% oxygen, so the partial pressure of oxygen (PO₂) in dry air is about 159 mmHg. A gas always diffuses from a region of higher partial pressure to a region of lower partial pressure, and the amount that dissolves in a liquid depends on that pressure and the gas's solubility (Henry's law). CO₂ is about 20 times more soluble than O₂, so it crosses the membrane easily even though its gradient is small.</p>
+
+<div class="fig">
+<svg viewBox="0 0 440 210" role="img" aria-label="Bar chart of the oxygen cascade. The partial pressure of oxygen falls from 159 mmHg in dry air to about 150 in the humidified airway, 104 in the alveoli, 100 in arterial blood, 40 in mixed venous blood and about 30 in the tissues.">
+  <line x1="36" y1="170" x2="430" y2="170" stroke="#94a3b8"/>
+  <g>
+    <rect x="48" y="40" width="46" height="130" rx="4" fill="#0f766e"/><rect x="110" y="48" width="46" height="122" rx="4" fill="#0f766e"/>
+    <rect x="172" y="85" width="46" height="85" rx="4" fill="#0f766e"/><rect x="234" y="88" width="46" height="82" rx="4" fill="#0f766e"/>
+    <rect x="296" y="137" width="46" height="33" rx="4" fill="#2f5ea8"/><rect x="358" y="145" width="46" height="25" rx="4" fill="#2f5ea8"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle"><text x="71" y="33">159</text><text x="133" y="41">150</text><text x="195" y="78">104</text><text x="257" y="81">100</text><text x="319" y="130">40</text><text x="381" y="138">≈30</text></g>
+  <g font-size="11" fill="#475569" text-anchor="middle"><text x="71" y="186">Dry air</text><text x="133" y="186">Airway</text><text x="195" y="186">Alveoli</text><text x="257" y="186">Artery</text><text x="319" y="186">Vein</text><text x="381" y="186">Tissue</text></g>
+  <text transform="rotate(-90 14 100)" x="14" y="100" font-size="11" fill="#334155" text-anchor="middle">PO₂ (mmHg)</text>
+</svg>
+<p class="small muted">The oxygen cascade: PO₂ falls at each step from the air to the cells. The gradient from alveoli (104) to arriving venous blood (40) drives oxygen into the blood; the gradient from arterial blood (100) to the tissues (≈30) drives it into the cells.</p>
+</div>
+
+<h3 id="membrane">The respiratory membrane</h3>
+<p>Gas exchange happens across the <b>respiratory membrane</b>: the thin barrier between the air in an alveolus and the blood in a pulmonary capillary. It is only about 0.5 micrometres thick and has a huge surface area (around 70 m²). Four things set how fast a gas crosses it:</p>
+<div class="keybox"><h3>What changes diffusion</h3><dl>
+  <dt>Partial pressure gradient</dt><dd>A bigger difference in pressure moves gas faster. Oxygen therapy works by raising the alveolar PO₂ and so the gradient.</dd>
+  <dt>Surface area</dt><dd>Emphysema destroys alveolar walls and loses surface area; pneumonia and edema flood alveoli so they take no part in exchange.</dd>
+  <dt>Membrane thickness</dt><dd>Fluid (pulmonary edema) or scarring (fibrosis) thickens the barrier and slows diffusion, lowering the PaO₂.</dd>
+  <dt>Solubility and size of the gas</dt><dd>CO₂ is far more soluble than O₂, so problems with the membrane lower the PaO₂ before they raise the PaCO₂.</dd>
+</dl></div>
+
+<h3 id="matching">Ventilation and perfusion must match</h3>
+<p>Gas exchange works only where fresh air (<b>ventilation</b>) and blood flow (<b>perfusion</b>) meet in the same place. The ratio of the two is the <b>ventilation–perfusion ratio (V̇/Q̇)</b>. Two problems break the match:</p>
+<div class="pair">
+  <div class="mini"><b>Shunt (perfusion without ventilation)</b><ul>
+    <li>Blood flows past alveoli that are filled with fluid or pus and get no air, as in pneumonia or edema.</li>
+    <li>That blood stays low in oxygen no matter how hard the client breathes.</li>
+    <li>Extra oxygen helps little, because the blood never meets it.</li></ul></div>
+  <div class="mini"><b>Dead space (ventilation without perfusion)</b><ul>
+    <li>Air reaches alveoli that have little or no blood flow, as in a pulmonary embolism.</li>
+    <li>That air takes no part in exchange, so oxygenation stays low despite fast breathing.</li>
+    <li>About 150 mL of every breath also fills the conducting airways (anatomical dead space).</li></ul></div>
+</div>
+
+<h3 id="ventilation">Breathing controls the PaCO₂ and the pH</h3>
+<p><b>Alveolar ventilation</b> is the fresh air that reaches the alveoli each minute: tidal volume minus dead space, times the respiratory rate. The PaCO₂ is set almost entirely by alveolar ventilation, because the body makes CO₂ at a steady rate.</p>
+<ul>
+  <li><b>Hypoventilation</b> (slow or shallow breathing, e.g. from opioids) lets CO₂ build up. The PaCO₂ rises, carbonic acid forms, and the pH falls — a <b>respiratory acidosis</b>. Because fresh air is reduced, the alveolar PO₂ also falls, so the PaO₂ drops too.</li>
+  <li><b>Hyperventilation</b> (fast or deep breathing, e.g. from anxiety) blows off CO₂. The PaCO₂ falls, less acid forms, and the pH rises — a <b>respiratory alkalosis</b>.</li>
+</ul>
+<div class="callout"><b>Why CO₂ links to pH.</b> In the blood, CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. More CO₂ pushes the reaction to the right and makes more H⁺ (more acidic); less CO₂ pulls it left (less acidic). This is why a breathing change moves the blood pH within minutes, while the kidneys take days to adjust the bicarbonate.</div>
+
+<h3 id="transport">How the blood carries the gases</h3>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th scope="col">Gas</th><th scope="col">Main way it is carried</th><th scope="col">Share</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">Oxygen</td><td>Bound to haemoglobin (oxyhaemoglobin)</td><td>≈ 98%</td></tr>
+<tr><td>Dissolved in plasma (what the PaO₂ measures)</td><td>≈ 2%</td></tr>
+<tr><td rowspan="3">Carbon dioxide</td><td>As bicarbonate (HCO₃⁻) in plasma</td><td>≈ 70%</td></tr>
+<tr><td>Bound to haemoglobin (carbaminohaemoglobin)</td><td>≈ 23%</td></tr>
+<tr><td>Dissolved in plasma</td><td>≈ 7%</td></tr>
+</tbody></table></div>
+<p>Because almost all oxygen rides on haemoglobin, the amount of haemoglobin matters as much as the PaO₂. An anaemic client can have a normal SpO₂ yet still deliver too little oxygen, simply because there are fewer carriers.</p>
+
+<h3 id="curve">SpO₂, SaO₂ and the oxyhaemoglobin curve</h3>
+<p>The <b>SaO₂</b> is the percentage of haemoglobin that is carrying oxygen, measured from a blood sample; the <b>SpO₂</b> estimates the same thing at the bedside with a pulse oximeter. The relationship between the PaO₂ and the saturation is an <b>S-shaped curve</b>, not a straight line:</p>
+<ul>
+  <li>Above a PaO₂ of about 60 mmHg the curve is <b>flat</b>: haemoglobin stays nearly full, so the SpO₂ holds above 90% even while the PaO₂ falls a lot. A normal SpO₂ can therefore hide an early fall in PaO₂.</li>
+  <li>Below about 60 mmHg the curve is <b>steep</b>: a small further drop in PaO₂ causes a large drop in SpO₂, and the client can deteriorate quickly.</li>
+  <li>Pulse oximetry says nothing about CO₂. In opioid-induced hypoventilation, the PaCO₂ can climb dangerously while the SpO₂ still looks acceptable, especially on oxygen.</li>
+</ul>
+<p class="small muted">You can see this curve move with the client in the <a href="#simulator" data-tab-link="simulator">gas exchange simulator</a>.</p>
+
+<h3 id="nurse">The nurse's role</h3>
+<ul>
+  <li>Assess breathing directly: rate, depth, effort, level of consciousness and sedation — not the SpO₂ alone.</li>
+  <li>Use SpO₂ targets: usually <b>94–98%</b> for most acutely ill adults, and <b>88–92%</b> for clients at risk of CO₂ retention (such as COPD).</li>
+  <li>Treat the client, not the monitor: check the probe and perfusion when a reading does not fit the picture.</li>
+  <li>Recognise that a rising PaCO₂ and a low PaO₂ from hypoventilation are treated by restoring ventilation, not by oxygen alone.</li>
+</ul>
+
+<p class="small muted">Sources: OpenStax Anatomy &amp; Physiology 2e, <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange" target="_blank" rel="noopener">22.4 Gas Exchange</a> and 22.5 Transport of Gases · <a href="https://www.ncbi.nlm.nih.gov/books/NBK610832/table/ptviii.tab3/" target="_blank" rel="noopener">Open RN adult ABG ranges</a> · British Thoracic Society oxygen targets. Values in this lab are teaching references for an adult on room air near sea level.</p>
+</section>
+
+<!-- ================================================================ 2 SIMULATOR -->
+<section id="tab-simulator" class="tab" role="tabpanel" hidden>
+<div class="sim">
+  <!-- controls -->
+  <div class="panel sim-controls">
+    <div class="sim-step"><span class="sim-s">1</span>Choose a client</div>
+    <select id="simPreset" aria-label="Clinical scenario">
+      <option value="rest">Healthy adult at rest</option>
+      <option value="opioid">Opioid sedation · slow, shallow breathing</option>
+      <option value="anxiety">Anxiety · rapid breathing</option>
+      <option value="pneumonia">Pneumonia · consolidated alveoli</option>
+      <option value="edema">Pulmonary edema · thickened membrane</option>
+      <option value="altitude">Healthy hiker at 3500 m</option>
+      <option value="custom">Your settings</option>
+    </select>
+    <div class="client"><span class="client-av" aria-hidden="true">JS</span><div><b id="clientName"></b><p id="clientText" class="small"></p></div></div>
+
+    <div class="sim-group">
+      <h4><span class="sim-s sm">2</span> Breathing (ventilation)</h4>
+      <div class="ctl"><label for="rr">Respiratory rate</label><output id="rrOut"></output>
+        <input id="rr" type="range" min="4" max="40" step="1"><span class="hint">Normal adult 12–20 breaths/min</span></div>
+      <div class="ctl"><label for="vt">Tidal volume</label><output id="vtOut"></output>
+        <input id="vt" type="range" min="250" max="800" step="25"><span class="hint">About 150 mL of each breath stays in dead space</span></div>
+    </div>
+    <div class="sim-group">
+      <h4>Oxygen therapy</h4>
+      <select id="fio2" aria-label="Oxygen delivery">
+        <option value="21">Room air · FiO₂ 21%</option>
+        <option value="24">Nasal cannula 1 L/min · ≈ 24%</option>
+        <option value="28">Nasal cannula 2 L/min · ≈ 28%</option>
+        <option value="36">Nasal cannula 4 L/min · ≈ 36%</option>
+        <option value="50">Simple face mask · ≈ 50%</option>
+        <option value="80">Non-rebreather mask · ≈ 80%</option>
+      </select>
+    </div>
+    <div class="sim-group">
+      <h4>Lungs and environment</h4>
+      <div class="ctl"><label for="membrane">Respiratory membrane</label><output id="membraneOut"></output>
+        <input id="membrane" type="range" min="0" max="2" step="1"><span class="hint">Normal · thickened · severely thickened (fluid, fibrosis)</span></div>
+      <div class="ctl"><label for="shunt">Alveoli not ventilated</label><output id="shuntOut"></output>
+        <input id="shunt" type="range" min="0" max="40" step="5"><span class="hint">Blood passes alveoli filled with fluid or pus (shunt)</span></div>
+      <div class="ctl"><label for="altitude">Altitude</label><output id="altitudeOut"></output>
+        <input id="altitude" type="range" min="0" max="2" step="1"><span class="hint">Sea level · 1500 m · 3500 m</span></div>
+    </div>
+
+    <div class="predict">
+      <b>Predict before you change</b>
+      <p class="small">Pick a direction for each value, then press Apply to the client to check.</p>
+      <div class="predict-row">PaCO₂ <span class="seg" data-k="co2" role="group" aria-label="Predict PaCO2">
+        <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
+      <div class="predict-row">PaO₂ <span class="seg" data-k="o2" role="group" aria-label="Predict PaO2">
+        <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
+      <div class="predict-row">pH <span class="seg" data-k="ph" role="group" aria-label="Predict pH">
+        <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
+      <div class="predict-actions"><button class="btn btn-primary" id="simApply">Apply to the client</button><button class="btn" id="simReset">Reset</button></div>
+      <p class="predict-result" id="predictResult" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- map -->
+  <div class="panel sim-map">
+    <div class="sim-map-head"><h3>Where the gases go</h3><span class="small muted">PO₂ / PCO₂ in mmHg · <button class="btn btn-sm" id="simPlay" aria-pressed="true">Pause flow</button></span></div>
+    <svg id="loop" viewBox="0 0 520 470" role="img" aria-labelledby="loopDesc">
+      <desc id="loopDesc">A blood-flow loop. Blood leaves the right heart in the pulmonary artery, picks up oxygen and releases carbon dioxide in the lung capillaries, returns to the left heart and is pumped through the aorta to the tissue capillaries, then returns in the venae cavae. Current partial pressures are shown on the panel to the right.</desc>
+      <defs>
+        <linearGradient id="gLung" x1="0" x2="1"><stop offset="0" stop-color="#2f5ea8"/><stop offset="1" stop-color="#b4233a"/></linearGradient>
+        <linearGradient id="gTissue" x1="1" x2="0"><stop offset="0" stop-color="#b4233a"/><stop offset="1" stop-color="#2f5ea8"/></linearGradient>
+      </defs>
+      <rect x="150" y="14" width="220" height="104" rx="18" fill="#eef8fb" stroke="#b6dce8"/>
+      <text x="260" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#0c4a6e">Lungs · alveolar air</text>
+      <text x="260" y="58" text-anchor="middle" font-size="13" fill="#334155">P<tspan font-size="10" dy="3">A</tspan><tspan dy="-3">O₂ </tspan><tspan id="tPAO2" font-weight="700" fill="#0f766e"></tspan><tspan>  ·  P</tspan><tspan font-size="10" dy="3">A</tspan><tspan dy="-3">CO₂ </tspan><tspan id="tPACO2" font-weight="700" fill="#9a5b06"></tspan></text>
+      <path d="M175 96 H345" stroke="url(#gLung)" stroke-width="12" stroke-linecap="round"/>
+      <text x="260" y="88" text-anchor="middle" font-size="11" fill="#475569">pulmonary capillary</text>
+      <g font-size="12" font-weight="700"><text x="208" y="80" fill="#0f766e">O₂ ↓</text><text x="292" y="80" fill="#9a5b06">CO₂ ↑</text></g>
+      <rect x="200" y="190" width="120" height="86" rx="16" fill="#fff" stroke="#cbd5e1"/>
+      <line x1="260" y1="196" x2="260" y2="270" stroke="#cbd5e1"/>
+      <text x="230" y="230" text-anchor="middle" font-weight="700" fill="#2f5ea8" font-size="13">Right</text><text x="230" y="247" text-anchor="middle" fill="#2f5ea8" font-size="12">heart</text>
+      <text x="290" y="230" text-anchor="middle" font-weight="700" fill="#b4233a" font-size="13">Left</text><text x="290" y="247" text-anchor="middle" fill="#b4233a" font-size="12">heart</text>
+      <rect x="150" y="350" width="220" height="104" rx="18" fill="#fdf0ec" stroke="#f1c2b5"/>
+      <text x="260" y="438" text-anchor="middle" font-weight="700" font-size="14" fill="#7c2d12">Body tissues</text>
+      <path d="M345 372 H175" stroke="url(#gTissue)" stroke-width="12" stroke-linecap="round"/>
+      <text x="260" y="396" text-anchor="middle" font-size="11" fill="#475569">systemic capillary</text>
+      <g font-size="12" font-weight="700"><text x="208" y="414" fill="#0f766e">O₂ ↓</text><text x="292" y="414" fill="#9a5b06">CO₂ ↑</text></g>
+      <g fill="none" stroke-width="16" stroke-linecap="round">
+        <path id="pa" d="M225 200 C150 190 120 150 120 120 C120 100 150 96 175 96" stroke="#2f5ea8"/>
+        <path id="pv" d="M345 96 C370 96 400 100 400 120 C400 160 370 190 295 200" stroke="#b4233a"/>
+        <path id="ao" d="M295 268 C370 285 400 320 400 345 C400 368 370 372 345 372" stroke="#b4233a"/>
+        <path id="vc" d="M175 372 C150 372 120 368 120 345 C120 320 150 285 225 268" stroke="#2f5ea8"/>
+      </g>
+      <g id="dots"></g>
+      <g font-size="12">
+        <g transform="translate(6 132)"><rect width="108" height="50" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="18" fill="#2f5ea8" font-weight="700">Pulm. artery</text><text x="8" y="39" font-size="14" font-weight="700" fill="#1e293b" id="bPA"></text></g>
+        <g transform="translate(406 132)"><rect width="108" height="50" rx="8" fill="#fff" stroke="#b4233a"/><text x="8" y="18" fill="#b4233a" font-weight="700">Pulm. veins</text><text x="8" y="39" font-size="14" font-weight="700" fill="#1e293b" id="bPV"></text></g>
+        <g transform="translate(406 282)"><rect width="108" height="50" rx="8" fill="#fff" stroke="#b4233a" stroke-width="2.5"/><text x="8" y="18" fill="#b4233a" font-weight="700">Aorta · ABG</text><text x="8" y="39" font-size="14" font-weight="700" fill="#1e293b" id="bAO"></text></g>
+        <g transform="translate(6 282)"><rect width="108" height="50" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="18" fill="#2f5ea8" font-weight="700">Venae cavae</text><text x="8" y="39" font-size="14" font-weight="700" fill="#1e293b" id="bVC"></text></g>
+      </g>
+      <g id="hot" opacity="0"><circle r="14" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+    </svg>
+    <div class="legend"><span><i class="swatch venous"></i>Low-oxygen (venous) blood</span><span><i class="swatch arterial"></i>Oxygen-rich (arterial) blood</span></div>
+    <div class="tour"><button class="btn btn-sm" id="tourBack" aria-label="Previous stop">←</button><p id="tourText" aria-live="polite"></p><button class="btn btn-sm" id="tourNext" aria-label="Next stop">→</button></div>
+    <p class="small muted sim-note">The schematic keeps the partial pressures readable at every screen size. A and V in the heart mean atrium and ventricle sides; R and L are the patient's right and left.</p>
+  </div>
+
+  <!-- readouts -->
+  <div class="sim-right">
+    <div class="monitor" aria-label="Bedside monitor">
+      <div class="m-spo2"><div class="m-l">SpO₂</div><div class="m-v" id="mSpO2"></div></div>
+      <div class="m-rr"><div class="m-l">Resp rate</div><div class="m-v" id="mRR"></div></div>
+      <div class="m-fio2"><div class="m-l">FiO₂</div><div class="m-v" id="mFiO2"></div></div>
+    </div>
+    <div class="panel abg-card">
+      <p class="eyebrow art">Systemic artery</p>
+      <h3>Arterial blood gas</h3>
+      <table class="abg-table"><thead><tr><th>Value</th><th class="num">Result</th><th class="num">Normal</th><th class="num">Flag</th></tr></thead><tbody id="abgBody"></tbody></table>
+      <p class="abg-why" id="abgWhy"></p>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Why a normal SpO₂ can mislead</p>
+      <h3>Oxyhaemoglobin dissociation curve</h3>
+      <svg viewBox="0 0 330 205" role="img" aria-labelledby="curveDesc">
+        <desc id="curveDesc">An S-shaped curve of haemoglobin saturation against the partial pressure of oxygen. A marker shows the client's current PaO2 and saturation.</desc>
+        <rect x="36" y="12" width="56.8" height="158" fill="#fee2e2" opacity=".55"/>
+        <text x="64" y="26" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="600">steep</text>
+        <line x1="36" y1="170" x2="320" y2="170" stroke="#94a3b8"/><line x1="36" y1="12" x2="36" y2="170" stroke="#94a3b8"/>
+        <line x1="36" y1="91" x2="320" y2="91" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+        <g font-size="10" fill="#64748b" text-anchor="middle"><text x="36" y="184">0</text><text x="92.8" y="184">40</text><text x="149.6" y="184">80</text><text x="206.4" y="184">120</text><text x="263.2" y="184">160</text><text x="178" y="200" fill="#334155">PO₂ (mmHg)</text></g>
+        <g font-size="10" fill="#64748b" text-anchor="end"><text x="31" y="173">0</text><text x="31" y="94">50</text><text x="31" y="16">100%</text></g>
+        <path id="odc" fill="none" stroke="#b4233a" stroke-width="2.5"/>
+        <g><line id="odcV" stroke="#1e293b" stroke-dasharray="3 3"/><line id="odcH" stroke="#1e293b" stroke-dasharray="3 3"/><circle id="odcC" r="6" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/><text id="odcT" font-size="11" font-weight="700" fill="#1e293b"></text></g>
+      </svg>
+      <p class="small muted">Above a PaO₂ of about 60 mmHg the curve is flat, so the SpO₂ stays high while the PaO₂ falls. Below 60 mmHg a small drop in PaO₂ causes a large drop in SpO₂.</p>
+    </div>
+  </div>
+</div>
+<details class="sim-assume"><summary>Model assumptions &amp; sources</summary>
+<p>Each change recalculates a steady state. Alveolar ventilation = (tidal volume − 150 mL dead space) × respiratory rate. PaCO₂ is set by alveolar ventilation (clamped to a teaching range of 25–90 mmHg). The alveolar PO₂ comes from the alveolar gas equation; a thickened membrane and a shunt lower the end-capillary and arterial PO₂; the SaO₂ follows the Severinghaus dissociation equation. HCO₃⁻ uses the acute rule (+1 per 10 mmHg rise in PaCO₂, −2 per 10 fall) and the pH comes from the Henderson–Hasselbalch equation. These are calibrated teaching relationships, not clinical equations: the model omits renal compensation, metabolic disorders, cardiac output changes and regional differences, and the artwork is schematic. For learning only, not for clinical use.</p>
+</details>
+</section>
+
+<!-- ================================================================ 3 ABG -->
+<section id="tab-abg" class="tab" role="tabpanel" hidden>
+<div class="prose abg-intro"><h2>Reading an arterial blood gas</h2>
+<p class="muted">Work through each client in four steps — pH, then the lung value (PaCO₂), then the kidney value (HCO₃⁻), then oxygenation — and finish with the nursing priority. Each step unlocks the next. The grid fills in as you read each value.</p></div>
+<div class="abgx">
+  <div class="panel abg-case">
+    <div class="abg-casehead">
+      <span class="client-av" id="abgInitials" aria-hidden="true"></span>
+      <div><p class="eyebrow" id="abgCaseNum"></p><h3 id="abgTitle"></h3><p class="small muted" id="abgScenario"></p></div>
+    </div>
+    <div class="abg-vitals" id="abgVitals"></div>
+    <table class="abg-values" id="abgValues"></table>
+    <div class="abg-steps" id="abgSteps"></div>
+    <div class="abg-conclusion" id="abgConclusion" hidden><b>Putting it together:</b> <span id="abgConclusionText"></span></div>
+    <div class="abg-actions"><button class="btn" id="abgSim">Show this client in the simulator →</button><button class="btn btn-primary" id="abgNext">Next client →</button></div>
+  </div>
+  <div class="abg-side">
+    <div class="panel">
+      <p class="eyebrow">Your working</p>
+      <h3>Tic-tac-toe grid</h3>
+      <p class="small muted">Each value is placed as you confirm it. When pH, PaCO₂ and HCO₃⁻ line up in a column, that column names the problem.</p>
+      <div class="ttt">
+        <div class="ttt-h"></div><div class="ttt-h">Acid</div><div class="ttt-h">Normal</div><div class="ttt-h">Base</div>
+        <div class="ttt-r">pH</div><div id="ttt-ph-0"></div><div id="ttt-ph-1"></div><div id="ttt-ph-2"></div>
+        <div class="ttt-r">PaCO₂</div><div id="ttt-co2-0"></div><div id="ttt-co2-1"></div><div id="ttt-co2-2"></div>
+        <div class="ttt-r">HCO₃⁻</div><div id="ttt-hco3-0"></div><div id="ttt-hco3-1"></div><div id="ttt-hco3-2"></div>
+      </div>
+      <p class="small muted ttt-key">Acid side: pH &lt; 7.35, PaCO₂ &gt; 45, HCO₃⁻ &lt; 22. Base side: pH &gt; 7.45, PaCO₂ &lt; 35, HCO₃⁻ &gt; 26. PaCO₂ is the lung value; HCO₃⁻ is the kidney value.</p>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Normal adult ABG values</p>
+      <table class="ref-table">
+        <tr><td>pH</td><td class="num">7.35–7.45</td></tr><tr><td>PaCO₂</td><td class="num">35–45 mmHg</td></tr>
+        <tr><td>HCO₃⁻</td><td class="num">22–26 mmol/L</td></tr><tr><td>PaO₂</td><td class="num">80–100 mmHg</td></tr>
+        <tr><td>SaO₂</td><td class="num">95–100%</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================ 4 QUIZ -->
+<section id="tab-quiz" class="tab" role="tabpanel" hidden>
+  <div class="prose"><h2>Check your understanding</h2>
+  <p class="muted">Ten questions in NCLEX style on diffusion and partial pressures, gas transport, acid–base and the ABG, and the nurse's role. Each attempt draws a new set.</p></div>
+  <div class="quiz">
+    <div class="qbar"><div id="qBar"></div></div>
+    <div class="qcard" id="quizCard">
+      <div class="qmeta"><span id="qProg"></span><span class="chip" id="qTopic"></span></div>
+      <p class="qtext" id="qText"></p>
+      <p class="qhint" id="qHint"></p>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn" id="qCheck">Check answer</button><button class="btn" id="qNext" hidden>Next question →</button></div>
+    </div>
+    <div class="qcard" id="quizEnd" hidden>
+      <p class="qprog">Your score</p>
+      <p class="qscore" id="qScore"></p>
+      <p id="qMsg"></p>
+      <div class="tchips" id="qTopics"></div>
+      <h3>Review</h3>
+      <ol class="review" id="qReview"></ol>
+      <button class="btn" id="qRestart">↺ Take a new quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 5 ABBREVIATIONS -->
+<section id="tab-abbreviations" class="tab prose" role="tabpanel" hidden>
+  <h2>Abbreviations</h2>
+  <p class="lead">All abbreviations and unit symbols used in this lab. Each tab also lists the ones it uses at the bottom of the page.</p>
+  <div id="abbrAll" class="tblwrap"></div>
+</section>
+
+</main>
+  </div>
+</div>
+</div>
+<footer class="pl-footer">
+  <p>Lab design, ideas and content by the course instructor. Simulations programmed by Claude Code, with some assistance from ChatGPT Codex.</p>
+  <p>No learner data are stored, saved or sent. Blood gas values are simulated for teaching and are not real client data; for educational use only, not for clinical diagnosis.</p>
+</footer>
+
+<script src="js/model.js?v=1"></script>
+<script src="js/simulator.js?v=1"></script>
+<script src="js/abg.js?v=1"></script>
+<script src="js/quiz-bank.js?v=1"></script>
+<script src="js/quiz.js?v=1"></script>
+<script src="js/glossary.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

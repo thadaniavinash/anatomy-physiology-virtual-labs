@@ -33,6 +33,10 @@ A growing collection of free, browser-based anatomy and physiology learning acti
   - Lung volumes and capacities, obstructive vs restrictive patterns, COPD and asthma
   - Simulated clients with GLI Global 2022 predicted values, LLN and z-scores
   - Spirogram, volume–time curve and flow–volume loop; bronchodilator response
+- Chapter 22, Lab 2: **Gas Exchange & ABG Lab** (gas exchange basics, simulator, ABG interpretation, quiz, abbreviations)
+  - Diffusion and partial pressures, the respiratory membrane, V̇/Q̇ matching, gas transport and the oxyhaemoglobin curve
+  - Gas exchange simulator: client presets, ventilation / FiO₂ / membrane / shunt / altitude controls, a blood-flow loop, bedside monitor, live ABG and dissociation curve, with a predict-before-you-change step
+  - Step-by-step ABG interpreter with a tic-tac-toe grid and nursing priorities, linked to the simulator
 
 ## Project structure
 
