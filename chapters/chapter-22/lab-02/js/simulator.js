@@ -32,10 +32,10 @@ window.Sim = (function () {
   let stopIndex = 0;
   const STOPS = [
     ['pa', 0.5, '1 of 6 · Pulmonary artery. The right ventricle pumps low-oxygen (mixed venous) blood toward the lungs: PvO₂ about 40 and PvCO₂ about 46 mmHg.'],
-    [null, [260, 96], '2 of 6 · Pulmonary capillary. Oxygen diffuses from the alveolus into the blood and carbon dioxide diffuses out into the alveolus to be breathed out.'],
+    [null, [250, 186], '2 of 6 · Pulmonary capillary. Oxygen diffuses from the alveolus into the blood and carbon dioxide diffuses out into the alveolus to be breathed out.'],
     ['pv', 0.5, '3 of 6 · Pulmonary veins. Oxygen-rich blood returns to the left atrium.'],
-    ['ao', 0.55, '4 of 6 · Aorta. An arterial blood gas is drawn here (often from the radial artery). It shows the blood being delivered to the body.'],
-    [null, [260, 372], '5 of 6 · Systemic capillary. Oxygen moves into the tissues and carbon dioxide moves from the tissues into the blood.'],
+    ['ao', 0.5, '4 of 6 · Aorta. An arterial blood gas is drawn here (often from the radial artery). It shows the blood being delivered to the body.'],
+    [null, [250, 400], '5 of 6 · Systemic capillary. Oxygen moves into the tissues and carbon dioxide moves from the tissues into the blood.'],
     ['vc', 0.5, '6 of 6 · Venae cavae. Blood returns to the right atrium with less oxygen and more carbon dioxide.']
   ];
 
@@ -139,6 +139,9 @@ window.Sim = (function () {
     $('abgBody').innerHTML = rows.map(([a, b, c, d]) =>
       `<tr><td>${a}</td><td class="val">${b}</td><td class="rng">${c}</td><td class="flagcell">${d}</td></tr>`).join('');
     $('abgWhy').innerHTML = explain(m);
+    const exA = $('exA'), exB = $('exB');
+    if (exA) exA.textContent = `Alveolar PO₂ ${r0(m.pAO2)} vs blood arriving ${r0(m.pvo2)} mmHg`;
+    if (exB) exB.textContent = `Arterial PO₂ ${r0(m.pao2)} vs tissue ≈ 30 mmHg`;
     drawCurve(m);
   }
 

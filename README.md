@@ -57,7 +57,7 @@ The labs do not store, save, or submit learner data.
 
 ## Image disclosure
 
-The human-model and plane images in Chapter 1 and the hand image in the Chapter 18 blood typing simulation were generated with artificial intelligence and are labelled as such within each lab.
+The human-model and plane images in Chapter 1, the hand image in the Chapter 18 blood typing simulation, and the anatomical illustration (lungs, heart, alveoli and skeletal muscle) in the Chapter 22 Gas Exchange & ABG lab were generated with artificial intelligence and are labelled as such within each lab.
 
 ## Acknowledgement
 

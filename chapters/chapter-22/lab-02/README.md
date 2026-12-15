@@ -32,6 +32,7 @@ js/quiz-bank.js    question bank (window.GAS_QUIZ)
 js/quiz.js         quiz engine and the two generated questions (window.Quiz)
 js/glossary.js     abbreviations (window.GLOSSARY)
 js/app.js          tabs and the abbreviation lists
+assets/anatomy.png AI-generated anatomical plate (lungs, heart, alveoli, skeletal muscle)
 ```
 
 The app shell (tabs, keyboard navigation, abbreviation lists) follows the Spirometry
@@ -50,8 +51,8 @@ Simplified and calibrated for learning, **not** clinical equations:
   Henderson–Hasselbalch.
 
 The model omits renal compensation, primary metabolic disorders, changes in cardiac
-output and regional V̇/Q̇ differences. The artwork is schematic. For educational use
-only, not for clinical diagnosis.
+output and regional V̇/Q̇ differences. For educational use only, not for clinical
+diagnosis.
 
 ## Quiz rules
 
@@ -70,7 +71,8 @@ only, not for clinical diagnosis.
 ## Credits
 
 Adapted from an uploaded single-page "Gas Exchange & Circulation" simulation. Reworked
-into the platform layout with a schematic flow loop (replacing a 2.5 MB embedded
-painting), a bedside monitor and SpO₂, the oxyhaemoglobin curve, a predict step, and a
-new step-by-step ABG interpreter. Sources: OpenStax A&P 2e §22.4–22.5; Open RN ABG
-ranges; British Thoracic Society oxygen targets.
+into the platform layout, keeping the original's AI-generated anatomical illustration
+(`assets/anatomy.png`, used unmodified) for the blood-flow loop and the capillary
+close-ups, and adding a bedside monitor and SpO₂, the oxyhaemoglobin curve, a
+predict-before-you-change step, and a step-by-step ABG interpreter. Sources: OpenStax
+A&P 2e §22.4–22.5; Open RN ABG ranges; British Thoracic Society oxygen targets.
