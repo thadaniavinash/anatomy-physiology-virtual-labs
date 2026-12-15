@@ -199,66 +199,40 @@
 
   <!-- map -->
   <div class="panel sim-map">
-    <div class="sim-map-head"><h3>Where the gases go</h3><span class="small muted">PO₂ / PCO₂ in mmHg · <button class="btn btn-sm" id="simPlay" aria-pressed="true">Pause flow</button></span></div>
-    <svg id="loop" viewBox="0 0 500 600" role="img" aria-labelledby="loopDesc">
-      <desc id="loopDesc">A blood-flow loop over anatomical illustrations of the lungs, heart and a skeletal muscle. Blood leaves the right heart in the pulmonary artery, picks up oxygen and releases carbon dioxide in the lung capillaries, returns to the left heart and is pumped through the aorta to the tissue capillaries, then returns in the venae cavae. Current partial pressures are shown on the panel to the right.</desc>
+    <div class="sim-map-head"><h3>Blood flow</h3><span class="small muted">PO₂ / PCO₂ in mmHg · <button class="btn btn-sm" id="simPlay" aria-pressed="true">Pause flow</button></span></div>
+    <svg id="loop" viewBox="0 0 460 634" role="img" aria-label="Venous blood travels to the right heart and lungs, where it takes up oxygen and gives off carbon dioxide. It returns from the lungs to the left heart and travels through the aorta to the tissues.">
       <defs>
         <image id="plate" width="1254" height="1254" href="assets/anatomy.png"/>
-        <linearGradient id="gLung" x1="0" x2="1"><stop offset="0" stop-color="#2f5ea8"/><stop offset="1" stop-color="#b4233a"/></linearGradient>
-        <linearGradient id="gTissue" x1="1" x2="0"><stop offset="0" stop-color="#b4233a"/><stop offset="1" stop-color="#2f5ea8"/></linearGradient>
+        <linearGradient id="network"><stop stop-color="#3864ac"/><stop offset=".5" stop-color="#855484"/><stop offset="1" stop-color="#d44451"/></linearGradient>
       </defs>
-      <!-- vessels (organs drawn on top cover the ends) -->
-      <g fill="none" stroke-width="15" stroke-linecap="round">
-        <path id="pa" d="M220 220 C150 215 110 195 110 150 C110 108 168 148 216 146" stroke="#2f5ea8"/>
-        <path id="pv" d="M284 146 C332 148 390 108 390 150 C390 195 350 215 280 220" stroke="#b4233a"/>
-        <path id="ao" d="M282 335 C352 340 390 380 390 430 C390 470 338 450 302 440" stroke="#b4233a"/>
-        <path id="vc" d="M198 440 C160 450 110 470 110 430 C110 380 150 340 218 335" stroke="#2f5ea8"/>
+      <g id="pipes"></g>
+      <svg x="144" y="4" width="172" height="175" viewBox="0 0 623 624" overflow="hidden"><use href="#plate"/></svg>
+      <svg x="142" y="223" width="176" height="209" viewBox="680 0 519 623" overflow="hidden"><use href="#plate"/></svg>
+      <svg x="116" y="492" width="228" height="132" viewBox="624 724 630 440" preserveAspectRatio="none" overflow="hidden"><use href="#plate"/></svg>
+      <g stroke-linecap="round" fill="none">
+        <path d="M141 100L169 100M137 544H115M142 278L180 278" stroke="#3865ae" stroke-width="17"/>
+        <path d="M321 100H292M325 544H347M315 298L299 305" stroke="#d24453" stroke-width="17"/>
+        <path d="M229 302 Q237 260 135 247" stroke="white" stroke-width="21"/>
+        <path d="M229 302 Q237 260 135 247" stroke="#3865ae" stroke-width="16"/>
+        <path d="M242 252Q267 216 322 241" stroke="#d24453" stroke-width="17"/>
       </g>
-      <g id="dots"></g>
-      <!-- painted organs -->
-      <svg x="180" y="6" width="140" height="140" viewBox="0 0 623 624" overflow="hidden"><use href="#plate"/></svg>
-      <svg x="196" y="210" width="108" height="132" viewBox="680 0 519 623" overflow="hidden"><use href="#plate"/></svg>
-      <svg x="138" y="418" width="224" height="150" viewBox="624 724 630 440" preserveAspectRatio="none" overflow="hidden"><use href="#plate"/></svg>
-      <!-- pulmonary capillary band + labels -->
-      <text x="250" y="166" text-anchor="middle" font-size="12" fill="#334155">Alveolar air · P<tspan font-size="9" dy="3">A</tspan><tspan dy="-3">O₂ </tspan><tspan id="tPAO2" font-weight="700" fill="#0f766e"></tspan><tspan> · P</tspan><tspan font-size="9" dy="3">A</tspan><tspan dy="-3">CO₂ </tspan><tspan id="tPACO2" font-weight="700" fill="#9a5b06"></tspan></text>
-      <path d="M206 176 H294" stroke="url(#gLung)" stroke-width="9" stroke-linecap="round"/>
-      <g font-size="11" font-weight="700"><text x="214" y="195" fill="#0f766e">O₂ ↓</text><text x="270" y="195" fill="#9a5b06">CO₂ ↑</text></g>
-      <text x="250" y="206" text-anchor="middle" font-size="10" fill="#64748b">pulmonary capillary</text>
-      <!-- heart R / L -->
-      <text x="190" y="280" text-anchor="end" font-size="12" font-weight="700" fill="#2f5ea8">R</text>
-      <text x="310" y="280" text-anchor="start" font-size="12" font-weight="700" fill="#b4233a">L</text>
-      <!-- systemic capillary band + labels -->
-      <text x="250" y="384" text-anchor="middle" font-size="10" fill="#64748b">systemic capillary</text>
-      <path d="M206 392 H294" stroke="url(#gTissue)" stroke-width="9" stroke-linecap="round"/>
-      <g font-size="11" font-weight="700"><text x="214" y="410" fill="#0f766e">O₂ ↓</text><text x="270" y="410" fill="#9a5b06">CO₂ ↑</text></g>
-      <text x="250" y="588" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">Body tissues (skeletal muscle)</text>
-      <!-- value badges -->
-      <g font-size="12">
-        <g transform="translate(4 206)"><rect width="104" height="48" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="18" fill="#2f5ea8" font-weight="700">Pulm. artery</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bPA"></text></g>
-        <g transform="translate(392 206)"><rect width="104" height="48" rx="8" fill="#fff" stroke="#b4233a"/><text x="8" y="18" fill="#b4233a" font-weight="700">Pulm. veins</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bPV"></text></g>
-        <g transform="translate(392 420)"><rect width="104" height="48" rx="8" fill="#fff" stroke="#b4233a" stroke-width="2.5"/><text x="8" y="18" fill="#b4233a" font-weight="700">Aorta · ABG</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bAO"></text></g>
-        <g transform="translate(4 420)"><rect width="104" height="48" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="18" fill="#2f5ea8" font-weight="700">Venae cavae</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bVC"></text></g>
+      <g id="motion"></g>
+      <g font-size="15" text-anchor="middle" font-weight="600" fill="#19394f">
+        <text x="230" y="198">Pulmonary circuit</text>
+        <text x="230" y="464">Systemic circuit</text>
+        <g fill="#315da6"><text x="71" y="44">Pulmonary</text><text x="71" y="62">artery</text>
+        <text x="95" y="184">Mixed VBG</text><text x="95" y="207" id="mv" font-size="17"/>
+        <text x="95" y="456">Venae cavae</text><text x="95" y="477" id="sv"/></g>
+        <g fill="#b82e45"><text x="389" y="44">Pulmonary</text><text x="389" y="62">veins</text>
+        <text x="365" y="185" id="pv" font-size="17"/>
+        <text x="376" y="445">Aorta · ABG</text><text x="366" y="468" font-size="17" id="sa"/></g>
+        <text x="230" y="490" font-size="14">Tissue capillaries</text>
+        <g fill="white" font-size="13" stroke="#41263a" stroke-width="3" paint-order="stroke"><text x="186" y="323">RA</text><text x="207" y="375">RV</text><text x="271" y="316">LA</text><text x="271" y="373">LV</text></g>
       </g>
-      <g id="hot" opacity="0"><circle r="14" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
     </svg>
-    <div class="legend"><span><i class="swatch venous"></i>Low-oxygen (venous) blood</span><span><i class="swatch arterial"></i>Oxygen-rich (arterial) blood</span></div>
-    <div class="tour"><button class="btn btn-sm" id="tourBack" aria-label="Previous stop">←</button><p id="tourText" aria-live="polite"></p><button class="btn btn-sm" id="tourNext" aria-label="Next stop">→</button></div>
-    <!-- painted capillary close-ups -->
-    <div class="exch-row">
-      <div class="exch">
-        <svg class="exch-img" viewBox="0 633 605 618" role="img" aria-label="Alveolar sac wrapped in a capillary network, one alveolus cut open"><use href="#plate"/></svg>
-        <div class="exch-body"><b>Pulmonary capillary</b>
-          <div class="exch-gas o2">O₂ → into blood</div><div class="exch-gas co2">CO₂ → into alveolus</div>
-          <p class="small muted" id="exA"></p></div>
-      </div>
-      <div class="exch">
-        <svg class="exch-img" viewBox="625 710 629 465" role="img" aria-label="Skeletal muscle fibres wrapped in a capillary network"><use href="#plate"/></svg>
-        <div class="exch-body"><b>Systemic capillary</b>
-          <div class="exch-gas o2">O₂ → into tissue</div><div class="exch-gas co2">CO₂ → into blood</div>
-          <p class="small muted" id="exB"></p></div>
-      </div>
-    </div>
-    <p class="small muted sim-note">A and V in the heart mean atrium and ventricle sides; R and L are the patient's right and left. <span class="ai-note">Anatomical illustrations generated by AI.</span></p>
+    <div class="legend"><span><i class="swatch venous"></i>Venous side</span><span><i class="swatch arterial"></i>Arterial side</span></div>
+    <div class="strip"><div class="strip-row"><button class="btn btn-sm" id="back" aria-label="Previous stop">←</button><b id="stop"></b><button class="btn btn-sm" id="next" aria-label="Next stop">→</button></div><div id="guide" aria-live="polite"></div></div>
+    <p class="small muted sim-note"><span class="ai-note">Anatomical illustrations generated by AI.</span> A and V in the heart mean atrium and ventricle; R and L are the patient's right and left.</p>
   </div>
 
   <!-- readouts -->
@@ -292,6 +266,7 @@
     </div>
   </div>
 </div>
+<div class="sim-exchange" id="exchange" aria-label="Capillary gas exchange animations"></div>
 <details class="sim-assume"><summary>Model assumptions &amp; sources</summary>
 <p>Each change recalculates a steady state. Alveolar ventilation = (tidal volume − 150 mL dead space) × respiratory rate. PaCO₂ is set by alveolar ventilation (clamped to a teaching range of 25–90 mmHg). The alveolar PO₂ comes from the alveolar gas equation; a thickened membrane and a shunt lower the end-capillary and arterial PO₂; the SaO₂ follows the Severinghaus dissociation equation. HCO₃⁻ uses the acute rule (+1 per 10 mmHg rise in PaCO₂, −2 per 10 fall) and the pH comes from the Henderson–Hasselbalch equation. These are calibrated teaching relationships, not clinical equations: the model omits renal compensation, metabolic disorders, cardiac output changes and regional differences, and the artwork is schematic. For learning only, not for clinical use.</p>
 </details>

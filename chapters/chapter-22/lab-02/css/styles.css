@@ -106,20 +106,29 @@ select { width: 100%; min-height: 40px; border: 1px solid var(--border); border-
 .legend { display: flex; justify-content: center; gap: 18px; font-size: .82rem; color: var(--ink-2); margin-top: 6px; flex-wrap: wrap; }
 .swatch { display: inline-block; width: 22px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
 .swatch.venous { background: var(--venous); } .swatch.arterial { background: var(--arterial); }
-.tour { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-muted); border: 1px solid var(--line); font-size: .86rem; }
-.tour p { flex: 1; margin: 0; }
+/* guided-tour strip under the loop */
+.strip { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-muted); border: 1px solid var(--line); font-size: .86rem; }
+.strip-row { display: flex; align-items: center; gap: 10px; }
+.strip-row b { flex: 1; text-align: center; color: var(--brand-deep); font-family: var(--font-title); }
+.strip #guide { margin-top: 6px; color: var(--ink-2); }
 .sim-note { margin-top: 8px; }
 .ai-note { font-style: italic; }
-.exch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.exch { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-muted); min-width: 0; }
-.exch-img { width: 74px; height: 74px; flex: none; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
-.exch-body { min-width: 0; }
-.exch-body b { font-size: .86rem; }
-.exch-gas { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin: 3px 4px 0 0; }
-.exch-gas.o2 { background: #d1faf4; color: #0f766e; }
-.exch-gas.co2 { background: #fcefd9; color: #9a5b06; }
-.exch-body p { margin-top: 5px; }
-@media (max-width: 480px) { .exch-row { grid-template-columns: 1fr; } }
+
+/* the two capillary diffusion animations (original artwork, reused) */
+.sim-exchange { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.exchange { display: flex; flex-direction: column; }
+.exch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.exch-head h3 { display: flex; align-items: center; gap: 8px; }
+.exch-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: #fff; font: 700 .78rem var(--font-title); }
+.micro { width: 100%; height: auto; display: block; border-radius: 10px; overflow: hidden; }
+.transfer { margin-top: 8px; display: grid; gap: 6px; }
+.transfer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .78rem; color: var(--ink-3); }
+.transfer-head strong { color: var(--ink-2); }
+.transfer > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: .84rem; }
+.transfer > div span { color: var(--ink-2); font-size: .8rem; }
+.transfer > div.o { background: #d1faf4; } .transfer > div.o b { color: #0f766e; }
+.transfer > div.c { background: #fcefd9; } .transfer > div.c b { color: #9a5b06; }
+@media (max-width: 760px) { .sim-exchange { grid-template-columns: 1fr; } }
 
 .sim-right { display: flex; flex-direction: column; gap: 12px; }
 .monitor { background: #0b1726; color: #e2e8f0; border-radius: var(--radius-lg); padding: 12px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
