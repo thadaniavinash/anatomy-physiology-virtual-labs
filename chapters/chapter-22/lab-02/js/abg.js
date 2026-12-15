@@ -149,23 +149,30 @@ window.ABG = (function () {
 
     const steps_ = built.list.concat([Object.assign({ label: 'Nursing', nursing: true }, c.nursing)]);
     $('abgSteps').innerHTML = steps_.map((st, i) =>
-      `<div class="qstep${i ? ' locked' : ''}" data-i="${i}">
+      `<div class="qstep" data-i="${i}"${i ? ' hidden' : ''}>
         <h4><span>${st.label}</span>${st.q}</h4>
         <div class="opts">${st.options.map((o, j) => `<button type="button" data-j="${j}">${o.t}</button>`).join('')}</div>
         <p class="stepfb" aria-live="polite"></p>
       </div>`).join('');
 
+    const prog = n => {
+      $('abgProg').innerHTML = steps_.map((st, i) => `<span class="${i < n ? 'done' : i === n ? 'now' : ''}" title="${st.label}"></span>`).join('')
+        + `<b>${n < steps_.length ? (steps_[n].nursing ? 'Last step: the nursing priority' : `Step ${n + 1} of ${steps_.length}`) : 'All steps done'}</b>`;
+    };
+    prog(0);
     $('abgSteps').querySelectorAll('.qstep').forEach((div, i) => {
       const st = steps_[i];
       div.querySelectorAll('.opts button').forEach((btn, j) => btn.addEventListener('click', () => {
-        if (div.classList.contains('locked')) return;
+        if (div.classList.contains('done')) return;
         const opt = st.options[j];
         btn.classList.add(opt.ok ? 'right' : 'wrong');
         div.querySelector('.stepfb').textContent = opt.ok ? st.right : st.wrong;
         if (opt.ok) {
           div.querySelectorAll('.opts button').forEach(b => b.disabled = true);
+          div.classList.add('done');
+          prog(i + 1);
           const next = $('abgSteps').querySelector(`.qstep[data-i="${i + 1}"]`);
-          if (next) next.classList.remove('locked');
+          if (next) { next.hidden = false; next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
           if (st.cell) { const [r, col, txt] = st.cell; const cell = $(`ttt-${r}-${col}`); cell.textContent = txt; cell.classList.add('pin'); }
           if (st.nursing) { $('abgConclusion').hidden = false; $('abgConclusionText').textContent = conclusion(built.cls); }
         }

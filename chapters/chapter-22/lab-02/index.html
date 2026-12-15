@@ -125,7 +125,7 @@
   <li>Below about 60 mmHg the curve is <b>steep</b>: a small further drop in PaO₂ causes a large drop in SpO₂, and the client can deteriorate quickly.</li>
   <li>Pulse oximetry says nothing about CO₂. In opioid-induced hypoventilation, the PaCO₂ can climb dangerously while the SpO₂ still looks acceptable, especially on oxygen.</li>
 </ul>
-<p class="small muted">You can see this curve move with the client in the <a href="#simulator" data-tab-link="simulator">gas exchange simulator</a>.</p>
+<p class="small muted">You can see this curve move with the client in the <a href="#simulator" data-tab-link="simulator" data-sim-view="curve">gas exchange simulator</a>.</p>
 
 <h3 id="nurse">The nurse's role</h3>
 <ul>
@@ -141,7 +141,7 @@
 <!-- ================================================================ 2 SIMULATOR -->
 <section id="tab-simulator" class="tab" role="tabpanel" hidden>
 <div class="sim">
-  <!-- controls -->
+  <!-- controls: one step at a time -->
   <div class="panel sim-controls">
     <div class="sim-step"><span class="sim-s">1</span>Choose a client</div>
     <select id="simPreset" aria-label="Clinical scenario">
@@ -156,14 +156,12 @@
     <div class="client"><span class="client-av" aria-hidden="true">JS</span><div><b id="clientName"></b><p id="clientText" class="small"></p></div></div>
 
     <div class="sim-group">
-      <h4><span class="sim-s sm">2</span> Breathing (ventilation)</h4>
+      <div class="sim-step"><span class="sim-s">2</span>Change something</div>
       <div class="ctl"><label for="rr">Respiratory rate</label><output id="rrOut"></output>
         <input id="rr" type="range" min="4" max="40" step="1"><span class="hint">Normal adult 12–20 breaths/min</span></div>
       <div class="ctl"><label for="vt">Tidal volume</label><output id="vtOut"></output>
         <input id="vt" type="range" min="250" max="800" step="25"><span class="hint">About 150 mL of each breath stays in dead space</span></div>
-    </div>
-    <div class="sim-group">
-      <h4>Oxygen therapy</h4>
+      <div class="ctl ctl-sel"><label for="fio2">Oxygen</label>
       <select id="fio2" aria-label="Oxygen delivery">
         <option value="21">Room air · FiO₂ 21%</option>
         <option value="24">Nasal cannula 1 L/min · ≈ 24%</option>
@@ -172,34 +170,47 @@
         <option value="50">Simple face mask · ≈ 50%</option>
         <option value="80">Non-rebreather mask · ≈ 80%</option>
       </select>
-    </div>
-    <div class="sim-group">
-      <h4>Lungs and environment</h4>
-      <div class="ctl"><label for="membrane">Respiratory membrane</label><output id="membraneOut"></output>
-        <input id="membrane" type="range" min="0" max="2" step="1"><span class="hint">Normal · thickened · severely thickened (fluid, fibrosis)</span></div>
-      <div class="ctl"><label for="shunt">Alveoli not ventilated</label><output id="shuntOut"></output>
-        <input id="shunt" type="range" min="0" max="40" step="5"><span class="hint">Blood passes alveoli filled with fluid or pus (shunt)</span></div>
-      <div class="ctl"><label for="altitude">Altitude</label><output id="altitudeOut"></output>
-        <input id="altitude" type="range" min="0" max="2" step="1"><span class="hint">Sea level · 1500 m · 3500 m</span></div>
+      </div>
+      <details class="more" id="more"><summary>More lung conditions</summary>
+        <div class="ctl"><label for="membrane">Respiratory membrane</label><output id="membraneOut"></output>
+          <input id="membrane" type="range" min="0" max="2" step="1"><span class="hint">Thickened by fluid or scarring</span></div>
+        <div class="ctl"><label for="shunt">Alveoli not ventilated</label><output id="shuntOut"></output>
+          <input id="shunt" type="range" min="0" max="40" step="5"><span class="hint">Alveoli filled with fluid or pus (shunt)</span></div>
+        <div class="ctl"><label for="altitude">Altitude</label><output id="altitudeOut"></output>
+          <input id="altitude" type="range" min="0" max="2" step="1"><span class="hint">Sea level · 1500 m · 3500 m</span></div>
+      </details>
     </div>
 
-    <div class="predict">
-      <b>Predict before you change</b>
-      <p class="small">Pick a direction for each value, then press Apply to the client to check.</p>
-      <div class="predict-row">PaCO₂ <span class="seg" data-k="co2" role="group" aria-label="Predict PaCO2">
+    <div class="predict" id="predict" hidden>
+      <div class="sim-step"><span class="sim-s">3</span>Predict, then apply</div>
+      <div id="predictAsk">
+      <p class="small">Which way will each value move?</p>
+      <div class="predict-row">PaCO₂ <span class="seg" data-k="co2" role="group" aria-label="Predict PaCO₂">
         <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
-      <div class="predict-row">PaO₂ <span class="seg" data-k="o2" role="group" aria-label="Predict PaO2">
+      <div class="predict-row">PaO₂ <span class="seg" data-k="o2" role="group" aria-label="Predict PaO₂">
         <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
       <div class="predict-row">pH <span class="seg" data-k="ph" role="group" aria-label="Predict pH">
         <button type="button" data-v="↑" aria-pressed="false" aria-label="rise">↑</button><button type="button" data-v="↔" aria-pressed="false" aria-label="no change">↔</button><button type="button" data-v="↓" aria-pressed="false" aria-label="fall">↓</button></span></div>
-      <div class="predict-actions"><button class="btn btn-primary" id="simApply">Apply to the client</button><button class="btn" id="simReset">Reset</button></div>
+      <div class="predict-actions"><button class="btn btn-primary" id="simApply">Apply to the client</button></div>
+      </div>
       <p class="predict-result" id="predictResult" aria-live="polite"></p>
     </div>
+    <button class="btn btn-sm sim-reset" id="simReset">↺ Reset to the healthy client</button>
   </div>
 
-  <!-- map -->
-  <div class="panel sim-map">
-    <div class="sim-map-head"><h3>Blood flow</h3><span class="small muted">PO₂ / PCO₂ in mmHg · <button class="btn btn-sm" id="simPlay" aria-pressed="true">Pause flow</button></span></div>
+  <!-- viewer: one picture at a time -->
+  <div class="panel sim-view">
+    <div class="view-bar">
+      <div class="view-tabs" role="tablist" aria-label="What to look at">
+        <button role="tab" id="vt-flow" data-view="flow" aria-controls="view-flow" aria-selected="true">Blood flow</button>
+        <button role="tab" id="vt-lungs" data-view="lungs" aria-controls="view-lungs" aria-selected="false" tabindex="-1">Lungs</button>
+        <button role="tab" id="vt-tissues" data-view="tissues" aria-controls="view-tissues" aria-selected="false" tabindex="-1">Tissues</button>
+        <button role="tab" id="vt-curve" data-view="curve" aria-controls="view-curve" aria-selected="false" tabindex="-1">O₂ curve</button>
+      </div>
+    </div>
+    <div class="view-sub"><p class="view-cap" id="viewCap" aria-live="polite"></p><button class="btn btn-sm play" id="simPlay" aria-label="Pause the animation">❚❚</button></div>
+
+    <div class="view" id="view-flow" role="tabpanel" aria-labelledby="vt-flow">
     <svg id="loop" viewBox="0 0 460 634" role="img" aria-label="Venous blood travels to the right heart and lungs, where it takes up oxygen and gives off carbon dioxide. It returns from the lungs to the left heart and travels through the aorta to the tissues.">
       <defs>
         <image id="plate" width="1254" height="1254" href="assets/anatomy.png"/>
@@ -230,27 +241,14 @@
         <g fill="white" font-size="13" stroke="#41263a" stroke-width="3" paint-order="stroke"><text x="186" y="323">RA</text><text x="207" y="375">RV</text><text x="271" y="316">LA</text><text x="271" y="373">LV</text></g>
       </g>
     </svg>
-    <div class="legend"><span><i class="swatch venous"></i>Venous side</span><span><i class="swatch arterial"></i>Arterial side</span></div>
-    <div class="strip"><div class="strip-row"><button class="btn btn-sm" id="back" aria-label="Previous stop">←</button><b id="stop"></b><button class="btn btn-sm" id="next" aria-label="Next stop">→</button></div><div id="guide" aria-live="polite"></div></div>
-    <p class="small muted sim-note"><span class="ai-note">Anatomical illustrations generated by AI.</span> A and V in the heart mean atrium and ventricle; R and L are the patient's right and left.</p>
-  </div>
-
-  <!-- readouts -->
-  <div class="sim-right">
-    <div class="monitor" aria-label="Bedside monitor">
-      <div class="m-spo2"><div class="m-l">SpO₂</div><div class="m-v" id="mSpO2"></div></div>
-      <div class="m-rr"><div class="m-l">Resp rate</div><div class="m-v" id="mRR"></div></div>
-      <div class="m-fio2"><div class="m-l">FiO₂</div><div class="m-v" id="mFiO2"></div></div>
+      <div class="legend"><span><i class="swatch venous"></i>Venous side</span><span><i class="swatch arterial"></i>Arterial side</span></div>
+      <div class="strip"><div class="strip-row"><button class="btn btn-sm" id="back" aria-label="Previous stop">←</button><b id="stop"></b><button class="btn btn-sm" id="next" aria-label="Next stop">→</button></div><div id="guide" aria-live="polite"></div><button class="btn btn-sm zoom" id="zoom" hidden>Zoom in →</button></div>
     </div>
-    <div class="panel abg-card">
-      <p class="eyebrow art">Systemic artery</p>
-      <h3>Arterial blood gas</h3>
-      <table class="abg-table"><thead><tr><th>Value</th><th class="num">Result</th><th class="num">Normal</th><th class="num">Flag</th></tr></thead><tbody id="abgBody"></tbody></table>
-      <p class="abg-why" id="abgWhy"></p>
+    <div class="view" id="view-lungs" role="tabpanel" aria-labelledby="vt-lungs" hidden>
     </div>
-    <div class="panel">
-      <p class="eyebrow">Why a normal SpO₂ can mislead</p>
-      <h3>Oxyhaemoglobin dissociation curve</h3>
+    <div class="view" id="view-tissues" role="tabpanel" aria-labelledby="vt-tissues" hidden>
+    </div>
+    <div class="view" id="view-curve" role="tabpanel" aria-labelledby="vt-curve" hidden>
       <svg viewBox="0 0 330 205" role="img" aria-labelledby="curveDesc">
         <desc id="curveDesc">An S-shaped curve of haemoglobin saturation against the partial pressure of oxygen. A marker shows the client's current PaO2 and saturation.</desc>
         <rect x="36" y="12" width="56.8" height="158" fill="#fee2e2" opacity=".55"/>
@@ -264,9 +262,24 @@
       </svg>
       <p class="small muted">Above a PaO₂ of about 60 mmHg the curve is flat, so the SpO₂ stays high while the PaO₂ falls. Below 60 mmHg a small drop in PaO₂ causes a large drop in SpO₂.</p>
     </div>
+    <p class="small muted sim-note"><span class="ai-note">Anatomical illustrations generated by AI.</span></p>
+  </div>
+
+  <!-- results -->
+  <div class="sim-right">
+    <div class="monitor" aria-label="Bedside monitor">
+      <div class="m-spo2"><div class="m-l">SpO₂</div><div class="m-v" id="mSpO2"></div></div>
+      <div class="m-rr"><div class="m-l">Resp rate</div><div class="m-v" id="mRR"></div></div>
+      <div class="m-fio2"><div class="m-l">FiO₂</div><div class="m-v" id="mFiO2"></div></div>
+    </div>
+    <div class="panel abg-card">
+      <p class="eyebrow art">Systemic artery</p>
+      <h3>Arterial blood gas</h3>
+      <table class="abg-table"><thead><tr><th>Value</th><th class="num">Result</th><th class="num">Normal</th><th class="num">Flag</th></tr></thead><tbody id="abgBody"></tbody></table>
+      <p class="abg-why" id="abgWhy"></p>
+    </div>
   </div>
 </div>
-<div class="sim-exchange" id="exchange" aria-label="Capillary gas exchange animations"></div>
 <details class="sim-assume"><summary>Model assumptions &amp; sources</summary>
 <p>Each change recalculates a steady state. Alveolar ventilation = (tidal volume − 150 mL dead space) × respiratory rate. PaCO₂ is set by alveolar ventilation (clamped to a teaching range of 25–90 mmHg). The alveolar PO₂ comes from the alveolar gas equation; a thickened membrane and a shunt lower the end-capillary and arterial PO₂; the SaO₂ follows the Severinghaus dissociation equation. HCO₃⁻ uses the acute rule (+1 per 10 mmHg rise in PaCO₂, −2 per 10 fall) and the pH comes from the Henderson–Hasselbalch equation. These are calibrated teaching relationships, not clinical equations: the model omits renal compensation, metabolic disorders, cardiac output changes and regional differences, and the artwork is schematic. For learning only, not for clinical use.</p>
 </details>
@@ -275,7 +288,7 @@
 <!-- ================================================================ 3 ABG -->
 <section id="tab-abg" class="tab" role="tabpanel" hidden>
 <div class="prose abg-intro"><h2>Reading an arterial blood gas</h2>
-<p class="muted">Work through each client in four steps — pH, then the lung value (PaCO₂), then the kidney value (HCO₃⁻), then oxygenation — and finish with the nursing priority. Each step unlocks the next. The grid fills in as you read each value.</p></div>
+<p class="muted">Read each client's gas one value at a time. The next step appears when you get the current one right.</p></div>
 <div class="abgx">
   <div class="panel abg-case">
     <div class="abg-casehead">
@@ -284,6 +297,7 @@
     </div>
     <div class="abg-vitals" id="abgVitals"></div>
     <table class="abg-values" id="abgValues"></table>
+    <div class="abg-prog" id="abgProg" aria-live="polite"></div>
     <div class="abg-steps" id="abgSteps"></div>
     <div class="abg-conclusion" id="abgConclusion" hidden><b>Putting it together:</b> <span id="abgConclusionText"></span></div>
     <div class="abg-actions"><button class="btn" id="abgSim">Show this client in the simulator →</button><button class="btn btn-primary" id="abgNext">Next client →</button></div>
@@ -292,17 +306,16 @@
     <div class="panel">
       <p class="eyebrow">Your working</p>
       <h3>Tic-tac-toe grid</h3>
-      <p class="small muted">Each value is placed as you confirm it. When pH, PaCO₂ and HCO₃⁻ line up in a column, that column names the problem.</p>
+      <p class="small muted">Each value drops into place as you read it. When pH, PaCO₂ and HCO₃⁻ line up in a column, that column names the problem.</p>
       <div class="ttt">
         <div class="ttt-h"></div><div class="ttt-h">Acid</div><div class="ttt-h">Normal</div><div class="ttt-h">Base</div>
         <div class="ttt-r">pH</div><div id="ttt-ph-0"></div><div id="ttt-ph-1"></div><div id="ttt-ph-2"></div>
         <div class="ttt-r">PaCO₂</div><div id="ttt-co2-0"></div><div id="ttt-co2-1"></div><div id="ttt-co2-2"></div>
         <div class="ttt-r">HCO₃⁻</div><div id="ttt-hco3-0"></div><div id="ttt-hco3-1"></div><div id="ttt-hco3-2"></div>
       </div>
-      <p class="small muted ttt-key">Acid side: pH &lt; 7.35, PaCO₂ &gt; 45, HCO₃⁻ &lt; 22. Base side: pH &gt; 7.45, PaCO₂ &lt; 35, HCO₃⁻ &gt; 26. PaCO₂ is the lung value; HCO₃⁻ is the kidney value.</p>
     </div>
     <div class="panel">
-      <p class="eyebrow">Normal adult ABG values</p>
+      <p class="eyebrow">Normal adult values</p>
       <table class="ref-table">
         <tr><td>pH</td><td class="num">7.35–7.45</td></tr><tr><td>PaCO₂</td><td class="num">35–45 mmHg</td></tr>
         <tr><td>HCO₃⁻</td><td class="num">22–26 mmol/L</td></tr><tr><td>PaO₂</td><td class="num">80–100 mmHg</td></tr>

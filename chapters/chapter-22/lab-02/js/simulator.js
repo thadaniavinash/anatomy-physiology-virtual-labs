@@ -75,6 +75,21 @@ window.Sim = (function () {
     for (const id of ['pin', 'core']) { $(id).setAttribute('cx', pt.x); $(id).setAttribute('cy', pt.y); }
     $('stop').textContent = (stage + 1) + '/8 · ' + stages[stage][0];
     $('guide').textContent = stages[stage][1];
+    $('zoom').hidden = !(stage === 1 || stage === 5);
+  }
+
+  /* ---------- viewer tabs: one picture at a time ---------- */
+  const VIEWS = ['flow', 'lungs', 'tissues', 'curve'];
+  const CAPS = {"flow": "Follow the blood around the body. Values are PO₂ / PCO₂ in mmHg.", "lungs": "In the lung, O₂ moves from the alveolus into the blood and CO₂ moves out, each down its own pressure gradient.", "tissues": "In the tissues the gradients reverse: O₂ leaves the blood for the cells and CO₂ enters the blood.", "curve": "Why a normal SpO₂ can mislead: the marker shows this client's PaO₂ and saturation."};
+  function setView(name, focus) {
+    if (!VIEWS.includes(name)) return;
+    $('viewCap').textContent = CAPS[name];
+    VIEWS.forEach(v => {
+      const on = v === name, b = $('vt-' + v);
+      $('view-' + v).hidden = !on;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
   }
 
   /* ---------- capillary diffusion cards (original animation) ---------- */
@@ -82,7 +97,7 @@ window.Sim = (function () {
   function buildExchange() {
     for (let k = 0; k < 2; k++) {
       const title = k ? 'Tissue fluid · systemic capillary' : 'Alveolar air · pulmonary capillary';
-      $('exchange').insertAdjacentHTML('beforeend', `<article class="exchange panel">
+      $(k ? 'view-tissues' : 'view-lungs').insertAdjacentHTML('beforeend', `<article class="exchange">
         <div class="exch-head"><h3><span class="exch-num">0${k + 1}</span>${title}</h3><small class="muted">mmHg</small></div>
         <svg class="micro" viewBox="0 0 360 145" role="img" aria-label="${k ? 'Tissue cells' : 'Alveolar space'} and magnified capillary exchange">
           <defs><linearGradient id="bed${k}"><stop stop-color="#e3ebfc"/><stop offset="1" stop-color="#ffe0dd"/></linearGradient>
@@ -134,8 +149,9 @@ window.Sim = (function () {
   }
   function playback() {
     cancelAnimationFrame(raf);
-    $('simPlay').textContent = running ? 'Pause flow' : 'Play flow';
-    $('simPlay').setAttribute('aria-pressed', running);
+    $('simPlay').textContent = running ? '❚❚' : '▶';
+    $('simPlay').setAttribute('aria-label', running ? 'Pause the animation' : 'Play the animation');
+    $('simPlay').title = running ? 'Pause' : 'Play';
     if (running) { last = performance.now(); raf = requestAnimationFrame(animate); }
   }
   function draw() {
@@ -183,6 +199,7 @@ window.Sim = (function () {
     $('membrane').value = s.membrane; $('membraneOut').textContent = M.MEMBRANE_NAME[s.membrane];
     $('shunt').value = s.shunt; $('shuntOut').textContent = s.shunt + '%';
     $('altitude').value = s.altitude; $('altitudeOut').textContent = M.ALT[s.altitude][1];
+    if (s.membrane || s.shunt || s.altitude) $('more').open = true;
 
     // local pressures feeding the two capillary cards
     const l = m.pAO2, c = m.paco2, v = m.pvo2, w = m.pvco2, a = m.pao2, t = TISSUE_O2, d = TISSUE_CO2;
@@ -239,7 +256,8 @@ window.Sim = (function () {
     $('membraneOut').textContent = M.MEMBRANE_NAME[$('membrane').value];
     $('shuntOut').textContent = $('shunt').value + '%';
     $('altitudeOut').textContent = M.ALT[$('altitude').value][1];
-    $('predictResult').textContent = 'A change is waiting. Make your predictions, then press Apply to the client.';
+    $('predict').hidden = false; $('predictAsk').hidden = false;
+    $('predictResult').textContent = '';
   }
   function dir(a, b, tol) { return b - a > tol ? '↑' : a - b > tol ? '↓' : '↔'; }
   function apply() {
@@ -256,6 +274,7 @@ window.Sim = (function () {
         return `${names[k]} ${actual[k]}`;
       });
       $('predictResult').innerHTML = (guessed ? `<b>${right} of ${guessed} correct.</b> ` : '') + 'Actual change: ' + parts.join(' · ');
+      $('predictAsk').hidden = true;
       document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     }
     pending = false; committed = null;
@@ -265,7 +284,7 @@ window.Sim = (function () {
     committed = Object.assign({}, s); pending = true;
     s = { rr: p.rr, vt: p.vt, fio2: p.fio2, membrane: p.membrane, shunt: p.shunt, altitude: p.altitude };
     $('clientName').textContent = p.name; $('clientText').textContent = p.text;
-    apply(); $('predictResult').textContent = '';
+    apply(); $('predictResult').textContent = ''; $('predict').hidden = true;
   }
 
   /* ---------- wiring ---------- */
@@ -286,28 +305,38 @@ window.Sim = (function () {
       $('clientName').textContent = PRESETS.rest.name; $('clientText').textContent = PRESETS.rest.text;
       pending = false; committed = null;
       document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', 'false'));
-      $('predictResult').textContent = ''; render();
+      $('predictResult').textContent = ''; $('predict').hidden = true; $('more').open = false; render();
     });
 
     running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('simPlay').addEventListener('click', () => { running = !running; playback(); });
     $('next').addEventListener('click', () => { stage = (stage + 1) % 8; guide(); });
     $('back').addEventListener('click', () => { stage = (stage + 7) % 8; guide(); });
+    $('zoom').addEventListener('click', () => setView(stage === 1 ? 'lungs' : 'tissues', true));
+    const vbtns = VIEWS.map(v => $('vt-' + v));
+    vbtns.forEach((b, i) => {
+      b.addEventListener('click', () => setView(b.dataset.view));
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        setView(VIEWS[(i + (e.key === 'ArrowRight' ? 1 : 3)) % 4], true);
+      });
+    });
 
     $('clientName').textContent = PRESETS.rest.name; $('clientText').textContent = PRESETS.rest.text;
-    render(); guide(); playback();
+    render(); guide(); playback(); setView('flow');
     document.addEventListener('sim:load', e => loadExternal(e.detail));
   }
   function loadExternal(x) {
     s = Object.assign({ rr: 12, vt: 500, fio2: 21, membrane: 0, shunt: 0, altitude: 0 }, x);
     $('simPreset').value = 'custom';
     $('clientName').textContent = x.name || 'Case'; $('clientText').textContent = x.text || 'Loaded from the case.';
-    pending = false; committed = null; render();
+    pending = false; committed = null; $('predict').hidden = true; render();
   }
   function show() { if (!built) init(); }
   function text() {
     return 'ABG PaO₂ PaCO₂ PvO₂ PvCO₂ SpO₂ SaO₂ FiO₂ HCO₃⁻ mmHg RR VT V̇/Q̇ VBG '
       + Object.values(PRESETS).map(p => p.text).join(' ');
   }
-  return { init, show, text, load: loadExternal };
+  return { init, show, text, load: loadExternal, view: name => { if (!built) init(); setView(name); } };
 })();
