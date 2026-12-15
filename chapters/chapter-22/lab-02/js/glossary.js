@@ -1,0 +1,38 @@
+/* Abbreviations used in the gas exchange & ABG lab. app.js shows the ones a
+   tab uses at the bottom of that tab, and every one used anywhere in the lab
+   on the Abbreviations tab. `re` finds it in the text. */
+window.GLOSSARY = [
+  { abbr: 'ABG', def: 'arterial blood gas', re: /\bABG\b/ },
+  { abbr: 'ATS', def: 'American Thoracic Society', re: /\bATS\b/ },
+  { abbr: 'breaths/min', sort: 'breaths', def: 'breaths per minute (respiratory rate)', re: /breaths\/min/ },
+  { abbr: 'CO₂', sort: 'CO2', def: 'carbon dioxide', re: /CO₂/ },
+  { abbr: 'COPD', def: 'chronic obstructive pulmonary disease', re: /\bCOPD\b/ },
+  { abbr: 'e.g.', sort: 'eg', def: 'for example (Latin exempli gratia)', re: /\be\.g\./ },
+  { abbr: 'FiO₂', sort: 'FiO2', def: 'fraction of inspired oxygen (the proportion of the breathed air that is oxygen)', re: /FiO₂/ },
+  { abbr: 'Hb', def: 'haemoglobin', re: /\bHb\b|haemoglobin|hemoglobin/ },
+  { abbr: 'HCO₃⁻', sort: 'HCO3', def: 'bicarbonate ion (the metabolic value in an ABG)', re: /HCO₃⁻/ },
+  { abbr: 'HR', def: 'heart rate', re: /\bHR\b/ },
+  { abbr: 'h', def: 'hour(s)', re: /\b\d+\s?h\b/ },
+  { abbr: 'i.e.', sort: 'ie', def: 'that is (Latin id est)', re: /\bi\.e\./ },
+  { abbr: 'L/min', def: 'litres per minute', re: /L\/min/ },
+  { abbr: 'mL', def: 'millilitre(s)', re: /\bmL\b/ },
+  { abbr: 'mmHg', def: 'millimetres of mercury (the unit of partial pressure)', re: /mmHg/ },
+  { abbr: 'mmol/L', def: 'millimoles per litre (the unit for bicarbonate)', re: /mmol\/L/ },
+  { abbr: 'O₂', sort: 'O2', def: 'oxygen', re: /O₂/ },
+  { abbr: 'PaCO₂', sort: 'PaCO2', def: 'partial pressure of carbon dioxide in arterial blood', re: /PaCO₂/ },
+  { abbr: 'PaO₂', sort: 'PaO2', def: 'partial pressure of oxygen in arterial blood', re: /PaO₂/ },
+  { abbr: 'PACO₂', sort: 'PACO2b', def: 'partial pressure of carbon dioxide in alveolar air (capital A)', re: /P​ACO₂|PACO₂|P<tspan[^>]*>A/ },
+  { abbr: 'PAO₂', sort: 'PAO2b', def: 'partial pressure of oxygen in alveolar air (capital A)', re: /PAO₂/ },
+  { abbr: 'PCA', def: 'patient-controlled analgesia (a pump the client uses to self-dose pain medicine)', re: /\bPCA\b/ },
+  { abbr: 'PCO₂', sort: 'PCO2', def: 'partial pressure of carbon dioxide', re: /\bPCO₂/ },
+  { abbr: 'PEF', def: 'peak expiratory flow', re: /\bPEF\b/ },
+  { abbr: 'PO₂', sort: 'PO2', def: 'partial pressure of oxygen', re: /\bPO₂/ },
+  { abbr: 'PvO₂', sort: 'PvO2', def: 'partial pressure of oxygen in mixed venous blood', re: /PvO₂/ },
+  { abbr: 'PvCO₂', sort: 'PvCO2', def: 'partial pressure of carbon dioxide in mixed venous blood', re: /PvCO₂/ },
+  { abbr: 'RR', def: 'respiratory rate', re: /\bRR\b/ },
+  { abbr: 'SaO₂', sort: 'SaO2', def: 'arterial oxygen saturation measured from a blood sample', re: /SaO₂/ },
+  { abbr: 'SpO₂', sort: 'SpO2', def: 'oxygen saturation measured by pulse oximetry', re: /SpO₂/ },
+  { abbr: 'VBG', def: 'venous blood gas', re: /\bVBG\b/ },
+  { abbr: 'V̇/Q̇', sort: 'VQ', def: 'ventilation–perfusion ratio (air reaching the alveoli compared with blood flowing past them)', re: /V̇\/Q̇|ventilation–perfusion|ventilation-perfusion/ },
+  { abbr: 'VT', sort: 'VT', def: 'tidal volume (the air moved in one quiet breath)', re: /\bVT\b|tidal volume/ }
+];

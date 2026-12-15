@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype · Gas Exchange &amp; ABG Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from assets/css/platform.css so this prototype stands alone */
+:root{--brand:#025287;--brand-hover:#013f69;--brand-deep:#002f5c;--surface-page:#eef2f5;--surface:#fff;--surface-muted:#f8fafc;--surface-sunken:#f1f5f9;--surface-selected:#f0f7fc;--text:#1e293b;--text-secondary:#334155;--text-muted:#475569;--text-subtle:#64748b;--border:#cbd5e1;--border-subtle:#e2e8f0;--success-bg:#dcfce7;--success-text:#166534;--warning-bg:#fef3c7;--warning-text:#92400e;--danger-bg:#fee2e2;--danger-text:#991b1b;--info-bg:#e0f2fe;--info-text:#0369a1;--venous:#2f5ea8;--arterial:#b4233a;--o2:#0f766e;--co2:#9a5b06;--font-title:'Outfit','Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,'Segoe UI',sans-serif;--radius-md:8px;--radius-lg:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-page);color:var(--text);font:14px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #4ba3e3;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+.proto-banner{background:#1e293b;color:#e2e8f0;font-size:13px;padding:8px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.proto-banner b{color:#fde68a}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:8px 20px;background:var(--surface);border-bottom:1px solid var(--border-subtle)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:34px;height:34px;border-radius:9px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font:700 15px var(--font-title)}
+.brand-name{font:700 18px/1.2 var(--font-title);color:var(--brand-deep)}.brand-sub{font-size:12px;color:var(--text-subtle)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--text-secondary);font:600 14px/1.2 var(--font-body);cursor:pointer}
+.btn:hover{border-color:#94a3b8;color:var(--text)}.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn--primary:hover{background:var(--brand-hover);color:#fff}
+.btn--sm{min-height:34px;padding:0 11px;font-size:13px}
+.lab{max-width:1400px;margin:0 auto;padding:22px 28px 40px}
+.labhead{display:flex;gap:18px;align-items:center;margin-bottom:18px}.labnum{font:300 52px/1 var(--font-title);color:var(--brand)}
+.crumb{font-size:13px;color:var(--text-subtle)}.lab-title{font:800 30px/1.15 var(--font-title);color:var(--brand-deep);letter-spacing:-.02em}.lab-sub{margin-top:4px;color:var(--text-secondary);max-width:820px;font-size:15px}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+.rail{position:sticky;top:12px;background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:12px;display:flex;flex-direction:column;gap:2px}
+.rail-label{margin:0 4px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
+.rail button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:var(--radius-md);background:none;text-align:left;font:600 14px/1.25 var(--font-body);color:var(--text-muted);cursor:pointer}
+.rail button:hover{background:var(--surface-sunken);color:var(--text)}
+.rail button[aria-selected=true]{background:var(--surface-selected);color:var(--brand);box-shadow:inset 3px 0 0 var(--brand)}
+.rail .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface-sunken);font:600 12px var(--font-title)}
+.rail button[aria-selected=true] .n{background:var(--brand);color:#fff}
+.rail .tag{margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--warning-bg);color:var(--warning-text)}
+.rail-foot{margin-top:10px;padding:10px 4px 0;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-subtle)}
+.card{background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:0 1px 2px #0000000d;padding:16px;min-width:0}
+.card h3{font:600 17px/1.3 var(--font-title);color:var(--text)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
+.muted{color:var(--text-muted)}.small{font-size:13px}
+.note{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ede9fe;color:#5b21b6;margin-left:6px;vertical-align:2px}
+[hidden]{display:none!important}
+
+/* ---------- Simulator ---------- */
+.sim{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:16px;align-items:start}
+.step{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--text-secondary);margin-bottom:10px}
+.step .s{width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:600 12px var(--font-title);flex:none}
+select{width:100%;min-height:40px;border:1px solid var(--border);border-radius:var(--radius-md);padding:0 10px;font:500 14px var(--font-body);background:var(--surface);color:var(--text)}
+.client{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:var(--radius-md);background:var(--surface-muted);border:1px solid var(--border-subtle);margin-top:10px;font-size:13px;color:var(--text-secondary)}
+.client .av{width:36px;height:36px;border-radius:50%;background:#dbeafe;color:var(--brand-deep);display:grid;place-items:center;font-weight:700;flex:none}
+.group{margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.group h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-subtle);margin-bottom:6px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:8px 0}
+.ctl label{font-weight:600;font-size:13px;color:var(--text-secondary)}.ctl output{font-weight:700;font-size:14px;color:var(--brand-deep)}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--brand);margin:2px 0;min-height:28px}
+.ctl .hint{grid-column:1/-1;font-size:12px;color:var(--text-subtle)}
+.predict{margin-top:14px;padding:12px;border-radius:var(--radius-md);background:var(--info-bg);color:var(--info-text);font-size:13px}
+.predict b{display:block;color:#075985;margin-bottom:6px}
+.predict .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0;color:var(--text-secondary)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;min-width:34px;min-height:30px;font:700 14px var(--font-body);color:var(--text-muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.predict .actions{display:flex;gap:6px;margin-top:8px}
+.predict .result{margin-top:8px;color:var(--text-secondary)}
+
+.map svg{width:100%;height:auto;display:block}
+.map .legend{display:flex;justify-content:center;gap:16px;font-size:13px;color:var(--text-muted);margin-top:6px;flex-wrap:wrap}
+.swatch{display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.tour{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-muted);border:1px solid var(--border-subtle);font-size:13px}
+.tour p{flex:1}
+
+.monitor{background:#0b1726;color:#e2e8f0;border-radius:var(--radius-lg);padding:12px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.monitor .v{font:600 30px/1 var(--font-title)}.monitor .l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.monitor .spo2 .v{color:#67e8f9}.monitor .rr .v{color:#fde68a}.monitor .fio2 .v{color:#e2e8f0}
+.monitor .alarm{color:#fca5a5!important}
+.abg table{width:100%;border-collapse:collapse;margin-top:8px}
+.abg th,.abg td{padding:7px 4px;border-bottom:1px solid var(--border-subtle);text-align:left;font-size:13px}
+.abg th{font-size:12px;color:var(--text-subtle);font-weight:600}
+.abg td.val{font:700 17px var(--font-title);text-align:right}
+.abg td.rng{text-align:right;color:var(--text-subtle)}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.flag.ok{background:var(--success-bg);color:var(--success-text)}.flag.hi{background:var(--danger-bg);color:var(--danger-text)}.flag.lo{background:#dbeafe;color:#1e40af}
+.why{margin-top:10px;font-size:13px;color:var(--text-secondary);background:var(--surface-muted);border-left:3px solid var(--brand);padding:8px 10px;border-radius:0 6px 6px 0}
+.curve svg{width:100%;height:auto;display:block}
+.right{display:flex;flex-direction:column;gap:12px}
+
+/* ---------- ABG interpreter ---------- */
+.abgx{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.casehead{display:flex;gap:12px;align-items:flex-start}
+.vitals{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:4px 10px;border-radius:6px;background:var(--surface-sunken);font-size:13px;color:var(--text-secondary)}
+.steps{counter-reset:st;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.qstep{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px;background:var(--surface)}
+.qstep.locked{opacity:.5}
+.qstep h4{font-size:14px;margin-bottom:8px;color:var(--text)}
+.qstep h4 span{color:var(--brand);margin-right:6px;font-family:var(--font-title)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:#fff;font:600 13px var(--font-body);color:var(--text-secondary);cursor:pointer}
+.opts button.right{background:var(--success-bg);border-color:#86efac;color:var(--success-text)}
+.opts button.wrong{background:var(--danger-bg);border-color:#fca5a5;color:var(--danger-text)}
+.fb{margin-top:8px;font-size:13px;color:var(--text-secondary)}
+.ttt{display:grid;grid-template-columns:90px repeat(3,1fr);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;font-size:13px;text-align:center}
+.ttt div{padding:8px 4px;border-bottom:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle);min-height:38px;display:flex;align-items:center;justify-content:center;gap:4px}
+.ttt .h{background:var(--surface-sunken);font-weight:700;color:var(--text-muted)}
+.ttt .rowh{justify-content:flex-start;font-weight:700;background:var(--surface-muted)}
+.ttt .pin{background:#fef9c3;font-weight:700}
+.legendbox{font-size:12px;color:var(--text-subtle);margin-top:8px}
+
+/* ---------- Overview / quiz / basics ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ul.tight{margin:8px 0 0;padding-left:18px}ul.tight li{margin:3px 0}
+.ladder svg{width:100%;height:auto}
+.qcard .stem{font-size:15px;margin:8px 0 12px;color:var(--text)}
+.qopt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);margin:6px 0;cursor:pointer;background:#fff}
+.qopt:hover{background:var(--surface-muted)}
+.progress{height:6px;border-radius:3px;background:var(--surface-sunken);overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;width:30%;background:var(--brand)}
+
+@media(max-width:1250px){.sim{grid-template-columns:280px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.right .monitor{grid-column:1/-1}}
+@media(max-width:900px){.body{grid-template-columns:1fr}.rail{position:static;flex-direction:row;overflow-x:auto}.rail-label,.rail-foot{display:none}.rail button{width:auto;flex:none;white-space:nowrap}.abgx,.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:700px){.lab{padding:14px}.labnum{display:none}.lab-title{font-size:24px}.sim{display:flex;flex-direction:column}.sim>.map{order:-1}.right{display:flex}.monitor .v{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto-banner"><b>PROTOTYPE</b><span>Proposed redesign of the uploaded Gas Exchange lab for the A&amp;P Virtual Labs suite. Values come from a simplified teaching model; some content is placeholder.</span></div>
+<header class="topbar">
+  <div class="brand"><span class="logo">A</span><div><div class="brand-name">A&amp;P Virtual Labs</div><div class="brand-sub">Anatomy &amp; physiology simulations</div></div></div>
+  <button class="btn btn--sm">All labs</button>
+</header>
+
+<div class="lab">
+  <div class="labhead">
+    <span class="labnum" aria-hidden="true">22</span>
+    <div>
+      <p class="crumb">Virtual labs › Chapter 22 · The respiratory system</p>
+      <h1 class="lab-title">Gas Exchange &amp; Arterial Blood Gas Lab</h1>
+      <p class="lab-sub">Follow oxygen and carbon dioxide from the alveolus to the tissues, see how breathing, oxygen therapy and lung disease change SpO₂ and the ABG, and practise reading an ABG step by step.</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <nav class="rail" role="tablist" aria-label="Lab sections">
+      <p class="rail-label" aria-hidden="true">In this lab</p>
+      <button role="tab" data-tab="basics" aria-selected="false"><span class="n">1</span>Gas exchange basics</button>
+      <button role="tab" data-tab="sim" aria-selected="true"><span class="n">2</span>Gas exchange simulator</button>
+      <button role="tab" data-tab="abg" aria-selected="false"><span class="n">3</span>Reading an ABG</button>
+      <button role="tab" data-tab="quiz" aria-selected="false"><span class="n">4</span>Quiz</button>
+      <button role="tab" data-tab="abbr" aria-selected="false"><span class="n">5</span>Abbreviations</button>
+      <div class="rail-foot">Learning outcomes, model notes and sources sit at the end of each tab.</div>
+    </nav>
+
+    <main>
+<!-- =============================================================== 1 BASICS -->
+<section id="tab-basics" role="tabpanel" hidden>
+  <div class="grid2">
+    <div class="card">
+      <p class="eyebrow">Learning outcomes <span class="note">New</span></p>
+      <h3 style="margin-top:4px">By the end of this lab you can…</h3>
+      <ul class="tight">
+        <li>Explain why O₂ and CO₂ move by diffusion down a partial pressure gradient at the lungs and at the tissues.</li>
+        <li>Trace PO₂ and PCO₂ from inspired air to alveoli, arterial blood, tissues and mixed venous blood.</li>
+        <li>Relate alveolar ventilation to PaCO₂ and pH, and explain why hypoventilation also lowers PaO₂.</li>
+        <li>Use the oxyhemoglobin dissociation curve to link PaO₂ to SpO₂ and SaO₂.</li>
+        <li>Interpret an ABG in 4 steps and name the nursing assessments that go with it.</li>
+      </ul>
+    </div>
+    <div class="card ladder">
+      <p class="eyebrow">Figure prototype</p>
+      <h3 style="margin-top:4px">The oxygen cascade (resting adult, sea level)</h3>
+      <svg viewBox="0 0 420 190" role="img" aria-label="Bar chart. PO2 falls from 159 mmHg in dry air to 150 in humidified airway air, 100 to 104 in alveoli, about 95 to 100 in arterial blood, about 40 in mixed venous blood and about 20 to 40 in the tissues.">
+        <g font-size="11" fill="#334155" text-anchor="middle">
+          <line x1="30" y1="160" x2="410" y2="160" stroke="#94a3b8"/>
+          <g fill="#0f766e">
+            <rect x="45" y="40" width="44" height="120" rx="4"/><rect x="105" y="47" width="44" height="113" rx="4"/>
+            <rect x="165" y="82" width="44" height="78" rx="4"/><rect x="225" y="85" width="44" height="75" rx="4"/>
+          </g>
+          <g fill="#2f5ea8"><rect x="285" y="130" width="44" height="30" rx="4"/><rect x="345" y="137" width="44" height="23" rx="4"/></g>
+          <g font-weight="700"><text x="67" y="34">159</text><text x="127" y="41">150</text><text x="187" y="76">104</text><text x="247" y="79">100</text><text x="307" y="124">40</text><text x="367" y="131">≈ 30</text></g>
+          <text x="67" y="176">Air</text><text x="127" y="176">Airway</text><text x="187" y="176">Alveoli</text><text x="247" y="176">Artery</text><text x="307" y="176">Vein</text><text x="367" y="176">Tissue</text>
+        </g>
+      </svg>
+      <p class="small muted">The theory tab would also cover the respiratory membrane, Dalton's and Henry's laws, O₂ and CO₂ transport (haemoglobin, bicarbonate, carbamino) and the nurse's role, in the same style as the Spirometry basics tab.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== 2 SIMULATOR -->
+<section id="tab-sim" role="tabpanel">
+  <div class="sim">
+    <!-- Controls -->
+    <div class="card">
+      <div class="step"><span class="s">1</span>Choose a client</div>
+      <select id="preset" aria-label="Client">
+        <option value="rest">Healthy adult at rest</option>
+        <option value="opioid">Opioid toxicity · slow, shallow breathing</option>
+        <option value="anxiety">Anxiety · rapid breathing</option>
+        <option value="pneumonia">Pneumonia · consolidated alveoli</option>
+        <option value="edema">Pulmonary edema · thick membrane</option>
+        <option value="altitude">Healthy hiker at 3000 m</option>
+        <option value="custom" disabled>Your own settings</option>
+      </select>
+      <div class="client" id="clientCard"><span class="av" aria-hidden="true">JS</span><div id="clientText"></div></div>
+
+      <div class="group">
+        <h4><span style="color:var(--brand)">2</span>&nbsp; Breathing (ventilation)</h4>
+        <div class="ctl"><label for="rr">Respiratory rate</label><output id="rrv"></output><input id="rr" type="range" min="4" max="40" step="1"><span class="hint">Normal adult 12–20 breaths/min</span></div>
+        <div class="ctl"><label for="vt">Tidal volume</label><output id="vtv"></output><input id="vt" type="range" min="250" max="800" step="25"><span class="hint">About 150 mL of each breath stays in dead space</span></div>
+      </div>
+      <div class="group">
+        <h4>Oxygen therapy</h4>
+        <select id="fio2" aria-label="Oxygen delivery">
+          <option value="21">Room air · FiO₂ 21%</option>
+          <option value="24">Nasal cannula 1 L/min · ≈ 24%</option>
+          <option value="28">Nasal cannula 2 L/min · ≈ 28%</option>
+          <option value="36">Nasal cannula 4 L/min · ≈ 36%</option>
+          <option value="50">Simple face mask 6–10 L/min · ≈ 40–60%</option>
+          <option value="80">Non-rebreather 10–15 L/min · ≈ 60–90%</option>
+        </select>
+      </div>
+      <div class="group">
+        <h4>Lung and environment</h4>
+        <div class="ctl"><label for="mem">Respiratory membrane</label><output id="memv"></output><input id="mem" type="range" min="0" max="2" step="1"><span class="hint">Normal · thickened · severely thickened (fluid, fibrosis)</span></div>
+        <div class="ctl"><label for="shunt">Alveoli not ventilated</label><output id="shv"></output><input id="shunt" type="range" min="0" max="40" step="5"><span class="hint">Blood passes alveoli filled with fluid or pus (shunt)</span></div>
+        <div class="ctl"><label for="alt">Altitude</label><output id="altv"></output><input id="alt" type="range" min="0" max="2" step="1"><span class="hint">Sea level · 1000 m · 3000 m</span></div>
+      </div>
+
+      <div class="predict" id="predict">
+        <b>Predict before you change <span class="note">New</span></b>
+        Pick a direction for each value, then press Apply to the client to compare.
+        <div class="row">PaCO₂<span class="seg" data-k="co2"><button aria-pressed="false">↑</button><button aria-pressed="false">↔</button><button aria-pressed="false">↓</button></span></div>
+        <div class="row">PaO₂<span class="seg" data-k="o2"><button aria-pressed="false">↑</button><button aria-pressed="false">↔</button><button aria-pressed="false">↓</button></span></div>
+        <div class="row">pH<span class="seg" data-k="ph"><button aria-pressed="false">↑</button><button aria-pressed="false">↔</button><button aria-pressed="false">↓</button></span></div>
+        <div class="actions"><button class="btn btn--sm btn--primary" id="apply">Apply to the client</button><button class="btn btn--sm" id="reset">Reset</button></div>
+        <div class="result" id="predictResult" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="card map">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+        <h3>Where the gases go</h3>
+        <span class="small muted">PO₂ / PCO₂ in mmHg · <button class="btn btn--sm" id="play" aria-pressed="true">Pause flow</button></span>
+      </div>
+      <svg id="loop" viewBox="0 0 520 470" role="img" aria-labelledby="loopDesc">
+        <desc id="loopDesc">Blood leaves the right heart in the pulmonary artery, picks up oxygen and gives off carbon dioxide in the lung capillaries, returns to the left heart and is pumped through the aorta to the tissue capillaries, then returns in the venae cavae. Current values are given in the panel to the right.</desc>
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f5ea8"/><stop offset="1" stop-color="#b4233a"/></linearGradient>
+          <linearGradient id="g2" x1="1" x2="0"><stop offset="0" stop-color="#b4233a"/><stop offset="1" stop-color="#2f5ea8"/></linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+        </defs>
+        <!-- lungs box -->
+        <rect x="150" y="14" width="220" height="104" rx="18" fill="#eef8fb" stroke="#b6dce8"/>
+        <text x="260" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#0c4a6e">Lungs · alveolar air</text>
+        <text x="260" y="58" text-anchor="middle" font-size="13" fill="#334155">P<tspan font-size="10" dy="3">A</tspan><tspan dy="-3">O₂</tspan> <tspan id="tPAO2" font-weight="700" fill="#0f766e"></tspan>  ·  P<tspan font-size="10" dy="3">A</tspan><tspan dy="-3">CO₂</tspan> <tspan id="tPACO2" font-weight="700" fill="#9a5b06"></tspan></text>
+        <path d="M175 96 H345" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"/>
+        <text x="260" y="88" text-anchor="middle" font-size="11" fill="#475569">pulmonary capillary</text>
+        <g id="lungArrows" font-size="12" font-weight="700"><text x="210" y="80" fill="#0f766e">O₂ ↓</text><text x="290" y="80" fill="#9a5b06">CO₂ ↑</text></g>
+        <!-- heart -->
+        <rect x="200" y="190" width="120" height="86" rx="16" fill="#fff" stroke="#cbd5e1"/>
+        <line x1="260" y1="196" x2="260" y2="270" stroke="#cbd5e1"/>
+        <text x="230" y="230" text-anchor="middle" font-weight="700" fill="#2f5ea8" font-size="13">Right</text><text x="230" y="247" text-anchor="middle" fill="#2f5ea8" font-size="12">heart</text>
+        <text x="290" y="230" text-anchor="middle" font-weight="700" fill="#b4233a" font-size="13">Left</text><text x="290" y="247" text-anchor="middle" fill="#b4233a" font-size="12">heart</text>
+        <!-- tissues -->
+        <rect x="150" y="350" width="220" height="104" rx="18" fill="#fdf0ec" stroke="#f1c2b5"/>
+        <text x="260" y="438" text-anchor="middle" font-weight="700" font-size="14" fill="#7c2d12">Body tissues</text>
+        <path d="M345 372 H175" stroke="url(#g2)" stroke-width="12" stroke-linecap="round"/>
+        <text x="260" y="396" text-anchor="middle" font-size="11" fill="#475569">systemic capillary</text>
+        <g font-size="12" font-weight="700"><text x="210" y="414" fill="#0f766e">O₂ ↓</text><text x="290" y="414" fill="#9a5b06">CO₂ ↑</text></g>
+        <!-- vessels -->
+        <g fill="none" stroke-width="16" stroke-linecap="round">
+          <path id="pa" d="M225 200 C150 190 120 150 120 120 C120 100 150 96 175 96" stroke="#2f5ea8"/>
+          <path id="pv" d="M345 96 C370 96 400 100 400 120 C400 160 370 190 295 200" stroke="#b4233a"/>
+          <path id="ao" d="M295 268 C370 285 400 320 400 345 C400 368 370 372 345 372" stroke="#b4233a"/>
+          <path id="vc" d="M175 372 C150 372 120 368 120 345 C120 320 150 285 225 268" stroke="#2f5ea8"/>
+        </g>
+        <g id="dots"></g>
+        <!-- value badges -->
+        <g font-size="12">
+          <g transform="translate(6 132)"><rect width="104" height="50" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="17" fill="#2f5ea8" font-weight="700">Pulm. artery</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bPA"></text></g>
+          <g transform="translate(410 132)"><rect width="104" height="50" rx="8" fill="#fff" stroke="#b4233a"/><text x="8" y="17" fill="#b4233a" font-weight="700">Pulm. veins</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bPV"></text></g>
+          <g transform="translate(410 282)"><rect width="104" height="50" rx="8" fill="#fff" stroke="#b4233a" stroke-width="2.5"/><text x="8" y="17" fill="#b4233a" font-weight="700">Aorta · ABG</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bAO"></text></g>
+          <g transform="translate(6 282)"><rect width="104" height="50" rx="8" fill="#fff" stroke="#2f5ea8"/><text x="8" y="17" fill="#2f5ea8" font-weight="700">Venae cavae</text><text x="8" y="38" font-size="14" font-weight="700" fill="#1e293b" id="bVC"></text></g>
+        </g>
+        <g id="hot" opacity="0"><circle r="14" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+      </svg>
+      <div class="legend"><span><i class="swatch" style="background:#2f5ea8"></i>Low-O₂ (venous) blood</span><span><i class="swatch" style="background:#b4233a"></i>Oxygen-rich (arterial) blood</span></div>
+      <div class="tour"><button class="btn btn--sm" id="tb" aria-label="Previous stop">←</button><p id="tourText" aria-live="polite"></p><button class="btn btn--sm" id="tf" aria-label="Next stop">→</button></div>
+      <p class="small muted" style="margin-top:8px">The schematic replaces the 2.5 MB painted artwork so values stay readable at every screen size; the painted organs could return as small insets with an "Image generated by AI" label.</p>
+    </div>
+
+    <!-- Readouts -->
+    <div class="right">
+      <div class="monitor" aria-label="Bedside monitor">
+        <div class="spo2"><div class="l">SpO₂</div><div class="v" id="mSpO2"></div></div>
+        <div class="rr"><div class="l">Resp rate</div><div class="v" id="mRR"></div></div>
+        <div class="fio2"><div class="l">FiO₂</div><div class="v" id="mFi"></div></div>
+      </div>
+      <div class="card abg">
+        <p class="eyebrow" style="color:var(--arterial)">Systemic artery</p>
+        <h3>Arterial blood gas</h3>
+        <table><thead><tr><th>Value</th><th style="text-align:right">Result</th><th style="text-align:right">Normal</th><th style="text-align:right">Flag</th></tr></thead><tbody id="abgBody"></tbody></table>
+        <div class="why" id="why"></div>
+      </div>
+      <div class="card curve">
+        <p class="eyebrow">Why SpO₂ hides early trouble <span class="note">New</span></p>
+        <h3>Oxyhemoglobin dissociation curve</h3>
+        <svg viewBox="0 0 330 200" role="img" aria-labelledby="curveDesc"><desc id="curveDesc">S-shaped curve of haemoglobin saturation against PO2. The marker shows the client's PaO2 and SaO2.</desc>
+          <g font-size="10" fill="#64748b">
+            <line x1="36" y1="170" x2="320" y2="170" stroke="#94a3b8"/><line x1="36" y1="12" x2="36" y2="170" stroke="#94a3b8"/>
+            <rect x="36" y="12" width="56.8" height="158" fill="#fee2e2" opacity=".55"/>
+            <text x="64" y="26" text-anchor="middle" fill="#991b1b" font-weight="600">steep part</text>
+            <g text-anchor="middle"><text x="36" y="184">0</text><text x="92.8" y="184">40</text><text x="149.6" y="184">80</text><text x="206.4" y="184">120</text><text x="263.2" y="184">160</text><text x="178" y="197" fill="#334155">PO₂ (mmHg)</text></g>
+            <g text-anchor="end"><text x="31" y="173">0</text><text x="31" y="94">50</text><text x="31" y="16">100%</text></g>
+            <line x1="36" y1="91" x2="320" y2="91" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          </g>
+          <path id="odc" fill="none" stroke="#b4233a" stroke-width="2.5"/>
+          <g id="odcPt"><line id="odcV" stroke="#1e293b" stroke-dasharray="3 3"/><line id="odcH" stroke="#1e293b" stroke-dasharray="3 3"/><circle id="odcC" r="6" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/><text id="odcT" font-size="11" font-weight="700" fill="#1e293b"></text></g>
+        </svg>
+        <p class="small muted">Above a PaO₂ of about 60 mmHg the curve is flat, so SpO₂ stays above 90% while PaO₂ falls a lot. Below 60 mmHg a small drop in PaO₂ causes a large drop in SpO₂.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== 3 ABG -->
+<section id="tab-abg" role="tabpanel" hidden>
+  <div class="abgx">
+    <div class="card">
+      <div class="casehead">
+        <span class="client" style="margin:0;padding:0;border:0;background:none"><span class="av" aria-hidden="true">MR</span></span>
+        <div>
+          <p class="eyebrow">Client case 2 of 8</p>
+          <h3>Day 1 after abdominal surgery, drowsy on a hydromorphone PCA</h3>
+          <p class="small muted" style="margin-top:4px">The nurse finds the client hard to rouse. Breathing is slow and shallow.</p>
+        </div>
+      </div>
+      <div class="vitals"><span class="chip">RR 8</span><span class="chip">SpO₂ 89% on room air</span><span class="chip">HR 64</span><span class="chip">BP 108/66</span><span class="chip">Sedation scale 3</span></div>
+      <div class="abg" style="margin-top:12px"><table><thead><tr><th>pH</th><th>PaCO₂</th><th>HCO₃⁻</th><th>PaO₂</th><th>SaO₂</th></tr></thead><tbody><tr><td class="val" style="text-align:left">7.26</td><td class="val" style="text-align:left">60</td><td class="val" style="text-align:left">26</td><td class="val" style="text-align:left">58</td><td class="val" style="text-align:left">89%</td></tr></tbody></table></div>
+
+      <div class="steps" id="steps">
+        <div class="qstep" data-step="0"><h4><span>Step 1</span>Look at the pH. Is there acidosis or alkalosis?</h4>
+          <div class="opts"><button data-a="1">Acidosis (below 7.35)</button><button>Normal (7.35–7.45)</button><button>Alkalosis (above 7.45)</button></div><p class="fb" aria-live="polite"></p></div>
+        <div class="qstep locked" data-step="1"><h4><span>Step 2</span>Look at the PaCO₂. Does it match the pH problem?</h4>
+          <div class="opts"><button data-a="1">Yes. High CO₂ is acid, so the cause is respiratory.</button><button>No. Low CO₂ would cause alkalosis.</button></div><p class="fb" aria-live="polite"></p></div>
+        <div class="qstep locked" data-step="2"><h4><span>Step 3</span>Look at the HCO₃⁻. Is the kidney compensating?</h4>
+          <div class="opts"><button data-a="1">Uncompensated. HCO₃⁻ is still within 22–26.</button><button>Partly compensated</button><button>Fully compensated</button></div><p class="fb" aria-live="polite"></p></div>
+        <div class="qstep locked" data-step="3"><h4><span>Step 4</span>Look at oxygenation. What does PaO₂ 58 mean?</h4>
+          <div class="opts"><button data-a="1">Hypoxemia. Low ventilation lowers alveolar O₂ too.</button><button>Normal for a client after surgery</button></div><p class="fb" aria-live="polite"></p></div>
+        <div class="qstep locked" data-step="4"><h4><span>Nursing</span>What is the nurse's first action?</h4>
+          <div class="opts"><button>Give O₂ and recheck in an hour</button><button data-a="1">Stop the PCA, stimulate the client, support breathing and call for help (naloxone per order)</button><button>Encourage the incentive spirometer</button></div><p class="fb" aria-live="polite"></p></div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Each case can be opened in the simulator ("Show me in the simulator") so students see the same client's numbers move when breathing or oxygen changes.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <p class="eyebrow">Your working <span class="note">New</span></p>
+        <h3>Tic-tac-toe grid</h3>
+        <p class="small muted" style="margin:4px 0 8px">Each value is placed as it is checked. Matching the pH column names the problem.</p>
+        <div class="ttt" id="ttt">
+          <div class="h"></div><div class="h">Acid</div><div class="h">Normal</div><div class="h">Base</div>
+          <div class="rowh">pH</div><div id="t-ph-0"></div><div id="t-ph-1"></div><div id="t-ph-2"></div>
+          <div class="rowh">PaCO₂</div><div id="t-co2-0"></div><div id="t-co2-1"></div><div id="t-co2-2"></div>
+          <div class="rowh">HCO₃⁻</div><div id="t-hco3-0"></div><div id="t-hco3-1"></div><div id="t-hco3-2"></div>
+        </div>
+        <p class="legendbox">Acid side: pH &lt; 7.35, PaCO₂ &gt; 45, HCO₃⁻ &lt; 22. Base side: pH &gt; 7.45, PaCO₂ &lt; 35, HCO₃⁻ &gt; 26.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Normal adult ABG values</p>
+        <table class="abg" style="width:100%;border-collapse:collapse;margin-top:6px;font-size:13px">
+          <tr><td>pH</td><td style="text-align:right">7.35–7.45</td></tr><tr><td>PaCO₂</td><td style="text-align:right">35–45 mmHg</td></tr><tr><td>HCO₃⁻</td><td style="text-align:right">22–26 mmol/L</td></tr><tr><td>PaO₂</td><td style="text-align:right">80–100 mmHg</td></tr><tr><td>SaO₂</td><td style="text-align:right">95–100%</td></tr>
+        </table>
+        <p class="small muted" style="margin-top:6px">Each value links to LabRef for the full entry and nursing considerations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== 4 QUIZ -->
+<section id="tab-quiz" role="tabpanel" hidden>
+  <div class="card qcard" style="max-width:760px">
+    <div style="display:flex;justify-content:space-between"><p class="eyebrow">Question 3 of 10</p><p class="small muted">Score 2 / 2</p></div>
+    <div class="progress"><i></i></div>
+    <p class="stem">A client with anxiety is breathing 32 times a minute and reports tingling around the mouth. Which ABG result does the nurse expect? <b>Select one.</b></p>
+    <label class="qopt"><input type="radio" name="q">pH 7.30, PaCO₂ 52, HCO₃⁻ 25</label>
+    <label class="qopt"><input type="radio" name="q">pH 7.52, PaCO₂ 28, HCO₃⁻ 22</label>
+    <label class="qopt"><input type="radio" name="q">pH 7.30, PaCO₂ 38, HCO₃⁻ 17</label>
+    <label class="qopt"><input type="radio" name="q">pH 7.50, PaCO₂ 42, HCO₃⁻ 31</label>
+    <div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn--primary">Check answer</button><button class="btn">Show in simulator</button></div>
+    <p class="small muted" style="margin-top:10px">Same engine as the Spirometry quiz: 10 questions per attempt drawn from a bank (single answer and select all that apply), generated ABG questions, shuffled options and a rationale for each answer.</p>
+  </div>
+</section>
+
+<!-- =============================================================== 5 ABBREVIATIONS -->
+<section id="tab-abbr" role="tabpanel" hidden>
+  <div class="card" style="max-width:760px">
+    <h3>Abbreviations</h3>
+    <table class="abg" style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px">
+      <tr><td><b>ABG</b></td><td>Arterial blood gas</td></tr><tr><td><b>FiO₂</b></td><td>Fraction of inspired oxygen</td></tr>
+      <tr><td><b>PAO₂ / PaO₂</b></td><td>Partial pressure of O₂ in alveolar air (capital A) / arterial blood (small a)</td></tr>
+      <tr><td><b>PvO₂</b></td><td>Partial pressure of O₂ in mixed venous blood</td></tr><tr><td><b>SaO₂ / SpO₂</b></td><td>Arterial O₂ saturation measured in a blood sample / by pulse oximetry</td></tr>
+      <tr><td><b>VBG</b></td><td>Venous blood gas</td></tr><tr><td><b>V̇/Q̇</b></td><td>Ventilation–perfusion ratio</td></tr>
+    </table>
+  </div>
+</section>
+    </main>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- tabs ---------- */
+document.querySelectorAll('.rail button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.rail button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='tab-'+b.dataset.tab);
+});
+
+/* ---------- teaching model ----------
+   Alveolar ventilation  VA = (VT − 150 mL) × RR
+   PaCO₂ = 0.863 × VCO₂ / VA      (VCO₂ 200 mL/min)
+   PAO₂  = FiO₂ × (Patm − 47) − PaCO₂ / 0.8
+   End-capillary PO₂ = PAO₂ − diffusion gap (0 / 15 / 35 mmHg)
+   Shunt mixes end-capillary and mixed venous O₂ content; PaO₂ is solved back from content.
+   SaO₂ from the Severinghaus equation. HCO₃⁻ acute rule: +1 per 10 rise, −2 per 10 fall.
+------------------------------------------------------------------- */
+const HB=15,Q=5,VO2=250,VCO2=200;
+const sat=p=>{p=Math.max(p,1);return 1/(23400/(p**3+150*p)+1)};
+const content=p=>1.34*HB*sat(p)+0.003*p; // mL O2 / dL
+function pFromContent(c){let lo=1,hi=700;for(let i=0;i<50;i++){const m=(lo+hi)/2;content(m)<c?lo=m:hi=m}return (lo+hi)/2}
+const presets={
+  rest:{rr:12,vt:500,fio2:21,mem:0,shunt:0,alt:0,text:'<b>J.S., 34.</b> Resting, no lung disease. Use as the baseline.'},
+  opioid:{rr:6,vt:350,fio2:21,mem:0,shunt:0,alt:0,text:'<b>J.S., 34.</b> Hard to rouse after extra oral opioid doses. Breathing is slow and shallow.'},
+  anxiety:{rr:30,vt:600,fio2:21,mem:0,shunt:0,alt:0,text:'<b>J.S., 34.</b> Panic attack. Fast, deep breathing; tingling lips and fingers.'},
+  pneumonia:{rr:24,vt:450,fio2:21,mem:0,shunt:20,alt:0,text:'<b>J.S., 34.</b> Right lower lobe pneumonia. Crackles, fever, productive cough.'},
+  edema:{rr:22,vt:450,fio2:21,mem:2,shunt:5,alt:0,text:'<b>J.S., 34.</b> Fluid in the lungs. Short of breath lying flat; fine crackles at both bases.'},
+  altitude:{rr:16,vt:550,fio2:21,mem:0,shunt:0,alt:2,text:'<b>J.S., 34.</b> Healthy hiker on the first day at 3000 m. Mild headache, breathing faster.'}
+};
+const ALT=[[760,'Sea level'],[674,'1000 m'],[526,'3000 m']],MEM=[0,15,35],MEMN=['Normal','Thickened','Severe'];
+let s={...presets.rest},committed=null,pending=false;
+function model(x){
+  const va=Math.max(.3,(x.vt-150)*x.rr/1000);
+  const paco2=Math.max(25,Math.min(90,0.863*VCO2/va));
+  const patm=ALT[x.alt][0];
+  const pao2A=Math.max(20,x.fio2/100*(patm-47)-paco2/0.8);
+  const pc=Math.max(15,pao2A-MEM[x.mem]);
+  const sh=x.shunt/100;
+  let ca=content(pc),cv;
+  for(let i=0;i<40;i++){cv=ca-VO2/(Q*10);ca=(1-sh)*content(pc)+sh*Math.max(cv,2)}
+  const pao2=pFromContent(ca),pvo2=pFromContent(Math.max(cv,2));
+  const pvco2=paco2+6;
+  const hco3=24+(paco2-40)*(paco2>40?.1:.2);
+  const ph=6.1+Math.log10(hco3/(.03*paco2));
+  return {pao2A,paco2,pao2,pvo2,pvco2,hco3,ph,spo2:sat(pao2)*100};
+}
+const r1=x=>Math.round(x),r2=x=>x.toFixed(2);
+function flag(v,lo,hi){return v<lo?'<span class="flag lo">↓ Low</span>':v>hi?'<span class="flag hi">↑ High</span>':'<span class="flag ok">✓ Normal</span>'}
+function render(){
+  const m=model(s);
+  $('rr').value=s.rr;$('rrv').textContent=s.rr+' /min';
+  $('vt').value=s.vt;$('vtv').textContent=s.vt+' mL';
+  $('fio2').value=s.fio2;$('mem').value=s.mem;$('memv').textContent=MEMN[s.mem];
+  $('shunt').value=s.shunt;$('shv').textContent=s.shunt+'%';
+  $('alt').value=s.alt;$('altv').textContent=ALT[s.alt][1];
+  $('tPAO2').textContent=r1(m.pao2A);$('tPACO2').textContent=r1(m.paco2);
+  $('bPA').textContent=$('bVC').textContent=r1(m.pvo2)+' / '+r1(m.pvco2);
+  $('bPV').textContent=$('bAO').textContent=r1(m.pao2)+' / '+r1(m.paco2);
+  $('mSpO2').textContent=r1(m.spo2)+'%';$('mSpO2').classList.toggle('alarm',m.spo2<92);
+  $('mRR').textContent=s.rr;$('mRR').classList.toggle('alarm',s.rr<10||s.rr>24);
+  $('mFi').textContent=s.fio2+'%';
+  // ABG: result first (pH, then CO2, HCO3, O2) to mirror the interpretation order
+  const rows=[['pH',r2(m.ph),'7.35–7.45',flag(m.ph,7.35,7.45)],
+    ['PaCO₂',r1(m.paco2),'35–45',flag(m.paco2,35,45)],
+    ['HCO₃⁻',r1(m.hco3),'22–26',flag(r1(m.hco3),22,26)],
+    ['PaO₂',r1(m.pao2),'80–100',m.pao2>100&&s.fio2>21?'<span class="flag ok">On O₂</span>':flag(m.pao2,80,100)],
+    ['SaO₂',r1(m.spo2)+'%','95–100',flag(m.spo2,95,100.5)]];
+  $('abgBody').innerHTML=rows.map(([a,b,c,d])=>`<tr><td>${a}</td><td class="val">${b}</td><td class="rng">${c}</td><td style="text-align:right">${d}</td></tr>`).join('');
+  $('why').innerHTML=explain(m);
+  drawCurve(m);
+}
+function explain(m){
+  const out=[];
+  if(m.ph<7.35)out.push('<b>Respiratory acidosis.</b> Too little air reaches the alveoli, so CO₂ builds up and forms carbonic acid.');
+  else if(m.ph>7.45)out.push('<b>Respiratory alkalosis.</b> Fast or deep breathing blows off CO₂, so less carbonic acid forms.');
+  else out.push('<b>pH normal.</b>');
+  if(m.pao2<80){
+    if(s.shunt>=15)out.push('PaO₂ is low because blood passes alveoli that get no air. Extra O₂ helps little: that blood never meets it.');
+    else if(s.mem>0)out.push('PaO₂ is low because O₂ diffuses slowly across the thickened membrane. Extra O₂ raises the gradient and helps.');
+    else if(s.alt>0)out.push('PaO₂ is low because the air pressure, and so the alveolar PO₂, is lower at altitude.');
+    else if(m.paco2>45)out.push('PaO₂ is low as well: with less fresh air, CO₂ takes up more of the alveolar air and alveolar PO₂ falls.');
+    else out.push('PaO₂ is below the normal range.');
+  }
+  return out.join(' ');
+}
+const X=p=>36+Math.min(p,200)*1.42,Y=v=>170-v*1.58;
+$('odc').setAttribute('d','M'+Array.from({length:200},(_,i)=>X(i+1)+' '+Y(sat(i+1)*100)).join(' L'));
+function drawCurve(m){
+  const p=Math.min(m.pao2,200),x=X(p),y=Y(m.spo2);
+  $('odcC').setAttribute('cx',x);$('odcC').setAttribute('cy',y);
+  $('odcV').setAttribute('x1',x);$('odcV').setAttribute('x2',x);$('odcV').setAttribute('y1',y);$('odcV').setAttribute('y2',170);
+  $('odcH').setAttribute('x1',36);$('odcH').setAttribute('x2',x);$('odcH').setAttribute('y1',y);$('odcH').setAttribute('y2',y);
+  const t=$('odcT');t.textContent=`PaO₂ ${r1(m.pao2)}${m.pao2>200?'+':''} · ${r1(m.spo2)}%`;
+  t.setAttribute('x',Math.min(x+8,230));t.setAttribute('y',y>60?y-10:y+22);
+}
+/* controls: changes stay "pending" until Apply, so students predict first */
+function stage(k,v){
+  if(!pending){committed={...s};pending=true}
+  s[k]=v;$('preset').value='custom';$('clientText').innerHTML='<b>Your own settings.</b> Predict the change, then press Apply.';
+  $('rrv').textContent=$('rr').value+' /min';$('vtv').textContent=$('vt').value+' mL';
+  $('memv').textContent=MEMN[$('mem').value];$('shv').textContent=$('shunt').value+'%';$('altv').textContent=ALT[$('alt').value][1];
+  $('predictResult').textContent='Change waiting. Make your predictions, then press Apply.';
+}
+[['rr',v=>+v],['vt',v=>+v],['mem',v=>+v],['shunt',v=>+v],['alt',v=>+v],['fio2',v=>+v]].forEach(([k,f])=>$(k).addEventListener('input',e=>stage(k,f(e.target.value))));
+$('preset').onchange=e=>{const p=presets[e.target.value];if(!p)return;committed={...s};pending=true;s={...p};$('clientText').innerHTML=p.text;apply()};
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
+function dir(a,b,t){return b-a>t?'↑':a-b>t?'↓':'↔'}
+function apply(){
+  const before=committed?model(committed):null;render();
+  if(before){
+    const after=model(s),actual={co2:dir(before.paco2,after.paco2,1),o2:dir(before.pao2,after.pao2,2),ph:dir(before.ph,after.ph,.01)};
+    const names={co2:'PaCO₂',o2:'PaO₂',ph:'pH'};let right=0,guessed=0;
+    const parts=Object.keys(actual).map(k=>{const sel=document.querySelector(`.seg[data-k=${k}] [aria-pressed=true]`);if(sel){guessed++;if(sel.textContent===actual[k])right++}return `${names[k]} ${actual[k]}`});
+    $('predictResult').innerHTML=(guessed?`<b style="display:inline;color:inherit">${right} of ${guessed} predictions correct.</b> `:'')+'Actual: '+parts.join(' · ');
+    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  }
+  pending=false;committed=null;
+}
+$('apply').onclick=apply;
+$('reset').onclick=()=>{s={...presets.rest};$('preset').value='rest';$('clientText').innerHTML=presets.rest.text;pending=false;committed=null;$('predictResult').textContent='';render()};
+
+/* flow animation + guided tour */
+const vessels=['pa','pv','ao','vc'].map(id=>$(id));
+const dots=$('dots');const N=5;vessels.forEach(()=>{for(let i=0;i<N;i++)dots.insertAdjacentHTML('beforeend','<circle r="3.5" fill="#fff" opacity=".9"/>')});
+let t=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+function frame(now){if(run){t+=Math.min(60,now-last)/4000;}last=now;
+  [...dots.children].forEach((c,i)=>{const v=vessels[Math.floor(i/N)],L=v.getTotalLength(),pt=v.getPointAtLength(((t+(i%N)/N)%1)*L);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause flow':'Play flow';$('play').setAttribute('aria-pressed',run)};
+if(!run){$('play').textContent='Play flow';$('play').setAttribute('aria-pressed','false')}
+const stops=[[ 'pa',.5,'1 of 6 · Pulmonary artery. The right ventricle pumps low-O₂ blood to the lungs. This is mixed venous blood: PvO₂ about 40, PvCO₂ about 46.'],
+ [null,[260,96],'2 of 6 · Pulmonary capillary. O₂ diffuses from the alveolus into the blood; CO₂ diffuses out into the alveolus to be breathed out.'],
+ ['pv',.5,'3 of 6 · Pulmonary veins. Oxygen-rich blood returns to the left atrium.'],
+ ['ao',.55,'4 of 6 · Aorta. An ABG sample from the radial artery shows this blood.'],
+ [null,[260,372],'5 of 6 · Systemic capillary. O₂ moves into the tissues and CO₂ moves into the blood.'],
+ ['vc',.5,'6 of 6 · Venae cavae. Blood returns to the right atrium with less O₂ and more CO₂.']];
+let stopI=0;function tour(){const [id,f,txt]=stops[stopI];let x,y;if(id){const v=$(id),pt=v.getPointAtLength(v.getTotalLength()*f);x=pt.x;y=pt.y}else[x,y]=f;
+  $('hot').setAttribute('transform',`translate(${x} ${y})`);$('hot').setAttribute('opacity',1);$('tourText').textContent=txt}
+$('tf').onclick=()=>{stopI=(stopI+1)%stops.length;tour()};$('tb').onclick=()=>{stopI=(stopI+stops.length-1)%stops.length;tour()};
+
+/* ABG stepwise case */
+const fbs=[
+ ['Correct. 7.26 is below 7.35, so the blood is acidic.','Check the pH again: 7.26 is below 7.35.'],
+ ['Correct. PaCO₂ 60 is on the acid side, the same side as the pH, so the lungs are the cause.','Look again: PaCO₂ 60 is above 45, which is the acid side.'],
+ ['Correct. HCO₃⁻ 26 is still normal: the kidneys need days to retain bicarbonate. The small rise is the acute buffer effect.','HCO₃⁻ 26 is still in the normal range, so there is no compensation yet.'],
+ ['Correct. PaO₂ 58 is low. When ventilation falls, alveolar PO₂ falls as PaCO₂ rises.','A PaO₂ of 58 is below 80, which is hypoxemia, even after surgery.'],
+ ['Correct. Oxygen alone does not treat the cause: the client needs more ventilation.','Not first. The cause is opioid-induced respiratory depression; ventilation must be restored.']];
+const ttt=[['ph',0],['co2',0],['hco3',1]];
+document.querySelectorAll('.qstep').forEach((st,i)=>st.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(st.classList.contains('locked'))return;
+  const ok=b.dataset.a==='1';b.classList.add(ok?'right':'wrong');st.querySelector('.fb').textContent=fbs[i][ok?0:1];
+  if(ok){const nx=document.querySelector(`.qstep[data-step="${i+1}"]`);if(nx)nx.classList.remove('locked');
+    if(ttt[i]){const [r,c]=ttt[i];const cell=$(`t-${r}-${c}`);cell.textContent={ph:'7.26',co2:'60',hco3:'26'}[r];cell.classList.add('pin')}}
+}));
+
+render();tour();$('clientText').innerHTML=presets.rest.text;
+</script>
+</body>
+</html>
